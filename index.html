@@ -149,7 +149,7 @@
   .briefbell { width:190px; margin:0 auto 8px; }
   #brief { justify-content:center; }
   .wrap { position:relative; }
-  #brief .skip { position:absolute; top:74px; right:18px; font-size:13px; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:7px 12px; }
+  #ring .skip, #brief .skip { position:absolute; top:74px; right:18px; font-size:13px; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:7px 12px; }
   #brief .foot { margin-top:18px; }
   .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
   .fwrap { position:relative; perspective:1400px; margin-top:12px; }
@@ -256,6 +256,7 @@
 
   <!-- Incoming call -->
   <section id="ring" class="sec ringsec" hidden>
+    <button type="button" class="skip" id="skipRing">SKIP INTRO ›</button>
     <div class="incoming">INCOMING CALL</div>
     <div class="bigbell" data-bell="neutral" id="ringBell"></div>
     <div class="caller">History</div>
@@ -433,6 +434,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cases.js"></script>
 <script>
 // ===== SETTINGS =====
 // Paste your two Supabase values here (Project URL and the publishable/anon key). Never the service_role or secret key.
@@ -446,172 +448,7 @@ const RANKS = [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Capt
 // ===== CASE FILES =====
 // The first option ("a") in each step is what really happened. Display order is shuffled.
 // cost = how much of the stake a wrong call loses. r = what that call leads to.
-const CASES = [
-  {
-    id: "shackleton", codename: "Trapped", brief: "This one's cold. Properly, bone-achingly cold.",
-    stake: { label: "Men alive", start: 28, unit: "men", headline: "You brought {v} of 28 men home." },
-    story: "You lead 27 men on an expedition to the far south. Your ship gets stuck fast in the sea ice, hundreds of kilometres from land. No radio can reach anyone. Nobody knows where you are.",
-    steps: [
-      { when: "Month 1 · Frozen in", setup: "The ship is locked solid in the ice. The long polar winter is coming, and land is very far away.",
-        opts: [
-          { id: "a", t: "Stay aboard", s: "Live on the ship and drift with the ice until spring", cost: 0, r: "The ship keeps everyone warm and fed through the dark months." },
-          { id: "b", t: "Abandon ship", s: "Load the sledges and walk for land", cost: 6, r: "Hauling over broken ice in the winter dark, six men don't make it." },
-          { id: "c", t: "Send a small party for help", s: "Four of your fittest set off on foot", cost: 4, r: "The party vanishes into the ice and is never seen again." } ],
-        truth: "The real crew stayed aboard and drifted with the ice for about ten months, through the whole polar winter." },
-      { when: "Month 10 · The ship is gone", setup: "The ice crushes the ship and she sinks. You're camped on the ice with three heavy lifeboats. Dragging them gets you barely a couple of kilometres a day.",
-        opts: [
-          { id: "a", t: "Make camp", s: "Stop and let the drifting ice carry you north", cost: 0, r: "The men rest and save their strength while the ice does the work." },
-          { id: "b", t: "Keep marching", s: "Drag the boats towards land, however slowly", cost: 4, r: "Hauling tonne-heavy boats wrecks the men. Four collapse and never recover." },
-          { id: "c", t: "Leave the boats", s: "Walk light and fast towards land", cost: 10, r: "When the ice opens up there is no way across. Ten men are stranded." } ],
-        truth: "After two marches that went almost nowhere, they set up camp on a large ice floe and let it carry them north for months." },
-      { when: "Month 15 · The ice is breaking", setup: "The floe under your camp is cracking apart. Open water is all around you, full of drifting chunks of ice.",
-        opts: [
-          { id: "a", t: "Launch the boats", s: "Take to the freezing sea in three small open boats", cost: 0, r: "A brutal week at sea, but every boat reaches land." },
-          { id: "b", t: "Stay on the floe", s: "Hang on and hope it holds", cost: 8, r: "The floe splits in the night. Eight men go into the water." },
-          { id: "c", t: "Split up", s: "Send one boat ahead and keep two on the ice", cost: 5, r: "The lone boat is lost in a storm with five men aboard." } ],
-        truth: "They launched all three lifeboats and spent about a week at sea before landing on a bare island, their first solid ground in over a year." },
-      { when: "Month 15 · A bare island", setup: "You're on a freezing island where no ship ever passes. Food is running low. The nearest whaling station is 1,300 km away across the roughest sea on Earth.",
-        opts: [
-          { id: "a", t: "Sail for help", s: "Take 5 men in a 7-metre lifeboat", cost: 0, r: "Sixteen days of hell in an open boat, but you make it across." },
-          { id: "b", t: "Wait together", s: "Ration the food and hope someone searches", cost: 12, r: "No ship comes. By spring, twelve men have died of cold and hunger." },
-          { id: "c", t: "Everyone sails", s: "Cram all 28 men into the three boats", cost: 9, r: "The smaller boats are swamped in the first big storm." } ],
-        truth: "The leader and five men sailed a 7-metre lifeboat for 16 days and reached the island with the whaling station." },
-      { when: "Month 16 · The wrong side", setup: "You've landed on the wrong side of the island. The whaling station is on the far coast. The boat is wrecked and the men are exhausted.",
-        opts: [
-          { id: "a", t: "Cross the mountains", s: "Climb over the island's unmapped peaks on foot", cost: 0, r: "36 hours without sleep, and you walk into the whaling station." },
-          { id: "b", t: "Sail around the coast", s: "Risk the sea again in the battered boat", cost: 6, r: "The boat breaks up. Back on the other island, six men die waiting." },
-          { id: "c", t: "Rest first", s: "Recover for a few weeks, then decide", cost: 3, r: "The delay is too long for three of the men waiting to be rescued." } ],
-        truth: "Three of them crossed the island's unmapped mountains on foot in about 36 hours and walked into the whaling station." }
-    ],
-    identify: { options: ["Shackleton's Endurance expedition (1914–16)", "Scott's Terra Nova expedition (1910–13)", "The lost Franklin expedition (1845–48)", "The Kon-Tiki voyage (1947)"],
-      clues: ["It happened while the First World War was raging back home.", "The ship was called Endurance."] },
-    bonus: { pre: "...the 7-metre lifeboat that sailed 1,300 km for help was named the", post: ", after one of the expedition's backers...", answer: "James Caird", accept: ["james caird", "the james caird"] },
-    ending: "Every one of Shackleton's 28 men survived. In August 1916, he came back for the 22 men left on Elephant Island."
-  },
-  {
-    id: "apollo13", codename: "The Bang", brief: "Long-distance call, this one. Very long distance.",
-    stake: { label: "Life support", start: 100, unit: "%", headline: "Life support held at {v}%." },
-    story: "You're one of three people in a spacecraft, 300,000 km from home. There's a loud bang. Warning lights are everywhere, and something is venting out into space.",
-    steps: [
-      { when: "Hour 56 · The bang", setup: "The main craft is losing power and oxygen fast. Docked to it is a smaller craft, built to keep two people alive for about two days.",
-        opts: [
-          { id: "a", t: "Move into the small craft", s: "Use it as a lifeboat for all three of you", cost: 0, r: "Cramped and cold, but you can breathe." },
-          { id: "b", t: "Stay and fix it", s: "Hunt for the fault in the main craft", cost: 40, r: "The oxygen runs low long before you find the problem." },
-          { id: "c", t: "Split up", s: "Two in the small craft, one stays to work", cost: 20, r: "Running both craft drains everything twice as fast." } ],
-        truth: "The real crew shut down the main craft and moved into the smaller one, using it as a lifeboat." },
-      { when: "Hour 57 · Which way home?", setup: "You could fire the main engine and turn straight back, but the explosion may have damaged it. Or you could loop around the Moon.",
-        opts: [
-          { id: "a", t: "Swing around the Moon", s: "Let its gravity slingshot you home", cost: 0, r: "Slower, but it doesn't depend on a damaged engine." },
-          { id: "b", t: "Turn straight back", s: "Fire the main engine and head home now", cost: 30, r: "The engine sputters. You're left on a wild path with far less margin." },
-          { id: "c", t: "Hold and conserve", s: "Do nothing until you understand the damage", cost: 15, r: "Every hour of drifting puts home further out of reach." } ],
-        truth: "Mission Control didn't trust the damaged main engine, so the craft looped around the Moon and used its gravity to head home." },
-      { when: "Hour 79 · Behind the Moon", setup: "You're on the way home, but it's slow and supplies are tight. You could fire the small craft's engine to speed up, using precious fuel.",
-        opts: [
-          { id: "a", t: "Fire the engine", s: "Burn now and get home hours sooner", cost: 0, r: "The burn shaves hours off the trip." },
-          { id: "b", t: "Coast home", s: "Save the fuel and take the slow route", cost: 15, r: "The slow route leaves you short of water and power at the end." },
-          { id: "c", t: "Burn it all", s: "Empty the tank for maximum speed", cost: 25, r: "You overshoot your path and burn more fuel fixing it." } ],
-        truth: "Shortly after rounding the Moon, the crew fired the small craft's engine to speed up the trip home." },
-      { when: "Day 3 · Running out of air", setup: "Carbon dioxide is building up. The spare filters from the main craft are square, but the small craft's holder is round.",
-        opts: [
-          { id: "a", t: "Build an adapter", s: "Make one from bits and pieces on board", cost: 0, r: "Ugly, but it works. The air clears." },
-          { id: "b", t: "Move back to the main craft", s: "Breathe there, even though its power is almost gone", cost: 30, r: "You burn power you'll need to get through re-entry." },
-          { id: "c", t: "Breathe slowly", s: "Rest, move as little as possible and ride it out", cost: 20, r: "It buys hours, not days. Headaches and confusion set in." } ],
-        truth: "Engineers on the ground worked out a fix, and the crew built an adapter from cardboard, plastic bags and duct tape." },
-      { when: "Day 4 · Coming home", setup: "You have to restart the freezing main capsule for re-entry, but its batteries are low. Turning it on early drains them.",
-        opts: [
-          { id: "a", t: "Power up late", s: "Save the batteries for the last few hours", cost: 0, r: "Just enough power left when it counts." },
-          { id: "b", t: "Power up early", s: "Check every system well before re-entry", cost: 25, r: "The batteries are nearly flat by the time you hit the atmosphere." },
-          { id: "c", t: "Skip the checks", s: "Switch on at the last second and hope", cost: 15, r: "A system you didn't check fails at the worst moment." } ],
-        truth: "The main capsule stayed powered down until the final hours, then was brought back to life with a power-saving checklist written on the ground." }
-    ],
-    identify: { options: ["Apollo 13 (1970)", "Apollo 1 (1967)", "Soyuz 11 (1971)", "Gemini 8 (1966)"],
-      clues: ["It was meant to be the third crewed Moon landing.", "Its commander was Jim Lovell."] },
-    bonus: { pre: "...the lunar module the crew used as a lifeboat had the call sign", post: ". Over.", answer: "Aquarius", accept: ["aquarius"] },
-    ending: "Jim Lovell, Jack Swigert and Fred Haise splashed down safely in the Pacific on 17 April 1970."
-  },
-  {
-    id: "cuba", codename: "The Line in the Sea", brief: "Grab a coffee. This one goes all the way to the top.",
-    stake: { label: "Chance of peace", start: 100, unit: "%", headline: "The chance of peace held at {v}%." },
-    story: "You lead a superpower. Spy photos show your rival building nuclear missile sites on an island just off your coast. Once they're ready, your cities could be hit within minutes.",
-    steps: [
-      { when: "Day 1 · The photos", setup: "Your generals want air strikes before the missiles are ready. Others want a show of force without firing a shot.",
-        opts: [
-          { id: "a", t: "Blockade the island", s: "Use your navy to stop more weapons arriving", cost: 0, r: "Firm, but it leaves your rival room to back down." },
-          { id: "b", t: "Bomb the sites", s: "Destroy the missiles now", cost: 40, r: "Some missiles survive the strikes, and your rival is pushed towards war." },
-          { id: "c", t: "Talk in secret", s: "Keep it quiet and negotiate", cost: 15, r: "The sites get finished while you talk." } ],
-        truth: "The real leader chose a naval blockade, called a 'quarantine', instead of air strikes." },
-      { when: "Day 9 · The line in the sea", setup: "Your rival's ships are sailing towards your blockade line. Your navy is ready.",
-        opts: [
-          { id: "a", t: "Hold and wait", s: "Give them time to turn around", cost: 0, r: "Tense hours, and then the ships slow down." },
-          { id: "b", t: "Fire on the first ship", s: "Show them the line is real", cost: 40, r: "A sinking ship with hundreds aboard. Now both sides are at war footing." },
-          { id: "c", t: "Board every ship", s: "Stop and search them by force", cost: 25, r: "A fight breaks out on deck, and each side blames the other." } ],
-        truth: "They held the line and waited. Several of the rival's ships stopped or turned back before reaching it." },
-      { when: "Day 11 · Two letters", setup: "Your rival writes offering to remove the missiles if you promise never to invade the island. The next day, a tougher letter demands more.",
-        opts: [
-          { id: "a", t: "Answer the first letter", s: "Accept that offer and ignore the second", cost: 0, r: "You give your rival a way out they've already offered." },
-          { id: "b", t: "Answer the tough letter", s: "Deal with the bigger demands", cost: 15, r: "Talks drag on while the missiles get closer to ready." },
-          { id: "c", t: "Send an ultimatum", s: "Remove them in 24 hours or else", cost: 30, r: "Your rival can't back down in public without looking weak." } ],
-        truth: "The real leader replied to the first, softer letter and treated the second as if it had never arrived." },
-      { when: "Day 12 · A plane goes down", setup: "One of your spy planes is shot down over the island and the pilot is killed. Your military expected to strike back if this happened.",
-        opts: [
-          { id: "a", t: "Hold fire", s: "Don't let it spiral", cost: 0, r: "Painful, but the talks survive." },
-          { id: "b", t: "Strike the site that fired", s: "Answer force with force", cost: 40, r: "Your rival's commanders on the island fire back." },
-          { id: "c", t: "Invade the island", s: "End the threat for good", cost: 50, r: "Your troops land, and they aren't ready for the weapons waiting for them." } ],
-        truth: "The real leader decided not to retaliate, even though the pilot had been killed." },
-      { when: "Day 12 · The deal", setup: "Your rival also wants you to remove your own missiles from a country on their border. Doing it in public would look like a climbdown.",
-        opts: [
-          { id: "a", t: "Agree in secret", s: "Remove them later, as long as it stays quiet", cost: 0, r: "Both sides get to say they won." },
-          { id: "b", t: "Refuse", s: "Never trade away your own missiles", cost: 25, r: "The talks collapse on the brink." },
-          { id: "c", t: "Agree in public", s: "Announce the trade openly", cost: 10, r: "Peace holds, but your allies feel betrayed." } ],
-        truth: "In private, the leader's brother promised the rival's ambassador the missiles would go, as long as it was never part of the public deal." }
-    ],
-    identify: { options: ["The Cuban Missile Crisis (1962)", "The Berlin Blockade (1948)", "The Able Archer scare (1983)", "The Suez Crisis (1956)"],
-      clues: ["It lasted thirteen days.", "The two leaders were Kennedy and Khrushchev."] },
-    bonus: { pre: "...the U-2 pilot shot down over Cuba on 27 October was Major Rudolf", post: "...", answer: "Anderson", accept: ["anderson", "rudolf anderson", "major anderson", "rudolf anderson jr", "anderson jr"] },
-    ending: "The Soviet Union removed its missiles from Cuba. Months later, the US quietly removed its missiles from Turkey."
-  },
-  {
-    id: "apollo11", codename: "The Descent", brief: "Keep one eye on the fuel gauge. Trust me.",
-    stake: { label: "Landing chance", start: 100, unit: "%", headline: "Landing chance held at {v}%." },
-    story: "You and one other pilot are flying a fragile craft down to a dusty, airless surface. Your fuel is limited, your computer is primitive, and millions of people are listening in.",
-    steps: [
-      { when: "Minute 5 · Alarms", setup: "Partway down, the computer flashes alarm codes you never saw in training, again and again.",
-        opts: [
-          { id: "a", t: "Keep going", s: "Trust the ground team if they say it's safe", cost: 0, r: "The computer is overloaded, but it's still doing the important jobs." },
-          { id: "b", t: "Abort", s: "Fire the escape engine and get out", cost: 50, r: "You're safe, but the landing never happens." },
-          { id: "c", t: "Restart the computer", s: "Clear the errors and start over", cost: 30, r: "It goes dark at exactly the wrong moment." } ],
-        truth: "The ground team worked out the computer was overloaded but still doing its key jobs, and called 'Go'. The descent continued." },
-      { when: "Minute 10 · Boulders", setup: "The autopilot is steering you towards a crater full of boulders the size of cars.",
-        opts: [
-          { id: "a", t: "Take manual control", s: "Fly past the boulders yourself", cost: 0, r: "You skim over the crater, looking for flat ground." },
-          { id: "b", t: "Let the computer land", s: "It's flying the planned course", cost: 40, r: "A leg lands on a boulder and the craft tips." },
-          { id: "c", t: "Hover and wait", s: "See if a clear spot appears", cost: 20, r: "Hovering burns fuel you don't have." } ],
-        truth: "The commander took manual control and flew past the boulder field, looking for a clear spot." },
-      { when: "Minute 12 · Fuel warning", setup: "The ground calls out that fuel is running very low. You still haven't found a safe place to land.",
-        opts: [
-          { id: "a", t: "Keep searching", s: "Find a spot in the seconds you have left", cost: 0, r: "There. Flat ground. Contact." },
-          { id: "b", t: "Abort now", s: "Don't risk running dry", cost: 40, r: "You make it out alive, but you never touch the surface." },
-          { id: "c", t: "Drop where you are", s: "Put it down on rough ground", cost: 25, r: "A hard landing bends a leg and damages the craft." } ],
-        truth: "The commander kept looking and set the craft down with very little fuel to spare." },
-      { when: "Hour 1 · Safely down", setup: "The plan says you sleep for several hours before going outside. But you're both wide awake.",
-        opts: [
-          { id: "a", t: "Go out early", s: "Ask to skip the rest period", cost: 0, r: "The whole world gets to watch, live." },
-          { id: "b", t: "Stick to the plan", s: "Rest first, then go outside", cost: 5, r: "Nobody sleeps, and you lose hours outside." },
-          { id: "c", t: "Stay inside", s: "Don't risk the walk at all", cost: 30, r: "The mission counts, but the pictures never happen." } ],
-        truth: "The crew asked to skip the rest period, and stepped outside hours earlier than planned." },
-      { when: "Before take-off · A broken switch", setup: "Back inside, you find a broken switch for the circuit that arms the engine you need to leave.",
-        opts: [
-          { id: "a", t: "Improvise", s: "Push the switch in with a felt-tip pen", cost: 0, r: "The circuit closes. You're going home." },
-          { id: "b", t: "Wait for instructions", s: "Let the ground team find a workaround", cost: 10, r: "They find a fix, but you lift off late with less margin." },
-          { id: "c", t: "Force it", s: "Jam it in with your fingers", cost: 25, r: "The stub snaps off completely." } ],
-        truth: "The second pilot pushed a felt-tip pen into the broken switch to close the circuit, and they lifted off on time." }
-    ],
-    identify: { options: ["Apollo 11 (1969)", "Apollo 12 (1969)", "Apollo 15 (1971)", "Apollo 17 (1972)"],
-      clues: ["No human had ever landed there before.", "The commander was Neil Armstrong."] },
-    bonus: { pre: "...while the lander was on the surface, Michael Collins circled overhead alone in the command module", post: ". Do you copy?", answer: "Columbia", accept: ["columbia"] },
-    ending: "Neil Armstrong and Buzz Aldrin landed on the Moon on 20 July 1969, and made it home with Michael Collins."
-  }
-];
+const CASES = window.YC_CASES || [];
 
 // ===== HELPERS =====
 const $ = (id) => document.getElementById(id);
@@ -763,7 +600,9 @@ function say(hostId, textId, text, mood, done) {
 function line(list, key) { return list[hash(key) % list.length]; }
 const LINES = {
   hit: ["Spot on. That's exactly what they did.", "Textbook. I'd put you straight through.", "Correct. Don't let it go to your head.", "That's the call they made. Nicely done.", "Ooh, you've done this before."],
-  miss: ["Bold. Wrong, but bold.", "Ooh. That's not how it went.", "I'll pretend I didn't hear that.", "History would like a quiet word.", "Interesting. Very, very wrong. But interesting."],
+  miss: ["Bold. Wrong, but bold.", "Ooh. That's not how it went.", "I'll pretend I didn't hear that.", "Thank God you weren't there.", "Interesting. Very, very wrong. But interesting."],
+  hitBad: ["Yep, that's what they did. Didn't go great.", "Spot on. Grim, but spot on.", "Correct. History's not always pretty."],
+  beat: ["Wrong answer. Honestly? They could've done with you.", "Not what they did. Better than what they did, mind.", "History got that one wrong. You didn't."],
   froze: ["Hello? Anyone there?", "You let it ring out. Never let it ring out.", "Dead air. History doesn't wait for anyone."],
   idRight: ["Got it in one. I'm impressed.", "That's the one. You know your stuff."],
   idWrong: ["Not quite. Close, but not quite.", "Nope. I'll let you off. This time."],
@@ -781,7 +620,7 @@ if (QS.has("reset")) {
 const today = dayKey();
 const dayIndex = Math.max(0, Math.round((new Date(today + "T00:00:00") - new Date(START_DATE + "T00:00:00")) / 86400000));
 const forced = parseInt(QS.get("case"), 10);
-const C = forced >= 1 && forced <= CASES.length ? CASES[forced - 1] : CASES[dayIndex % CASES.length];
+const C = forced >= 1 && forced <= CASES.length ? CASES[forced - 1] : (CASES[dayIndex] || CASES[dayIndex % CASES.length]);
 const number = dayIndex + 1;
 let sb = null;
 if (SUPABASE_URL && SUPABASE_KEY && window.supabase) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; } }
@@ -791,8 +630,10 @@ if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], 
 function save() { store.set("yc-p-" + today, P); }
 
 function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
-function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v + " / " + C.stake.start; }
-function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : "−" + cost + " " + C.stake.unit; }
+function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v.toLocaleString() + " / " + C.stake.start.toLocaleString(); }
+const HIST_STAKE = C.stake.start - C.steps.reduce((s, st) => s + st.opts[0].cost, 0);
+function lc(t) { return t && t.length > 1 && t[1] === t[1].toLowerCase() && t[0] !== "I" ? t[0].toLowerCase() + t.slice(1) : t; }
+function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : "−" + cost.toLocaleString() + " " + C.stake.unit; }
 function drawMeter(p) {
   const f = P.stake / C.stake.start;
   $(p + "Label").textContent = C.stake.label; $(p + "Val").textContent = fmtStake(p === "m0" ? C.stake.start : P.stake);
@@ -986,10 +827,14 @@ async function showAfter(i, fresh) {
   stamp.textContent = hit ? "MATCHED HISTORY" : froze ? "CALL DROPPED" : "HISTORY DISAGREED";
   if (fresh && !hit) buzz(froze ? [120, 80, 120, 80, 120] : 90);
   const loss = $("loss"); loss.textContent = "";
-  if (hit) { loss.appendChild(el("b", "ok", "No losses. ")); loss.appendChild(document.createTextNode(optById(st, "a").r)); }
-  else { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(froze ? "You let it ring out, and events made the choice for you." : optById(st, id).r)); }
+  const realCost = optById(st, "a").cost;
+  if (hit && !cost) { loss.appendChild(el("b", "ok", "No losses. ")); loss.appendChild(document.createTextNode(optById(st, "a").r)); }
+  else if (hit) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("Same as history: " + lc(optById(st, "a").r))); }
+  else if (froze) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("You let it ring out, and events made the choice for you.")); }
+  else { loss.appendChild(el("b", cost ? null : "ok", cost ? fmtLoss(cost) + ". " : "No losses. ")); loss.appendChild(document.createTextNode("Under your call, " + lc(optById(st, id).r))); }
   if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); }
-  const sayText = line(hit ? LINES.hit : froze ? LINES.froze : LINES.miss, C.id + i + id), sayMood = hit ? "happy" : froze ? "sad" : (hash(C.id + i) % 2 ? "shocked" : "smug");
+  const kind = hit ? (realCost ? "hitBad" : "hit") : froze ? "froze" : cost < realCost ? "beat" : "miss";
+  const sayText = line(LINES[kind], C.id + i + id), sayMood = { hit: "happy", hitBad: "smug", froze: "sad", beat: "happy" }[kind] || (hash(C.id + i) % 2 ? "shocked" : "smug");
   if (fresh) { setTimeout(() => { if (!$("after").hidden) { say("afterBell", "afterSay", sayText, sayMood); hop("afterBell"); } }, 450); $("afterSay").textContent = ""; setMood("afterBell", sayMood); }
   else { $("afterSay").textContent = sayText; setMood("afterBell", sayMood); }
 
@@ -1174,8 +1019,10 @@ async function showFinal(fresh) {
   const f = P.stake / C.stake.start;
 
   $("finalLabel").textContent = "Case file #" + number + " · " + C.codename;
-  $("headline").textContent = C.stake.headline.replace("{v}", P.stake);
-  $("subline").textContent = f === 1 ? "Exactly what history did." : f >= 0.75 ? "You'd have made it. Just." : f >= 0.4 ? "Costly. History did better." : f > 0 ? "History is glad you weren't in charge." : "Nobody would have made it.";
+  $("headline").textContent = C.stake.headline.replace("{v}", P.stake.toLocaleString());
+  const vsHist = P.stake - HIST_STAKE;
+  $("subline").textContent = vsHist > 0 ? "You beat history by " + (C.stake.unit === "%" ? vsHist + "%" : vsHist.toLocaleString() + " " + C.stake.unit) + ". They could've done with you."
+    : vsHist === 0 ? "Exactly what history managed." : f >= 0.75 ? "Worse than history, but not by much." : f > 0 ? "History did better. Thank God you weren't there." : "Nobody would have made it.";
 
   const g = $("grid5"); g.textContent = "";
   P.picks.forEach((p, i) => g.appendChild(el("div", "sq" + (p === "a" ? " hit" : ""), p === "t" ? "!" : String(i + 1))));
@@ -1194,7 +1041,7 @@ async function showFinal(fresh) {
   const tot = $("total"), t0 = performance.now();
   const count = (now) => { const k = Math.min(1, (now - t0) / 900); tot.textContent = Math.round(S.total * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(count); };
   if (fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(count); else tot.textContent = S.total.toLocaleString();
-  const tier = f === 1 ? 4 : f >= 0.75 ? 3 : f >= 0.4 ? 2 : f > 0 ? 1 : 0;
+  const tier = P.stake >= HIST_STAKE ? (S.matched === 5 ? 4 : 3) : f >= 0.75 ? 3 : f >= 0.4 ? 2 : f > 0 ? 1 : 0;
   const verdict = LINES.final[tier], idLine = P.guess ? (S.idOK ? line(LINES.idRight, C.id) : line(LINES.idWrong, C.id)) : "";
   const finalText = (idLine ? idLine + " " : "") + verdict[0];
   if (fresh) { setTimeout(() => Sound.finale(tier >= 3 ? 2 : tier >= 2 ? 1 : 0), 250); setTimeout(() => { say("finalBell", "finalSay", finalText, verdict[1]); hop("finalBell"); }, 700); $("finalSay").textContent = ""; setMood("finalBell", verdict[1]); }
@@ -1270,6 +1117,7 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display
 $("snd").textContent = Sound.isOn() ? "SOUND ON" : "SOUND OFF";
 $("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").textContent = on ? "SOUND ON" : "SOUND OFF"; $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
 $("answer").addEventListener("click", answer);
+$("skipRing").addEventListener("click", () => { Sound.ringStop(); Sound.click(); showIntro(); });
 $("decline").addEventListener("click", decline);
 $("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(briefTimer); if (talkJob) talkJob.finish(true); showIntro(); });
 $("toFile").addEventListener("click", () => { clearTimeout(briefTimer); showIntro(); });
