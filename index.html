@@ -4,132 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Call: one real dilemma a day</title>
-<meta name="description" content="A real moment from history, every day. Make the call, see what everyone else chose, and find out what really happened.">
+<meta name="description" content="A classified moment from history every day. Five calls, twenty seconds each. Keep everyone alive, match what really happened, then name the event.">
 <meta property="og:title" content="Your Call: would you have survived?">
-<meta property="og:description" content="One real dilemma from history every day. Make the call, then see what really happened.">
+<meta property="og:description" content="Five real decisions from history. Twenty seconds each. How rare is your path?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F4F1EA; --soft:#D5D9E3; --muted:#A9B0C2; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
-          --paper:#EFE6D2; --ink:#2A2418; --inkSoft:#5A4E3A; --stamp:#B5401F; }
-  * { box-sizing: border-box; }
+          --paper:#EFE6D2; --ink:#2A2418; --inkSoft:#5A4E3A; --stamp:#B5401F; --green:#7BD389; }
+  * { box-sizing:border-box; }
   body { margin:0; color:var(--text); font-family:Inter, system-ui, sans-serif; background-color:var(--bg);
          background-image: radial-gradient(ellipse at 50% -10%, rgba(255,178,63,.16), transparent 55%),
            linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-         background-size: 100% 100%, 28px 28px, 28px 28px; min-height:100vh; }
+         background-size:100% 100%, 28px 28px, 28px 28px; min-height:100vh; }
   .wrap { max-width:430px; margin:0 auto; min-height:100vh; padding:22px 18px 28px; display:flex; flex-direction:column; gap:18px; }
-  .top { display:flex; justify-content:space-between; align-items:center; }
-  .brand { display:flex; align-items:center; gap:9px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; letter-spacing:.2px; }
+  .sec { display:flex; flex-direction:column; flex:1; gap:16px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .brand { display:flex; align-items:center; gap:9px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; }
   .q { width:32px; height:32px; border-radius:16px; background:var(--card); color:var(--amber); display:flex; align-items:center; justify-content:center; box-shadow:0 0 18px rgba(255,178,63,.35); font-size:18px; }
-  .pill { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; }
+  .pills { display:flex; gap:6px; }
+  .pill { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; background:transparent; }
+  button.pill { cursor:pointer; color:var(--muted); border-color:var(--line); }
   .muted { color:var(--muted); font-size:13px; }
-  .file { position:relative; background:var(--paper); color:var(--ink); border-radius:6px 6px 14px 14px; padding:22px 20px 20px; box-shadow:0 14px 40px rgba(0,0,0,.45); transform:rotate(-.6deg); }
-  .file::before { content:""; position:absolute; top:-12px; left:22px; width:170px; height:16px; background:var(--paper); border-radius:6px 6px 0 0; }
+  .file { position:relative; background:var(--paper); color:var(--ink); border-radius:6px 6px 14px 14px; padding:22px 20px 20px; box-shadow:0 14px 40px rgba(0,0,0,.45); transform:rotate(-.6deg); margin-top:12px; }
+  .file::before { content:""; position:absolute; top:-12px; left:22px; width:190px; height:16px; background:var(--paper); border-radius:6px 6px 0 0; }
   .file .tab { position:absolute; top:-10px; left:30px; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; color:var(--inkSoft); letter-spacing:1px; }
   .tag { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--stamp); text-transform:uppercase; }
   .file h1 { margin:6px 0 12px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
   .story { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:15px; line-height:1.6; color:var(--ink); }
-  .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:54px; height:54px; border-radius:27px; border:2px solid var(--stamp); color:var(--stamp); font-family:'IBM Plex Mono', monospace; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.8; }
-  .ask { margin:4px 0 0; font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:700; }
-  .choices { display:flex; flex-direction:column; gap:12px; }
-  .choice { position:relative; display:flex; gap:14px; align-items:center; text-align:left; min-height:82px; padding:14px 16px; border-radius:16px; border:2px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; font:inherit; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .redact { background:var(--ink); color:var(--ink); border-radius:2px; padding:0 4px; user-select:none; }
+  .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:58px; height:58px; border-radius:29px; border:2px solid var(--stamp); color:var(--stamp); font-family:'IBM Plex Mono', monospace; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.85; }
+  .ask { margin:2px 0 0; font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:700; }
+  .rules { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .rule { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--soft); }
+  .rule b { display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:3px; }
+  .meter { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .meter .row { display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+  .meter .row span:last-child { color:var(--text); }
+  .mtrack { height:8px; border-radius:4px; background:var(--chip); overflow:hidden; }
+  .mfill { height:8px; background:var(--green); transition:width .7s ease, background .4s; }
+  .mfill.warn { background:var(--amber); } .mfill.bad { background:var(--red); }
+  .timer { display:flex; align-items:center; gap:10px; }
+  .ttrack { flex:1; height:6px; border-radius:3px; background:var(--chip); overflow:hidden; }
+  .tfill { height:6px; background:var(--amber); width:100%; transition:width .1s linear; }
+  .tnum { font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:14px; width:34px; text-align:right; color:var(--amber); }
+  .timer.low .tfill { background:var(--red); } .timer.low .tnum { color:var(--red); animation:pulse .5s ease infinite alternate; }
+  @keyframes pulse { to { opacity:.4; } }
+  .choices { display:flex; flex-direction:column; gap:10px; }
+  .choice { display:flex; gap:14px; align-items:center; text-align:left; min-height:74px; padding:12px 16px; border-radius:16px; border:2px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; font:inherit; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
   .choice:hover, .choice:focus-visible { border-color:var(--amber); outline:none; transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,178,63,.15); }
-  .letter { flex:none; width:42px; height:42px; border-radius:21px; background:var(--amber); color:var(--bg); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:21px; display:flex; align-items:center; justify-content:center; }
+  .choice.slim { min-height:56px; }
+  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
   .ctitle { display:block; font-weight:600; font-size:16px; }
   .csub { display:block; font-size:13px; color:var(--muted); margin-top:3px; line-height:1.4; }
-  .verdict { position:relative; padding:6px 0 2px; }
   .label { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--amber); text-transform:uppercase; }
-  .verdict h1 { margin:6px 0 0; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:28px; line-height:1.12; }
-  .stamp { display:inline-block; margin-top:14px; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
+  h1.big { margin:6px 0 0; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:28px; line-height:1.12; }
+  .stamp { display:inline-block; margin-top:12px; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
   .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); }
   @keyframes stamp { from { transform:rotate(-6deg) scale(2.2); opacity:0; } to { transform:rotate(-6deg) scale(1); opacity:1; } }
+  .loss { font-size:15px; line-height:1.5; color:var(--soft); }
+  .loss b { color:var(--red); font-family:'IBM Plex Mono', monospace; }
+  .loss b.ok { color:var(--green); }
   .bars { display:flex; flex-direction:column; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
-  .barrow { display:flex; justify-content:space-between; font-size:15px; margin-bottom:6px; gap:10px; }
+  .barrow { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; gap:10px; }
   .barrow span:last-child { font-family:'IBM Plex Mono', monospace; font-weight:600; }
-  .track { height:12px; border-radius:6px; background:var(--chip); overflow:hidden; }
-  .fill { height:12px; border-radius:6px; background:var(--bar); width:0; transition:width .8s ease; }
-  .mine .barrow { color:var(--amber); font-weight:600; }
-  .mine .fill { background:var(--amber); }
+  .track { height:10px; border-radius:5px; background:var(--chip); overflow:hidden; }
+  .fill { height:10px; border-radius:5px; background:var(--bar); width:0; transition:width .8s ease; }
+  .mine .barrow { color:var(--amber); font-weight:600; } .mine .fill { background:var(--amber); }
+  .hist { font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:1px; color:var(--green); margin-left:6px; }
   .truth { position:relative; background:var(--paper); color:var(--ink); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.35); transform:rotate(.4deg); }
   .truth .tag { margin-bottom:8px; }
   .truth p { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:14.5px; line-height:1.6; color:var(--ink); }
+  .truth h2 { margin:0 0 8px; font-family:'Space Grotesk', sans-serif; font-size:21px; color:var(--ink); }
+  .clues { display:flex; flex-direction:column; gap:8px; }
+  .clue { background:var(--chip); border-left:3px solid var(--amber); border-radius:8px; padding:10px 12px; font-family:'Special Elite', monospace; font-size:14px; color:var(--soft); }
+  .dots { display:flex; gap:6px; }
+  .dot { flex:1; height:6px; border-radius:3px; background:var(--line); }
+  .dot.hit { background:var(--amber); } .dot.miss { background:var(--bar); } .dot.now { background:var(--text); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .pts { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
+  .stats { display:flex; flex-direction:column; gap:9px; }
+  .stat { display:flex; justify-content:space-between; font-size:14px; color:var(--soft); gap:10px; }
+  .stat span:last-child { font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--text); white-space:nowrap; }
+  .stat.total { border-top:1px solid var(--line); padding-top:10px; font-weight:600; color:var(--text); }
+  .stat.total span:last-child { color:var(--amber); }
+  .rare { text-align:center; padding:18px 16px; border:2px dashed rgba(255,178,63,.45); border-radius:16px; }
+  .rare .n { font-family:'Space Grotesk', sans-serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
+  .grid5 { display:flex; gap:8px; }
+  .sq { flex:1; height:40px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--bg); }
+  .sq.hit { background:var(--amber); }
+  .recap { display:flex; flex-direction:column; gap:9px; }
+  .recap div { font-size:14px; line-height:1.45; color:var(--soft); }
+  .recap b { color:var(--text); }
+  .rankrow { display:flex; justify-content:space-between; align-items:baseline; }
+  .rankname { font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:700; }
+  .seals { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .s2 { width:48px; height:48px; border-radius:24px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--muted); }
+  .s2.played { border-style:solid; border-color:var(--bar); color:var(--soft); }
+  .s2.gold { border:2px solid var(--amber); background:radial-gradient(circle, rgba(255,178,63,.35), rgba(255,178,63,.08)); color:var(--amber); font-size:20px; box-shadow:0 0 16px rgba(255,178,63,.3); }
   .week { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; }
-  .day { height:30px; border-radius:7px; background:var(--line); }
-  .day.hit { background:var(--amber); }
-  .day.miss { background:var(--bar); }
+  .day { height:28px; border-radius:7px; background:var(--line); }
+  .day.hit { background:var(--amber); } .day.miss { background:var(--bar); }
   .btn { height:56px; border:none; border-radius:14px; background:var(--amber); color:var(--bg); font-weight:700; font-size:16px; cursor:pointer; font-family:inherit; width:100%; box-shadow:0 8px 24px rgba(255,178,63,.25); }
+  .btn2 { height:46px; border:2px solid var(--line); border-radius:12px; background:transparent; color:var(--text); font-weight:600; font-size:14px; cursor:pointer; font-family:inherit; width:100%; }
+  .btn2:disabled { opacity:.4; cursor:default; }
   .link { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-radius:14px; border:2px solid var(--line); text-decoration:none; color:var(--text); background:rgba(20,26,40,.6); }
   .link b { color:var(--amber); }
   .foot { margin-top:auto; display:flex; flex-direction:column; gap:10px; }
   .center { text-align:center; }
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--card); border:1px solid var(--line); padding:10px 16px; border-radius:10px; font-size:14px; display:none; }
-  .dots { display:flex; gap:6px; }
-  .dot { flex:1; height:6px; border-radius:3px; background:var(--line); }
-  .dot.hit { background:var(--amber); } .dot.miss { background:var(--bar); } .dot.now { background:var(--text); }
-  .step { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:1px; }
-  .reveal { display:flex; flex-direction:column; gap:14px; }
-  .score { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:64px; line-height:1; color:var(--amber); }
-  .grid5 { display:flex; gap:8px; }
-  .sq { width:44px; height:44px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--bg); }
-  .sq.hit { background:var(--amber); }
-  .recap { display:flex; flex-direction:column; gap:10px; }
-  .recap div { font-size:14px; line-height:1.45; color:var(--soft); }
-  .recap b { color:var(--text); }
-  .btn2 { height:48px; border:2px solid var(--line); border-radius:12px; background:transparent; color:var(--text); font-weight:600; font-size:15px; cursor:pointer; font-family:inherit; width:100%; }
   [hidden] { display:none !important; }
-  @media (prefers-reduced-motion: reduce) { .fill, .choice { transition:none; } .stamp { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill { transition:none; } .stamp, .timer.low .tnum { animation:none; } }
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="top">
     <div class="brand"><span class="q" aria-hidden="true">?</span>Your Call</div>
-    <div class="pill" id="streak">DAY 1</div>
+    <div class="pills">
+      <button type="button" class="pill" id="snd" aria-label="Turn sound off">SOUND ON</button>
+      <div class="pill" id="streak">DAY 1</div>
+    </div>
   </div>
 
   <!-- Intro -->
-  <section id="intro" class="wrap" style="padding:0;min-height:0;flex:1;gap:20px">
-    <div class="file" style="margin-top:14px">
-      <span class="tab">CASE FILE</span>
+  <section id="intro" class="sec">
+    <div class="file">
+      <span class="tab">CASE FILE · CLASSIFIED</span>
       <div class="seal" aria-hidden="true">TRUE<br>STORY</div>
       <div class="tag" id="tag"></div>
       <h1 id="title"></h1>
       <p class="story" id="story"></p>
     </div>
-    <p class="ask">5 decisions. How close can you get to what really happened?</p>
+    <div class="meter" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
+    <div class="rules">
+      <div class="rule"><b>MATCH HISTORY</b>5 real decisions. Pick what really happened.</div>
+      <div class="rule"><b>20 SECONDS</b>Answer fast for bonus points. Freeze and you pay.</div>
+      <div class="rule"><b>KEEP THEM ALIVE</b>Wrong calls have real costs.</div>
+      <div class="rule"><b>NAME IT</b>The event is hidden. Guess it at the end.</div>
+    </div>
     <div class="foot">
       <button type="button" class="btn" id="start">Open the file</button>
-      <div class="muted center">Takes about 2 minutes</div>
+      <div class="muted center">Takes about 2 minutes · Sound on for the full effect</div>
     </div>
   </section>
 
   <!-- A decision -->
-  <section id="decide" class="wrap" style="padding:0;min-height:0;flex:1;gap:18px" hidden>
+  <section id="decide" class="sec" hidden>
     <div class="dots" id="dots1"></div>
-    <div class="file" style="margin-top:12px">
+    <div class="meter"><div class="row"><span id="m1Label"></span><span id="m1Val"></span></div><div class="mtrack"><div class="mfill" id="m1Fill"></div></div></div>
+    <div class="file">
       <span class="tab" id="stepTab">DECISION 1 OF 5</span>
       <div class="tag" id="stepWhen"></div>
       <p class="story" id="stepSetup" style="margin-top:8px"></p>
     </div>
-    <p class="ask">Your call.</p>
-    <div class="choices">
-      <button type="button" class="choice" data-c="A"><span class="letter">A</span><span><span class="ctitle" id="aTitle"></span><span class="csub" id="aSub"></span></span></button>
-      <button type="button" class="choice" data-c="B"><span class="letter">B</span><span><span class="ctitle" id="bTitle"></span><span class="csub" id="bSub"></span></span></button>
-    </div>
+    <div class="timer" id="timer"><div class="ttrack"><div class="tfill" id="tFill"></div></div><div class="tnum" id="tNum">20s</div></div>
+    <div class="choices" id="choices"></div>
   </section>
 
-  <!-- What happened after a decision -->
-  <section id="after" class="wrap" style="padding:0;min-height:0;flex:1;gap:16px" hidden>
+  <!-- After a decision -->
+  <section id="after" class="sec" hidden>
     <div class="dots" id="dots2"></div>
-    <div class="verdict">
+    <div class="meter"><div class="row"><span id="m2Label"></span><span id="m2Val"></span></div><div class="mtrack"><div class="mfill" id="m2Fill"></div></div></div>
+    <div>
       <div class="label" id="afterLabel"></div>
       <div class="stamp" id="stamp"></div>
     </div>
-    <div class="bars">
-      <div id="rowA"><div class="barrow"><span id="aName"></span><span id="aPct"></span></div><div class="track"><div class="fill" id="aFill"></div></div></div>
-      <div id="rowB"><div class="barrow"><span id="bName"></span><span id="bPct"></span></div><div class="track"><div class="fill" id="bFill"></div></div></div>
-      <div class="muted" id="voteNote"></div>
-    </div>
+    <div class="loss" id="loss"></div>
+    <div class="bars"><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
     <div class="truth">
       <div class="tag">Declassified: what really happened</div>
       <p id="truth"></p>
@@ -137,21 +179,53 @@
     <div class="foot"><button type="button" class="btn" id="next">Next decision</button></div>
   </section>
 
+  <!-- Identify the event -->
+  <section id="identify" class="sec" hidden>
+    <div class="dots" id="dots3"></div>
+    <div class="file">
+      <span class="tab">FINAL QUESTION</span>
+      <div class="tag">Identity classified</div>
+      <h1 style="margin-bottom:6px">Which event was this?</h1>
+      <p class="story">Name it for up to 150 points. Each clue you open costs 40.</p>
+    </div>
+    <div class="clues" id="clues"></div>
+    <button type="button" class="btn2" id="clueBtn">Open a clue (−40 pts)</button>
+    <div class="choices" id="idChoices"></div>
+  </section>
+
   <!-- Final -->
-  <section id="final" class="wrap" style="padding:0;min-height:0;flex:1;gap:18px" hidden>
-    <div class="verdict">
+  <section id="final" class="sec" hidden>
+    <div>
       <div class="label" id="finalLabel"></div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="score" id="score"></span><span class="muted" style="font-size:16px">matched history</span></div>
-      <h1 id="finalTitle" style="margin-top:10px"></h1>
+      <h1 class="big" id="headline"></h1>
+      <div class="muted" id="subline" style="margin-top:6px;font-size:15px"></div>
     </div>
     <div class="grid5" id="grid5"></div>
+    <div class="card">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px"><span class="pts" id="total">0</span><span class="muted" style="font-size:16px">points</span></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="rare" id="rare" hidden>
+      <div class="label">How rare was your path?</div>
+      <div class="n" id="rareN"></div>
+      <div class="muted" id="rareSub"></div>
+    </div>
     <div class="truth">
-      <div class="tag">How it ended</div>
+      <div class="tag">Case closed: this was</div>
+      <h2 id="reveal"></h2>
       <p id="ending"></p>
     </div>
-    <div class="card" style="background:var(--card);border-radius:16px;padding:16px">
+    <div class="card">
       <div class="label" style="margin-bottom:10px">Your calls</div>
       <div class="recap" id="recap"></div>
+    </div>
+    <div class="card">
+      <div class="label">Your rank</div>
+      <div class="rankrow" style="margin-top:6px"><span class="rankname" id="rank"></span><span class="muted" id="career"></span></div>
+      <div class="mtrack" style="margin-top:10px"><div class="mfill" id="rankFill" style="background:var(--amber)"></div></div>
+      <div class="muted" id="rankNext" style="margin-top:8px"></div>
+      <div class="seals" id="seals"></div>
+      <div class="muted" id="sealNote" style="margin-top:10px"></div>
     </div>
     <div>
       <div class="muted" style="margin-bottom:8px">Your last 7 days</div>
@@ -161,8 +235,8 @@
       <span><span class="ctitle">Watch the stories</span><span class="csub">@yourcall.stories on TikTok</span></span><b aria-hidden="true">→</b>
     </a>
     <div class="foot">
-      <button type="button" class="btn" id="share">Share your score</button>
-      <div class="muted center">New case file at midnight</div>
+      <button type="button" class="btn" id="share">Share your result</button>
+      <div class="muted center">New classified file at midnight</div>
     </div>
   </section>
 </main>
@@ -174,294 +248,538 @@
 // Paste your two Supabase values here (Project URL and the publishable/anon key). Never the service_role or secret key.
 const SUPABASE_URL = "";
 const SUPABASE_KEY = "";
-// Day 1 of the game. Each day after this opens the next case file.
-const START_DATE = "2026-12-28";
+const START_DATE = "2026-12-28"; // Day 1
 const TIKTOK = "https://www.tiktok.com/@yourcall.stories";
+const TIME_LIMIT = 20;            // seconds per decision
+const CLUE_COST = 40;
+const RANKS = [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
 
 // ===== CASE FILES =====
-// Each case: 5 decisions. "real" is what actually happened (A or B).
+// The first option ("a") in each step is what really happened. Display order is shuffled.
+// cost = how much of the stake a wrong call loses. r = what that call leads to.
 const CASES = [
   {
-    id: "shackleton",
-    tag: "1915–1916 · Antarctica",
-    title: "The Endurance",
-    story: "You lead 27 men on a ship heading for Antarctica. In the Weddell Sea, the ice closes in around you. No radio can reach home. Nobody is coming.",
-    ending: "Every one of Shackleton's 28 men survived. In August 1916, more than a year and a half after the ice first trapped them, he came back for the 22 left on Elephant Island.",
+    id: "shackleton", codename: "Trapped",
+    stake: { label: "Men alive", start: 28, unit: "men", headline: "You brought {v} of 28 men home." },
+    story: "You lead 27 men on an expedition to the far south. Your ship gets stuck fast in the sea ice, hundreds of kilometres from land. No radio can reach anyone. Nobody knows where you are.",
     steps: [
-      { when: "January 1915 · Frozen in",
-        setup: "Your ship is locked solid in the pack ice. Winter is coming, and land is far away.",
-        a: ["Abandon ship", "Load the sledges and walk for land"], b: ["Stay aboard", "Live on the ship and drift with the ice until spring"],
-        real: "B", truth: "The crew stayed aboard and drifted with the ice for about ten months, through the long polar winter." },
-      { when: "November 1915 · The ship is gone",
-        setup: "The ice has crushed Endurance and she sinks. You're camped on the ice with three lifeboats. Marching while dragging them gets you barely a couple of kilometres a day.",
-        a: ["Keep marching", "Drag the boats towards land, however slowly"], b: ["Make camp", "Stop and let the drifting ice carry you north"],
-        real: "B", truth: "After the marches went nowhere, they set up Patience Camp on a floe and let the ice carry them north for months." },
-      { when: "April 1916 · The floe is breaking up",
-        setup: "The ice under your camp is cracking apart. Open water is all around, full of drifting chunks of ice.",
-        a: ["Stay on the floe", "Hang on and hope it holds"], b: ["Launch the boats", "Take to the freezing sea in three small open boats"],
-        real: "B", truth: "They launched the lifeboats and spent about a week at sea before landing on Elephant Island, the first solid ground in over a year." },
-      { when: "April 1916 · Elephant Island",
-        setup: "You're on a bare, freezing island. No ship ever passes. Food is running low, and the nearest whaling station is 1,300 km away across the roughest sea on Earth.",
-        a: ["Wait together", "Ration the food and hope someone searches"], b: ["Sail for help", "Take 5 men in a 7-metre lifeboat"],
-        real: "B", truth: "Shackleton and five men sailed the James Caird for 16 days and reached South Georgia." },
-      { when: "May 1916 · South Georgia",
-        setup: "You've landed on the wrong side of the island. The whaling station is on the far coast. The boat is battered and the men are exhausted.",
-        a: ["Sail around the coast", "Risk the sea again in the battered boat"], b: ["Cross the mountains", "Climb over the island's unmapped peaks on foot"],
-        real: "B", truth: "Shackleton, Worsley and Crean crossed the mountains on foot in about 36 hours and walked into the Stromness whaling station." }
-    ]
+      { when: "Month 1 · Frozen in", setup: "The ship is locked solid in the ice. The long polar winter is coming, and land is very far away.",
+        opts: [
+          { id: "a", t: "Stay aboard", s: "Live on the ship and drift with the ice until spring", cost: 0, r: "The ship keeps everyone warm and fed through the dark months." },
+          { id: "b", t: "Abandon ship", s: "Load the sledges and walk for land", cost: 6, r: "Hauling over broken ice in the winter dark, six men don't make it." },
+          { id: "c", t: "Send a small party for help", s: "Four of your fittest set off on foot", cost: 4, r: "The party vanishes into the ice and is never seen again." } ],
+        truth: "The real crew stayed aboard and drifted with the ice for about ten months, through the whole polar winter." },
+      { when: "Month 10 · The ship is gone", setup: "The ice crushes the ship and she sinks. You're camped on the ice with three heavy lifeboats. Dragging them gets you barely a couple of kilometres a day.",
+        opts: [
+          { id: "a", t: "Make camp", s: "Stop and let the drifting ice carry you north", cost: 0, r: "The men rest and save their strength while the ice does the work." },
+          { id: "b", t: "Keep marching", s: "Drag the boats towards land, however slowly", cost: 4, r: "Hauling tonne-heavy boats wrecks the men. Four collapse and never recover." },
+          { id: "c", t: "Leave the boats", s: "Walk light and fast towards land", cost: 10, r: "When the ice opens up there is no way across. Ten men are stranded." } ],
+        truth: "After two marches that went almost nowhere, they set up camp on a large ice floe and let it carry them north for months." },
+      { when: "Month 15 · The ice is breaking", setup: "The floe under your camp is cracking apart. Open water is all around you, full of drifting chunks of ice.",
+        opts: [
+          { id: "a", t: "Launch the boats", s: "Take to the freezing sea in three small open boats", cost: 0, r: "A brutal week at sea, but every boat reaches land." },
+          { id: "b", t: "Stay on the floe", s: "Hang on and hope it holds", cost: 8, r: "The floe splits in the night. Eight men go into the water." },
+          { id: "c", t: "Split up", s: "Send one boat ahead and keep two on the ice", cost: 5, r: "The lone boat is lost in a storm with five men aboard." } ],
+        truth: "They launched all three lifeboats and spent about a week at sea before landing on a bare island, their first solid ground in over a year." },
+      { when: "Month 15 · A bare island", setup: "You're on a freezing island where no ship ever passes. Food is running low. The nearest whaling station is 1,300 km away across the roughest sea on Earth.",
+        opts: [
+          { id: "a", t: "Sail for help", s: "Take 5 men in a 7-metre lifeboat", cost: 0, r: "Sixteen days of hell in an open boat, but you make it across." },
+          { id: "b", t: "Wait together", s: "Ration the food and hope someone searches", cost: 12, r: "No ship comes. By spring, twelve men have died of cold and hunger." },
+          { id: "c", t: "Everyone sails", s: "Cram all 28 men into the three boats", cost: 9, r: "The smaller boats are swamped in the first big storm." } ],
+        truth: "The leader and five men sailed a 7-metre lifeboat for 16 days and reached the island with the whaling station." },
+      { when: "Month 16 · The wrong side", setup: "You've landed on the wrong side of the island. The whaling station is on the far coast. The boat is wrecked and the men are exhausted.",
+        opts: [
+          { id: "a", t: "Cross the mountains", s: "Climb over the island's unmapped peaks on foot", cost: 0, r: "36 hours without sleep, and you walk into the whaling station." },
+          { id: "b", t: "Sail around the coast", s: "Risk the sea again in the battered boat", cost: 6, r: "The boat breaks up. Back on the other island, six men die waiting." },
+          { id: "c", t: "Rest first", s: "Recover for a few weeks, then decide", cost: 3, r: "The delay is too long for three of the men waiting to be rescued." } ],
+        truth: "Three of them crossed the island's unmapped mountains on foot in about 36 hours and walked into the whaling station." }
+    ],
+    identify: { options: ["Shackleton's Endurance expedition (1914–16)", "Scott's Terra Nova expedition (1910–13)", "The lost Franklin expedition (1845–48)", "The Kon-Tiki voyage (1947)"],
+      clues: ["It happened while the First World War was raging back home.", "The ship was called Endurance."] },
+    ending: "Every one of Shackleton's 28 men survived. In August 1916, he came back for the 22 men left on Elephant Island."
   },
   {
-    id: "apollo13",
-    tag: "April 1970 · Space",
-    title: "Apollo 13",
-    story: "You're three astronauts on the way to the Moon. Then, 300,000 km from Earth, there's a bang. An oxygen tank has exploded.",
-    ending: "Jim Lovell, Jack Swigert and Fred Haise splashed down safely in the Pacific on 17 April 1970.",
+    id: "apollo13", codename: "The Bang",
+    stake: { label: "Life support", start: 100, unit: "%", headline: "Life support held at {v}%." },
+    story: "You're one of three people in a spacecraft, 300,000 km from home. There's a loud bang. Warning lights are everywhere, and something is venting out into space.",
     steps: [
-      { when: "13 April 1970 · The explosion",
-        setup: "The main spacecraft is losing power and oxygen fast. Attached to it is the lunar lander, built to keep two people alive for about two days.",
-        a: ["Stay in the main craft", "Try to save power where you are"], b: ["Move into the lander", "Use it as a lifeboat for all three of you"],
-        real: "B", truth: "The crew powered down the command module and moved into the lunar module, Aquarius, as a lifeboat." },
-      { when: "13 April 1970 · Which way home?",
-        setup: "You could fire the main engine to turn straight back, but it may have been damaged by the explosion. Or you could loop around the Moon.",
-        a: ["Turn straight back", "Fire the main engine and head home now"], b: ["Swing around the Moon", "Let its gravity slingshot you home"],
-        real: "B", truth: "Mission Control didn't trust the damaged main engine, so Apollo 13 looped around the Moon and used its gravity to head home." },
-      { when: "14 April 1970 · Behind the Moon",
-        setup: "You're heading home, but slowly. Supplies are tight. You could fire the lander's engine to speed up, using precious fuel.",
-        a: ["Fire the engine", "Speed up and get home sooner"], b: ["Coast home", "Save fuel and power, take the slow way"],
-        real: "A", truth: "Shortly after rounding the Moon, the crew fired the lunar module's engine to speed up the trip home." },
-      { when: "15 April 1970 · Running out of air",
-        setup: "Carbon dioxide is building up in the lander. The spare filters from the main craft are square, but the lander's holder is round.",
-        a: ["Build an adapter", "Make one from bits and pieces on board"], b: ["Move back to the main craft", "Breathe there, even though power is almost gone"],
-        real: "A", truth: "Engineers on the ground worked out a fix, and the crew built an adapter from cardboard, plastic bags and duct tape. The air cleared." },
-      { when: "17 April 1970 · Coming home",
-        setup: "You need to restart the freezing main capsule for re-entry, but its batteries are low. Turning it on early drains them.",
-        a: ["Power up early", "Check every system well before re-entry"], b: ["Power up late", "Save the batteries for the last few hours"],
-        real: "B", truth: "The command module stayed powered down until the final hours, then was brought back to life with a power-saving checklist written on the ground." }
-    ]
+      { when: "Hour 56 · The bang", setup: "The main craft is losing power and oxygen fast. Docked to it is a smaller craft, built to keep two people alive for about two days.",
+        opts: [
+          { id: "a", t: "Move into the small craft", s: "Use it as a lifeboat for all three of you", cost: 0, r: "Cramped and cold, but you can breathe." },
+          { id: "b", t: "Stay and fix it", s: "Hunt for the fault in the main craft", cost: 40, r: "The oxygen runs low long before you find the problem." },
+          { id: "c", t: "Split up", s: "Two in the small craft, one stays to work", cost: 20, r: "Running both craft drains everything twice as fast." } ],
+        truth: "The real crew shut down the main craft and moved into the smaller one, using it as a lifeboat." },
+      { when: "Hour 57 · Which way home?", setup: "You could fire the main engine and turn straight back, but the explosion may have damaged it. Or you could loop around the Moon.",
+        opts: [
+          { id: "a", t: "Swing around the Moon", s: "Let its gravity slingshot you home", cost: 0, r: "Slower, but it doesn't depend on a damaged engine." },
+          { id: "b", t: "Turn straight back", s: "Fire the main engine and head home now", cost: 30, r: "The engine sputters. You're left on a wild path with far less margin." },
+          { id: "c", t: "Hold and conserve", s: "Do nothing until you understand the damage", cost: 15, r: "Every hour of drifting puts home further out of reach." } ],
+        truth: "Mission Control didn't trust the damaged main engine, so the craft looped around the Moon and used its gravity to head home." },
+      { when: "Hour 79 · Behind the Moon", setup: "You're on the way home, but it's slow and supplies are tight. You could fire the small craft's engine to speed up, using precious fuel.",
+        opts: [
+          { id: "a", t: "Fire the engine", s: "Burn now and get home hours sooner", cost: 0, r: "The burn shaves hours off the trip." },
+          { id: "b", t: "Coast home", s: "Save the fuel and take the slow route", cost: 15, r: "The slow route leaves you short of water and power at the end." },
+          { id: "c", t: "Burn it all", s: "Empty the tank for maximum speed", cost: 25, r: "You overshoot your path and burn more fuel fixing it." } ],
+        truth: "Shortly after rounding the Moon, the crew fired the small craft's engine to speed up the trip home." },
+      { when: "Day 3 · Running out of air", setup: "Carbon dioxide is building up. The spare filters from the main craft are square, but the small craft's holder is round.",
+        opts: [
+          { id: "a", t: "Build an adapter", s: "Make one from bits and pieces on board", cost: 0, r: "Ugly, but it works. The air clears." },
+          { id: "b", t: "Move back to the main craft", s: "Breathe there, even though its power is almost gone", cost: 30, r: "You burn power you'll need to get through re-entry." },
+          { id: "c", t: "Breathe slowly", s: "Rest, move as little as possible and ride it out", cost: 20, r: "It buys hours, not days. Headaches and confusion set in." } ],
+        truth: "Engineers on the ground worked out a fix, and the crew built an adapter from cardboard, plastic bags and duct tape." },
+      { when: "Day 4 · Coming home", setup: "You have to restart the freezing main capsule for re-entry, but its batteries are low. Turning it on early drains them.",
+        opts: [
+          { id: "a", t: "Power up late", s: "Save the batteries for the last few hours", cost: 0, r: "Just enough power left when it counts." },
+          { id: "b", t: "Power up early", s: "Check every system well before re-entry", cost: 25, r: "The batteries are nearly flat by the time you hit the atmosphere." },
+          { id: "c", t: "Skip the checks", s: "Switch on at the last second and hope", cost: 15, r: "A system you didn't check fails at the worst moment." } ],
+        truth: "The main capsule stayed powered down until the final hours, then was brought back to life with a power-saving checklist written on the ground." }
+    ],
+    identify: { options: ["Apollo 13 (1970)", "Apollo 1 (1967)", "Soyuz 11 (1971)", "Gemini 8 (1966)"],
+      clues: ["It was meant to be the third crewed Moon landing.", "Its commander was Jim Lovell."] },
+    ending: "Jim Lovell, Jack Swigert and Fred Haise splashed down safely in the Pacific on 17 April 1970."
   },
   {
-    id: "cuba",
-    tag: "October 1962 · Washington",
-    title: "Thirteen days",
-    story: "You're the President of the United States. Spy photos show the Soviet Union building nuclear missile sites in Cuba, about 150 km from Florida.",
-    ending: "The Soviet Union removed its missiles from Cuba. Months later, the US quietly removed its missiles from Turkey. Nuclear war was avoided.",
+    id: "cuba", codename: "The Line in the Sea",
+    stake: { label: "Chance of peace", start: 100, unit: "%", headline: "The chance of peace held at {v}%." },
+    story: "You lead a superpower. Spy photos show your rival building nuclear missile sites on an island just off your coast. Once they're ready, your cities could be hit within minutes.",
     steps: [
-      { when: "16 October 1962 · The photos",
-        setup: "Your generals want air strikes on the sites before the missiles are ready. Others want a show of force without firing a shot.",
-        a: ["Bomb the sites", "Destroy the missiles now"], b: ["Blockade Cuba", "Use the navy to stop more weapons arriving"],
-        real: "B", truth: "President Kennedy chose a naval blockade, which he called a quarantine, instead of an air strike." },
-      { when: "24 October 1962 · The line in the sea",
-        setup: "Soviet ships are sailing towards your blockade line. Your navy is ready.",
-        a: ["Stop them by force", "Board or fire on the first ship that crosses"], b: ["Hold the line and wait", "Give them time to turn around"],
-        real: "B", truth: "The US held the line and waited. Several Soviet ships stopped or turned back before reaching it." },
-      { when: "26–27 October 1962 · Two letters",
-        setup: "Khrushchev sends a letter offering to remove the missiles if you promise never to invade Cuba. The next day a tougher letter demands more.",
-        a: ["Answer the tough letter", "Deal with the bigger demands"], b: ["Answer the first letter", "Accept that offer and ignore the second"],
-        real: "B", truth: "Kennedy replied to the first, softer letter and treated the second as if it hadn't arrived." },
-      { when: "27 October 1962 · A plane goes down",
-        setup: "An American U-2 spy plane is shot down over Cuba and the pilot is killed. Your military expected to strike back if this happened.",
-        a: ["Strike back", "Hit the missile site that fired"], b: ["Hold fire", "Don't let it spiral"],
-        real: "B", truth: "Kennedy decided not to retaliate, even though the pilot, Rudolf Anderson, had been killed." },
-      { when: "27 October 1962 · The deal",
-        setup: "The Soviets want the US to remove its own nuclear missiles from Turkey, near the Soviet border. Doing it publicly would look like a climbdown.",
-        a: ["Refuse", "Never trade away your own missiles"], b: ["Agree secretly", "Remove them later, as long as it stays quiet"],
-        real: "B", truth: "Robert Kennedy privately told the Soviet ambassador that the missiles in Turkey would go, as long as it was never part of the public deal." }
-    ]
+      { when: "Day 1 · The photos", setup: "Your generals want air strikes before the missiles are ready. Others want a show of force without firing a shot.",
+        opts: [
+          { id: "a", t: "Blockade the island", s: "Use your navy to stop more weapons arriving", cost: 0, r: "Firm, but it leaves your rival room to back down." },
+          { id: "b", t: "Bomb the sites", s: "Destroy the missiles now", cost: 40, r: "Some missiles survive the strikes, and your rival is pushed towards war." },
+          { id: "c", t: "Talk in secret", s: "Keep it quiet and negotiate", cost: 15, r: "The sites get finished while you talk." } ],
+        truth: "The real leader chose a naval blockade, called a 'quarantine', instead of air strikes." },
+      { when: "Day 9 · The line in the sea", setup: "Your rival's ships are sailing towards your blockade line. Your navy is ready.",
+        opts: [
+          { id: "a", t: "Hold and wait", s: "Give them time to turn around", cost: 0, r: "Tense hours, and then the ships slow down." },
+          { id: "b", t: "Fire on the first ship", s: "Show them the line is real", cost: 40, r: "A sinking ship with hundreds aboard. Now both sides are at war footing." },
+          { id: "c", t: "Board every ship", s: "Stop and search them by force", cost: 25, r: "A fight breaks out on deck, and each side blames the other." } ],
+        truth: "They held the line and waited. Several of the rival's ships stopped or turned back before reaching it." },
+      { when: "Day 11 · Two letters", setup: "Your rival writes offering to remove the missiles if you promise never to invade the island. The next day, a tougher letter demands more.",
+        opts: [
+          { id: "a", t: "Answer the first letter", s: "Accept that offer and ignore the second", cost: 0, r: "You give your rival a way out they've already offered." },
+          { id: "b", t: "Answer the tough letter", s: "Deal with the bigger demands", cost: 15, r: "Talks drag on while the missiles get closer to ready." },
+          { id: "c", t: "Send an ultimatum", s: "Remove them in 24 hours or else", cost: 30, r: "Your rival can't back down in public without looking weak." } ],
+        truth: "The real leader replied to the first, softer letter and treated the second as if it had never arrived." },
+      { when: "Day 12 · A plane goes down", setup: "One of your spy planes is shot down over the island and the pilot is killed. Your military expected to strike back if this happened.",
+        opts: [
+          { id: "a", t: "Hold fire", s: "Don't let it spiral", cost: 0, r: "Painful, but the talks survive." },
+          { id: "b", t: "Strike the site that fired", s: "Answer force with force", cost: 40, r: "Your rival's commanders on the island fire back." },
+          { id: "c", t: "Invade the island", s: "End the threat for good", cost: 50, r: "Your troops land, and they aren't ready for the weapons waiting for them." } ],
+        truth: "The real leader decided not to retaliate, even though the pilot had been killed." },
+      { when: "Day 12 · The deal", setup: "Your rival also wants you to remove your own missiles from a country on their border. Doing it in public would look like a climbdown.",
+        opts: [
+          { id: "a", t: "Agree in secret", s: "Remove them later, as long as it stays quiet", cost: 0, r: "Both sides get to say they won." },
+          { id: "b", t: "Refuse", s: "Never trade away your own missiles", cost: 25, r: "The talks collapse on the brink." },
+          { id: "c", t: "Agree in public", s: "Announce the trade openly", cost: 10, r: "Peace holds, but your allies feel betrayed." } ],
+        truth: "In private, the leader's brother promised the rival's ambassador the missiles would go, as long as it was never part of the public deal." }
+    ],
+    identify: { options: ["The Cuban Missile Crisis (1962)", "The Berlin Blockade (1948)", "The Able Archer scare (1983)", "The Suez Crisis (1956)"],
+      clues: ["It lasted thirteen days.", "The two leaders were Kennedy and Khrushchev."] },
+    ending: "The Soviet Union removed its missiles from Cuba. Months later, the US quietly removed its missiles from Turkey."
   },
   {
-    id: "apollo11",
-    tag: "July 1969 · The Moon",
-    title: "The first landing",
-    story: "You're Neil Armstrong, flying the lunar lander Eagle down to the Moon's surface with Buzz Aldrin. Nobody has ever done this before.",
-    ending: "Eagle landed safely on 20 July 1969. Armstrong and Aldrin walked on the Moon and made it back home with Michael Collins.",
+    id: "apollo11", codename: "The Descent",
+    stake: { label: "Landing chance", start: 100, unit: "%", headline: "Landing chance held at {v}%." },
+    story: "You and one other pilot are flying a fragile craft down to a dusty, airless surface. Your fuel is limited, your computer is primitive, and millions of people are listening in.",
     steps: [
-      { when: "20 July 1969 · Alarms",
-        setup: "Partway down, the guidance computer flashes alarms you've never seen in training: 1202, then 1201.",
-        a: ["Abort the landing", "Fire the ascent engine and get out"], b: ["Keep going", "Trust Mission Control if they say it's safe"],
-        real: "B", truth: "Mission Control worked out the computer was overloaded but still doing its key jobs, and called 'Go'. Eagle kept descending." },
-      { when: "20 July 1969 · Boulders ahead",
-        setup: "The autopilot is steering you towards a crater full of boulders the size of cars.",
-        a: ["Let the computer land", "It's flying the planned course"], b: ["Take manual control", "Fly past the boulders yourself"],
-        real: "B", truth: "Armstrong took over manual control and flew Eagle long, past the boulder field, looking for a clear spot." },
-      { when: "20 July 1969 · Fuel warning",
-        setup: "Mission Control calls out that fuel is running very low. You still haven't found a safe place to land.",
-        a: ["Abort now", "Don't risk running dry"], b: ["Keep searching", "Find a spot in the seconds you have left"],
-        real: "B", truth: "Armstrong kept looking and set Eagle down with very little fuel to spare. 'The Eagle has landed.'" },
-      { when: "20 July 1969 · Safely down",
-        setup: "The plan says you sleep for several hours before going outside. But you're both wide awake.",
-        a: ["Stick to the plan", "Rest first, then go outside"], b: ["Go out early", "Ask to skip the rest period"],
-        real: "B", truth: "The crew asked to skip the rest period, and Armstrong stepped onto the Moon hours earlier than planned." },
-      { when: "21 July 1969 · Getting home",
-        setup: "Back inside, you find a broken switch for the circuit that arms the engine you need to leave the Moon.",
-        a: ["Wait for instructions", "Let Mission Control find a workaround"], b: ["Improvise", "Push the switch in with a felt-tip pen"],
-        real: "B", truth: "Buzz Aldrin pushed a felt-tip pen into the broken switch to close the circuit, and Eagle lifted off on time." }
-    ]
+      { when: "Minute 5 · Alarms", setup: "Partway down, the computer flashes alarm codes you never saw in training, again and again.",
+        opts: [
+          { id: "a", t: "Keep going", s: "Trust the ground team if they say it's safe", cost: 0, r: "The computer is overloaded, but it's still doing the important jobs." },
+          { id: "b", t: "Abort", s: "Fire the escape engine and get out", cost: 50, r: "You're safe, but the landing never happens." },
+          { id: "c", t: "Restart the computer", s: "Clear the errors and start over", cost: 30, r: "It goes dark at exactly the wrong moment." } ],
+        truth: "The ground team worked out the computer was overloaded but still doing its key jobs, and called 'Go'. The descent continued." },
+      { when: "Minute 10 · Boulders", setup: "The autopilot is steering you towards a crater full of boulders the size of cars.",
+        opts: [
+          { id: "a", t: "Take manual control", s: "Fly past the boulders yourself", cost: 0, r: "You skim over the crater, looking for flat ground." },
+          { id: "b", t: "Let the computer land", s: "It's flying the planned course", cost: 40, r: "A leg lands on a boulder and the craft tips." },
+          { id: "c", t: "Hover and wait", s: "See if a clear spot appears", cost: 20, r: "Hovering burns fuel you don't have." } ],
+        truth: "The commander took manual control and flew past the boulder field, looking for a clear spot." },
+      { when: "Minute 12 · Fuel warning", setup: "The ground calls out that fuel is running very low. You still haven't found a safe place to land.",
+        opts: [
+          { id: "a", t: "Keep searching", s: "Find a spot in the seconds you have left", cost: 0, r: "There. Flat ground. Contact." },
+          { id: "b", t: "Abort now", s: "Don't risk running dry", cost: 40, r: "You make it out alive, but you never touch the surface." },
+          { id: "c", t: "Drop where you are", s: "Put it down on rough ground", cost: 25, r: "A hard landing bends a leg and damages the craft." } ],
+        truth: "The commander kept looking and set the craft down with very little fuel to spare." },
+      { when: "Hour 1 · Safely down", setup: "The plan says you sleep for several hours before going outside. But you're both wide awake.",
+        opts: [
+          { id: "a", t: "Go out early", s: "Ask to skip the rest period", cost: 0, r: "The whole world gets to watch, live." },
+          { id: "b", t: "Stick to the plan", s: "Rest first, then go outside", cost: 5, r: "Nobody sleeps, and you lose hours outside." },
+          { id: "c", t: "Stay inside", s: "Don't risk the walk at all", cost: 30, r: "The mission counts, but the pictures never happen." } ],
+        truth: "The crew asked to skip the rest period, and stepped outside hours earlier than planned." },
+      { when: "Before take-off · A broken switch", setup: "Back inside, you find a broken switch for the circuit that arms the engine you need to leave.",
+        opts: [
+          { id: "a", t: "Improvise", s: "Push the switch in with a felt-tip pen", cost: 0, r: "The circuit closes. You're going home." },
+          { id: "b", t: "Wait for instructions", s: "Let the ground team find a workaround", cost: 10, r: "They find a fix, but you lift off late with less margin." },
+          { id: "c", t: "Force it", s: "Jam it in with your fingers", cost: 25, r: "The stub snaps off completely." } ],
+        truth: "The second pilot pushed a felt-tip pen into the broken switch to close the circuit, and they lifted off on time." }
+    ],
+    identify: { options: ["Apollo 11 (1969)", "Apollo 12 (1969)", "Apollo 15 (1971)", "Apollo 17 (1972)"],
+      clues: ["No human had ever landed there before.", "The commander was Neil Armstrong."] },
+    ending: "Neil Armstrong and Buzz Aldrin landed on the Moon on 20 July 1969, and made it home with Michael Collins."
   }
 ];
 
-// ===== THE GAME =====
-// Mix up which side the real answer is on, the same way for every player, so "always pick B" never works.
-CASES.forEach((cs) => cs.steps.forEach((st, i) => {
-  let h = 0; const key = cs.id + i;
-  for (let k = 0; k < key.length; k++) h = (h * 31 + key.charCodeAt(k)) >>> 0;
-  if (h % 2 === 1) { const t = st.a; st.a = st.b; st.b = t; st.real = st.real === "A" ? "B" : "A"; }
-}));
+// ===== HELPERS =====
 const $ = (id) => document.getElementById(id);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 function dayKey(date) { const d = date || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-const dayIndex = Math.max(0, Math.round((new Date(dayKey() + "T00:00:00") - new Date(START_DATE + "T00:00:00")) / 86400000));
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuffled(key, arr) {
+  const a = arr.slice(); let h = hash(key);
+  for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+// ===== SOUND (made in the browser, no files) =====
+const Sound = (() => {
+  let ctx = null, on = store.get("yc-sound", true);
+  function ac() {
+    if (!on) return null;
+    try {
+      if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    } catch (e) { return null; }
+  }
+  function tone(f, d, type, vol, f2, delay) {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.03);
+  }
+  function noise(d, vol, cutoff, delay) {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + (delay || 0), b = c.createBuffer(1, Math.max(1, Math.floor(c.sampleRate * d)), c.sampleRate), ch = b.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / ch.length, 2);
+    const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = b; fl.type = "lowpass"; fl.frequency.value = cutoff || 800; g.gain.value = vol || 0.3;
+    s.connect(fl); fl.connect(g); g.connect(c.destination); s.start(t);
+  }
+  return {
+    isOn: () => on,
+    toggle() { on = !on; store.set("yc-sound", on); if (on) tone(660, 0.06, "square", 0.05); return on; },
+    click() { tone(700, 0.045, "square", 0.04); },
+    open() { noise(0.35, 0.18, 2200); tone(196, 0.25, "triangle", 0.07, 262, 0.05); },
+    tick() { tone(1250, 0.03, "square", 0.035); },
+    hit() { noise(0.14, 0.55, 450); tone(523, 0.12, "triangle", 0.13, null, 0.06); tone(784, 0.26, "triangle", 0.13, null, 0.16); },
+    miss() { noise(0.18, 0.6, 320); tone(170, 0.4, "sawtooth", 0.06, 85, 0.04); },
+    froze() { tone(330, 0.6, "sawtooth", 0.06, 110); noise(0.2, 0.4, 300, 0.05); },
+    clue() { tone(880, 0.08, "sine", 0.09); tone(1175, 0.14, "sine", 0.07, null, 0.08); },
+    finale(good) { (good ? [523, 659, 784, 1047] : [392, 330, 262]).forEach((f, i) => tone(f, 0.3, "triangle", 0.11, null, i * 0.13)); }
+  };
+})();
+
+// ===== STATE =====
+const today = dayKey();
+const dayIndex = Math.max(0, Math.round((new Date(today + "T00:00:00") - new Date(START_DATE + "T00:00:00")) / 86400000));
 const C = CASES[dayIndex % CASES.length];
 const number = dayIndex + 1;
-const today = dayKey();
-
 let sb = null;
-if (SUPABASE_URL && SUPABASE_KEY && window.supabase) { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
+if (SUPABASE_URL && SUPABASE_KEY && window.supabase) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; } }
 
-// progress = { picks: ["A","B",...], case: id }
-let progress = store.get("yc-progress-" + today, { case: C.id, picks: [] });
-if (progress.case !== C.id) progress = { case: C.id, picks: [] };
-function save() { store.set("yc-progress-" + today, progress); }
+let P = store.get("yc-p-" + today, null);
+if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
+function save() { store.set("yc-p-" + today, P); }
 
-function show(id) { ["intro", "decide", "after", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
-
-function drawDots(el, upto) {
-  el.textContent = "";
-  for (let i = 0; i < 5; i++) {
-    const d = document.createElement("div");
-    const p = progress.picks[i];
-    d.className = "dot" + (p ? (p === C.steps[i].real ? " hit" : " miss") : (i === upto ? " now" : ""));
-    el.appendChild(d);
-  }
+function show(id) { ["intro", "decide", "after", "identify", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v + " / " + C.stake.start; }
+function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : "−" + cost + " " + C.stake.unit; }
+function drawMeter(p) {
+  const f = P.stake / C.stake.start;
+  $(p + "Label").textContent = C.stake.label; $(p + "Val").textContent = fmtStake(p === "m0" ? C.stake.start : P.stake);
+  const fill = $(p + "Fill"); fill.style.width = (p === "m0" ? 100 : f * 100) + "%";
+  fill.className = "mfill" + (p !== "m0" && f < 0.4 ? " bad" : p !== "m0" && f < 0.8 ? " warn" : "");
+}
+function drawDots(id, upto) {
+  const box = $(id); box.textContent = "";
+  for (let i = 0; i < 5; i++) { const p = P.picks[i]; box.appendChild(el("div", "dot" + (p ? (p === "a" ? " hit" : " miss") : (i === upto ? " now" : "")))); }
+}
+function optById(st, id) { return st.opts.find((o) => o.id === id); }
+function history() { return store.get("yc-history", {}); }
+function streakBefore(hist) { let s = 0; for (let i = 1; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (hist[dayKey(d)]) s++; else break; } return s; }
+function updatePill() {
+  const hist = history(), s = streakBefore(hist) + (hist[today] ? 1 : 0);
+  $("streak").textContent = s > 1 ? s + "-DAY STREAK" : "DAY " + number;
 }
 
+// ===== SCREENS =====
 function showIntro() {
-  $("tag").textContent = "No. " + String(number).padStart(3, "0") + " · " + C.tag;
-  $("title").textContent = C.title;
+  $("tag").textContent = "No. " + String(number).padStart(3, "0") + " · Identity classified";
+  $("title").textContent = C.codename;
   $("story").textContent = C.story;
+  drawMeter("m0");
   show("intro");
+}
+
+let timerId = null, lastSec = null;
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function runTimer(i) {
+  stopTimer(); lastSec = null;
+  const step = () => {
+    const left = Math.max(0, TIME_LIMIT - (Date.now() - P.started[i]) / 1000), s = Math.ceil(left);
+    $("tFill").style.width = (left / TIME_LIMIT * 100) + "%";
+    $("tNum").textContent = s + "s";
+    $("timer").classList.toggle("low", left <= 5);
+    if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) Sound.tick(); lastSec = s; }
+    if (left <= 0) { stopTimer(); pick("t"); return false; }
+    return true;
+  };
+  if (step()) timerId = setInterval(step, 100);
 }
 
 function showDecision(i) {
   const st = C.steps[i];
-  drawDots($("dots1"), i);
+  drawDots("dots1", i); drawMeter("m1");
   $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5";
   $("stepWhen").textContent = st.when;
   $("stepSetup").textContent = st.setup;
-  $("aTitle").textContent = st.a[0]; $("aSub").textContent = st.a[1];
-  $("bTitle").textContent = st.b[0]; $("bSub").textContent = st.b[1];
+  const box = $("choices"); box.textContent = "";
+  shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
+    const b = el("button", "choice"); b.type = "button";
+    b.appendChild(el("span", "letter", "ABC"[k]));
+    const t = el("span"); t.appendChild(el("span", "ctitle", o.t)); t.appendChild(el("span", "csub", o.s)); b.appendChild(t);
+    b.addEventListener("click", () => { Sound.click(); pick(o.id); });
+    box.appendChild(b);
+  });
+  if (!P.started[i]) { P.started[i] = Date.now(); save(); }
   show("decide");
+  runTimer(i);
 }
 
-async function counts(stepIndex) {
+function pick(id) {
+  const i = P.picks.length; if (i >= 5) return;
+  stopTimer();
+  const st = C.steps[i], used = (Date.now() - P.started[i]) / 1000;
+  const cost = id === "t" ? Math.max.apply(null, st.opts.map((o) => o.cost)) : optById(st, id).cost;
+  P.picks.push(id); P.times.push(Math.min(TIME_LIMIT, Math.round(used * 10) / 10));
+  P.stake = Math.max(0, P.stake - cost); P.lastCost = cost; save();
+  if (sb && id !== "t") { sb.from("votes").insert({ dilemma_id: C.id + "-" + (i + 1), choice: id }).then(() => {}, () => {}); }
+  showAfter(i, true);
+}
+
+async function voteCounts(i) {
   if (!sb) return null;
   try {
-    const { data, error } = await sb.rpc("vote_counts", { d: C.id + "-" + (stepIndex + 1) });
+    const { data, error } = await sb.rpc("vote_counts", { d: C.id + "-" + (i + 1) });
     if (error || !data) return null;
-    const c = { A: 0, B: 0 };
-    data.forEach((r) => { if (r.choice === "A" || r.choice === "B") c[r.choice] = Number(r.n) || 0; });
+    const c = { a: 0, b: 0, c: 0 };
+    data.forEach((r) => { if (r.choice in c) c[r.choice] = Number(r.n) || 0; });
     return c;
   } catch (e) { return null; }
 }
 
-async function showAfter(i) {
-  const st = C.steps[i], pick = progress.picks[i], hit = pick === st.real;
-  drawDots($("dots2"), -1);
-  $("afterLabel").textContent = "Decision " + (i + 1) + " of 5 · you chose " + pick;
-  $("stamp").textContent = hit ? "MATCHED HISTORY" : "HISTORY DISAGREED";
-  $("stamp").className = "stamp " + (hit ? "hit" : "miss");
-  $("aName").textContent = "A · " + st.a[0] + (pick === "A" ? " (you)" : "");
-  $("bName").textContent = "B · " + st.b[0] + (pick === "B" ? " (you)" : "");
-  $("rowA").className = pick === "A" ? "mine" : ""; $("rowB").className = pick === "B" ? "mine" : "";
-  $("aFill").style.width = "0"; $("bFill").style.width = "0"; $("aPct").textContent = ""; $("bPct").textContent = "";
+async function showAfter(i, fresh) {
+  const st = C.steps[i], id = P.picks[i], hit = id === "a", froze = id === "t";
+  const cost = id === "t" ? Math.max.apply(null, st.opts.map((o) => o.cost)) : optById(st, id).cost;
+  drawDots("dots2", -1); drawMeter("m2");
+  $("afterLabel").textContent = "Decision " + (i + 1) + " of 5" + (hit && P.times[i] != null ? " · " + P.times[i] + "s" : "");
+  const stamp = $("stamp");
+  stamp.className = ""; void stamp.offsetWidth;
+  stamp.className = "stamp " + (hit ? "hit" : "miss");
+  stamp.textContent = hit ? "MATCHED HISTORY" : froze ? "YOU FROZE" : "HISTORY DISAGREED";
+  const loss = $("loss"); loss.textContent = "";
+  if (hit) { loss.appendChild(el("b", "ok", "No losses. ")); loss.appendChild(document.createTextNode(optById(st, "a").r)); }
+  else { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(froze ? "You hesitated, and events made the choice for you." : optById(st, id).r)); }
+  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); }
+
+  const list = $("barsList"); list.textContent = "";
+  const rows = {};
+  shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
+    const row = el("div", o.id === id ? "mine" : "");
+    const top = el("div", "barrow"), name = el("span", null, "ABC"[k] + " · " + o.t);
+    if (o.id === "a") name.appendChild(el("span", "hist", "HISTORY"));
+    const pct = el("span"); top.appendChild(name); top.appendChild(pct); row.appendChild(top);
+    const tr = el("div", "track"), fill = el("div", "fill"); tr.appendChild(fill); row.appendChild(tr);
+    list.appendChild(row); rows[o.id] = { pct, fill };
+  });
   $("truth").textContent = st.truth;
-  $("next").textContent = i < 4 ? "Next decision" : "See your score";
+  $("next").textContent = i < 4 ? "Next decision" : "Final question: name the event";
   show("after");
-  const c = await counts(i);
-  if (c && c.A + c.B > 0) {
-    const t = c.A + c.B, pa = Math.round(c.A / t * 100), pb = 100 - pa;
-    $("aPct").textContent = pa + "%"; $("bPct").textContent = pb + "%";
-    requestAnimationFrame(() => { $("aFill").style.width = pa + "%"; $("bFill").style.width = pb + "%"; });
-    $("voteNote").textContent = t.toLocaleString() + (t === 1 ? " player so far" : " players so far");
+  const c = await voteCounts(i);
+  const total = c ? c.a + c.b + c.c : 0;
+  if (total > 0) {
+    Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
+    $("voteNote").textContent = total.toLocaleString() + (total === 1 ? " player so far" : " players so far");
   } else {
     $("voteNote").textContent = sb ? "You're one of the first to play today." : "Live percentages are coming soon.";
   }
 }
 
-function scoreOf() { return progress.picks.reduce((n, p, i) => n + (p === C.steps[i].real ? 1 : 0), 0); }
-function verdict(s) {
-  if (s === 5) return "You'd have written the history books.";
-  if (s === 4) return "You'd have made it. Just.";
-  if (s === 3) return "Half the crew would have made it home.";
-  if (s >= 1) return "History is glad you weren't in charge.";
-  return "Nobody's coming home.";
+function showIdentify() {
+  drawDots("dots3", -1);
+  const clues = $("clues"); clues.textContent = "";
+  for (let k = 0; k < P.clues; k++) clues.appendChild(el("div", "clue", "Clue " + (k + 1) + ": " + C.identify.clues[k]));
+  const cb = $("clueBtn");
+  cb.disabled = P.clues >= C.identify.clues.length;
+  cb.textContent = cb.disabled ? "No more clues" : "Open a clue (−" + CLUE_COST + " pts)";
+  const box = $("idChoices"); box.textContent = "";
+  shuffled(C.id + "-identify", C.identify.options).forEach((o, k) => {
+    const b = el("button", "choice slim"); b.type = "button";
+    b.appendChild(el("span", "letter", "ABCD"[k])); b.appendChild(el("span", "ctitle", o));
+    b.addEventListener("click", () => {
+      if (P.guess) return;
+      P.guess = o; save();
+      o === C.identify.options[0] ? Sound.hit() : Sound.miss();
+      showFinal(true);
+    });
+    box.appendChild(b);
+  });
+  show("identify");
 }
 
-function renderWeek() {
-  const hist = store.get("yc-history", {});
+function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
+
+function scoreBreakdown(prevStreak) {
+  const matched = P.picks.filter((x) => x === "a").length;
+  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(50 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
+  const survive = Math.round(200 * P.stake / C.stake.start);
+  const idOK = P.guess === C.identify.options[0];
+  const idPts = idOK ? Math.max(0, 150 - CLUE_COST * P.clues) : 0;
+  const mult = Math.round((1 + Math.min(prevStreak, 10) * 0.1) * 10) / 10;
+  const base = matched * 100 + speed + survive + idPts;
+  return { matched, speed, survive, idOK, idPts, mult, base, total: Math.round(base * mult) };
+}
+
+function pathString() { return P.picks.join(""); }
+
+async function showFinal(fresh) {
+  const hist = history();
+  const prev = hist[today] ? hist[today].prev : streakBefore(hist);
+  const S = scoreBreakdown(prev);
+  const career = store.get("yc-career", { points: 0, seals: {} });
+  const before = career.points;
+  if (!hist[today]) {
+    hist[today] = { case: C.id, matched: S.matched, pts: S.total, prev: prev };
+    store.set("yc-history", hist);
+    career.points += S.total;
+    if (S.matched === 5) career.seals[C.id] = true;
+    store.set("yc-career", career);
+  }
+  updatePill();
+  const f = P.stake / C.stake.start;
+
+  $("finalLabel").textContent = "Case file #" + number + " · " + C.codename;
+  $("headline").textContent = C.stake.headline.replace("{v}", P.stake);
+  $("subline").textContent = f === 1 ? "Exactly what history did." : f >= 0.75 ? "You'd have made it. Just." : f >= 0.4 ? "Costly. History did better." : f > 0 ? "History is glad you weren't in charge." : "Nobody would have made it.";
+
+  const g = $("grid5"); g.textContent = "";
+  P.picks.forEach((p, i) => g.appendChild(el("div", "sq" + (p === "a" ? " hit" : ""), p === "t" ? "!" : String(i + 1))));
+
+  const stats = $("stats"); stats.textContent = "";
+  const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
+  row("Matched history: " + S.matched + "/5", "+" + S.matched * 100);
+  row("Speed bonus", "+" + S.speed);
+  row(C.stake.label + ": " + fmtStake(P.stake), "+" + S.survive);
+  row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
+  if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
+  row("Today's total", String(S.total), "total");
+
+  // count-up
+  const tot = $("total"), t0 = performance.now();
+  const count = (now) => { const k = Math.min(1, (now - t0) / 900); tot.textContent = Math.round(S.total * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(count); };
+  if (fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(count); else tot.textContent = S.total.toLocaleString();
+  if (fresh) setTimeout(() => Sound.finale(f >= 0.75), 250);
+
+  $("reveal").textContent = C.identify.options[0];
+  $("ending").textContent = C.ending;
+
+  const r = $("recap"); r.textContent = "";
+  C.steps.forEach((st, i) => {
+    const p = P.picks[i], hit = p === "a", line = el("div");
+    line.appendChild(el("b", null, (i + 1) + ". " + (hit ? "Matched: " : p === "t" ? "Froze: " : "Missed: ")));
+    const real = optById(st, "a").t;
+    line.appendChild(document.createTextNode(hit ? real : p === "t" ? "ran out of time (history: " + real + ")" : optById(st, p).t + " (history: " + real + ")"));
+    r.appendChild(line);
+  });
+
+  // rank
+  const ri = rankFor(career.points), nextR = RANKS[ri + 1];
+  $("rank").textContent = RANKS[ri][1];
+  $("career").textContent = career.points.toLocaleString() + " pts";
+  if (nextR) {
+    const lo = RANKS[ri][0];
+    $("rankFill").style.width = ((career.points - lo) / (nextR[0] - lo) * 100) + "%";
+    $("rankNext").textContent = (nextR[0] - career.points).toLocaleString() + " pts to " + nextR[1];
+  } else { $("rankFill").style.width = "100%"; $("rankNext").textContent = "Top rank. History bows to you."; }
+  if (fresh && rankFor(before) < ri) { setTimeout(() => { Sound.finale(true); toast("Promoted to " + RANKS[ri][1] + "!"); }, 1200); }
+
+  // seals
+  const playedIds = {}; Object.keys(hist).forEach((k) => { playedIds[hist[k].case] = true; });
+  const seals = $("seals"); seals.textContent = "";
+  let gold = 0;
+  CASES.forEach((cs, k) => {
+    const has = career.seals[cs.id]; if (has) gold++;
+    const s = el("div", "s2" + (has ? " gold" : playedIds[cs.id] ? " played" : ""), has ? "★" : playedIds[cs.id] ? "#" + (k + 1) : "?");
+    s.title = playedIds[cs.id] ? cs.codename : "Not opened yet";
+    seals.appendChild(s);
+  });
+  $("sealNote").textContent = "Gold seals: " + gold + " of " + CASES.length + ". Match all 5 decisions on a case to seal it.";
+
+  renderWeek(hist);
+  show("final");
+  rarity();
+}
+
+async function rarity() {
+  if (!sb) return;
+  try {
+    if (!P.sent) { const { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString() }); if (!error) { P.sent = true; save(); } }
+    const { data, error } = await sb.rpc("path_rarity", { c: C.id, p: pathString() });
+    if (error || !data || !data[0]) return;
+    const total = Number(data[0].total) || 0, same = Number(data[0].same) || 0, perfect = Number(data[0].perfect) || 0;
+    if (total < 1 || same < 1) return;
+    window.__rare = total / same;
+    $("rareN").textContent = same === total ? "You're one of the first " + total : "1 in " + Math.round(total / same).toLocaleString();
+    $("rareSub").textContent = (same === total ? "Everyone so far made the same calls as you. " : "players made exactly your calls. ") + "Only " + (Math.round(perfect / total * 1000) / 10) + "% matched history perfectly.";
+    $("rare").hidden = false;
+  } catch (e) {}
+}
+
+function renderWeek(hist) {
   const wk = $("week"); wk.textContent = "";
   for (let i = 6; i >= 0; i--) {
     const d = new Date(); d.setDate(d.getDate() - i);
     const h = hist[dayKey(d)];
-    const el = document.createElement("div");
-    el.className = "day" + (h ? (h.score >= 3 ? " hit" : " miss") : "");
-    wk.appendChild(el);
+    wk.appendChild(el("div", "day" + (h ? (h.matched >= 3 ? " hit" : " miss") : "")));
   }
-  let s = 0; const startAt = hist[today] ? 0 : 1;
-  for (let i = startAt; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (hist[dayKey(d)]) s++; else break; }
-  $("streak").textContent = s > 1 ? s + "-DAY STREAK" : "DAY " + number;
 }
 
-function showFinal() {
-  const s = scoreOf();
-  const hist = store.get("yc-history", {}); hist[today] = { case: C.id, score: s }; store.set("yc-history", hist);
-  $("finalLabel").textContent = "Case file #" + number + " · " + C.title;
-  $("score").textContent = s + "/5";
-  $("finalTitle").textContent = verdict(s);
-  const g = $("grid5"); g.textContent = "";
-  C.steps.forEach((st, i) => { const q = document.createElement("div"); q.className = "sq" + (progress.picks[i] === st.real ? " hit" : ""); q.textContent = i + 1; g.appendChild(q); });
-  $("ending").textContent = C.ending;
-  const r = $("recap"); r.textContent = "";
-  C.steps.forEach((st, i) => {
-    const p = progress.picks[i], hit = p === st.real, line = document.createElement("div");
-    const b = document.createElement("b"); b.textContent = (i + 1) + ". " + (hit ? "Matched: " : "Missed: ");
-    line.appendChild(b);
-    line.appendChild(document.createTextNode((p === "A" ? st.a[0] : st.b[0]) + (hit ? "" : " (history: " + (st.real === "A" ? st.a[0] : st.b[0]) + ")")));
-    r.appendChild(line);
-  });
-  renderWeek();
-  show("final");
-}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 2400); }
 
-function pick(c) {
-  const i = progress.picks.length;
-  if (i >= 5) return;
-  progress.picks.push(c); save();
-  if (sb) { sb.from("votes").insert({ dilemma_id: C.id + "-" + (i + 1), choice: c }).then(() => {}, () => {}); }
-  showAfter(i);
-}
-
-function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 2200); }
-
-$("start").addEventListener("click", () => showDecision(progress.picks.length));
-document.querySelectorAll(".choice").forEach((b) => b.addEventListener("click", () => pick(b.dataset.c)));
-$("next").addEventListener("click", () => { const i = progress.picks.length; if (i >= 5) showFinal(); else showDecision(i); });
+// ===== EVENTS =====
+$("snd").textContent = Sound.isOn() ? "SOUND ON" : "SOUND OFF";
+$("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").textContent = on ? "SOUND ON" : "SOUND OFF"; $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
+$("start").addEventListener("click", () => { Sound.open(); showDecision(P.picks.length); });
+$("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else showDecision(i); });
+$("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
 $("followLink").href = TIKTOK;
 $("share").addEventListener("click", async () => {
-  const s = scoreOf();
-  const squares = C.steps.map((st, i) => (progress.picks[i] === st.real ? "🟧" : "⬛")).join("");
-  const text = "Your Call #" + number + ": " + C.title + "\n" + squares + " " + s + "/5 matched history\nWould you have survived?";
-  const url = location.href.split("#")[0];
+  Sound.click();
+  const S = scoreBreakdown(history()[today] ? history()[today].prev : 0);
+  const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
+  const lines = ["Your Call #" + number + ": " + C.codename, squares + " " + S.matched + "/5 matched history",
+    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? " · Event named" : ""), S.total.toLocaleString() + " pts · " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+  if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
+  const text = lines.join("\n"), url = location.href.split("#")[0];
   try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { return; }
   try { await navigator.clipboard.writeText(text + "\n" + url); toast("Copied. Paste it anywhere."); } catch (e) { toast("Couldn't copy on this browser."); }
 });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("decide").hidden) runTimer(P.picks.length); });
 
-// Start where the player left off today
-renderWeek();
-if (progress.picks.length >= 5) showFinal();
-else if (progress.picks.length > 0) showAfter(progress.picks.length - 1);
+// ===== RESUME WHERE THEY LEFT OFF =====
+updatePill();
+const n = P.picks.length;
+if (n >= 5 && P.guess) showFinal(false);
+else if (n >= 5) showIdentify();
+else if (P.started[n]) showDecision(n);
+else if (n > 0) showAfter(n - 1, false);
 else showIntro();
 
 </script>
