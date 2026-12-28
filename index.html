@@ -424,9 +424,6 @@
       <div class="muted" style="margin-bottom:8px">Your last 7 days</div>
       <div class="week" id="week"></div>
     </div>
-    <a class="link" id="followLink" href="#" target="_blank" rel="noopener">
-      <span><span class="ctitle">Watch the stories</span><span class="csub">@yourcall.stories on TikTok</span></span><b aria-hidden="true">→</b>
-    </a>
     <div class="foot">
       <button type="button" class="btn" id="share">Share your result</button>
       <div class="muted center">Bellamy rings again at midnight</div>
@@ -442,7 +439,6 @@
 const SUPABASE_URL = "";
 const SUPABASE_KEY = "";
 const START_DATE = "2026-12-28"; // Day 1
-const TIKTOK = "https://www.tiktok.com/@yourcall.stories";
 const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
 const RANKS = [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
@@ -1278,7 +1274,6 @@ $("bonusDone").addEventListener("click", () => { Sound.click(); showFinal(true);
 document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) Sound.ringStart(); }, { once: true });
 $("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else incoming(i, () => showDecision(i)); });
 $("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
-$("followLink").href = TIKTOK;
 $("share").addEventListener("click", async () => {
   Sound.click();
   const S = scoreBreakdown(history()[today] ? history()[today].prev : 0);
