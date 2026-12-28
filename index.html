@@ -232,6 +232,13 @@
   .try { width:10px; height:10px; border-radius:5px; background:var(--green); box-shadow:0 0 8px rgba(123,211,137,.8); }
   .try.used { background:var(--line); box-shadow:none; }
   .shake { animation:shakeX .35s ease; }
+  .guesses { display:flex; flex-direction:column; gap:6px; }
+  .guess { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; background:#0E1422; border:1px solid #2B3550; font-family:'Share Tech Mono', monospace; font-size:16px; animation:pop .3s ease; }
+  .guess span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .guess b { font-weight:400; letter-spacing:1px; font-size:14px; }
+  .guess.wrong { color:var(--red); border-color:rgba(255,138,122,.45); } .guess.wrong b { text-shadow:0 0 10px rgba(255,138,122,.7); }
+  .guess.part { color:var(--amber); border-color:rgba(255,178,63,.5); } .guess.part b { text-shadow:0 0 10px rgba(255,178,63,.7); }
+  .guess.right { color:var(--green); border-color:rgba(123,211,137,.6); } .guess.right b { text-shadow:0 0 10px rgba(123,211,137,.8); }
   @keyframes shakeX { 20%, 60% { transform:translateX(-8px); } 40%, 80% { transform:translateX(8px); } }
   [hidden] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
@@ -370,6 +377,7 @@
       <button type="submit" class="btn" id="bonusSend">Send</button>
     </form>
     <div class="tries" id="tries"></div>
+    <div class="guesses" id="guesses"></div>
     <div class="muted center" id="bonusNote">3 tries. After every miss, a bit more of the static clears.</div>
     <div class="foot">
       <button type="button" class="btn" id="bonusDone" hidden>See your results</button>
@@ -481,7 +489,7 @@ const CASES = [
     ],
     identify: { options: ["Shackleton's Endurance expedition (1914–16)", "Scott's Terra Nova expedition (1910–13)", "The lost Franklin expedition (1845–48)", "The Kon-Tiki voyage (1947)"],
       clues: ["It happened while the First World War was raging back home.", "The ship was called Endurance."] },
-    bonus: { pre: "...the 7-metre lifeboat that sailed 1,300 km for help was named the", post: ", after one of the expedition's backers...", answer: "James Caird", accept: ["james caird", "caird", "the james caird"] },
+    bonus: { pre: "...the 7-metre lifeboat that sailed 1,300 km for help was named the", post: ", after one of the expedition's backers...", answer: "James Caird", accept: ["james caird", "the james caird"] },
     ending: "Every one of Shackleton's 28 men survived. In August 1916, he came back for the 22 men left on Elephant Island."
   },
   {
@@ -1028,73 +1036,105 @@ function showIdentify() {
 }
 
 // ===== CROSSED LINE: typed bonus =====
-function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); }
+const PART_PTS = 75; // per word of the name found, if the whole name isn't cracked
+function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
 function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+function close(a, b) { return a === b || (b.length >= 5 && lev(a, b) <= 1); }
+const ANS_WORDS = () => norm(C.bonus.answer).split(" ");
 function bonusMatch(guess) {
   const g0 = norm(guess); if (!g0) return false;
   return C.bonus.accept.some((a) => { const t = norm(a); return g0 === t || (t.length >= 6 && lev(g0, t) <= 1); });
 }
+function newWordsFound(guess) {
+  const gw = norm(guess).split(" ").filter(Boolean), aw = ANS_WORDS(), out = [];
+  aw.forEach((w, k) => { if (!P.bonus.found.includes(k) && gw.some((x) => close(x, w))) out.push(k); });
+  return out;
+}
 function revealSet(tries) {
-  // which letters the static has cleared: none at first, then first letters, then more
-  const ans = C.bonus.answer, idx = [];
+  const ans = C.bonus.answer, idx = [], shown = new Set();
   for (let k = 0; k < ans.length; k++) if (ans[k] !== " ") idx.push(k);
-  const shown = new Set();
-  if (tries >= 1) { ans.split(" ").reduce((pos, w) => { shown.add(pos); return pos + w.length + 1; }, 0); }
-  if (tries >= 2) { shuffled(C.id + "-bonus", idx).slice(0, Math.ceil(idx.length * 0.35)).forEach((k) => shown.add(k)); }
+  if (tries >= 1) ans.split(" ").reduce((pos, w) => { shown.add(pos); return pos + w.length + 1; }, 0);
+  if (tries >= 2) shuffled(C.id + "-bonus", idx).slice(0, Math.ceil(idx.length * 0.35)).forEach((k) => shown.add(k));
+  // words already found show in full
+  let pos = 0; ans.split(" ").forEach((w, wi) => { if (P.bonus.found.includes(wi)) for (let k = 0; k < w.length; k++) shown.add(pos + k); pos += w.length + 1; });
   return shown;
 }
+function wordOf(k) { let pos = 0, wi = 0; for (const w of C.bonus.answer.split(" ")) { if (k < pos + w.length) return wi; pos += w.length + 1; wi++; } return -1; }
 function drawSlots(state) {
   const box = $("slots"); box.textContent = "";
   const ans = C.bonus.answer.toUpperCase(), shown = revealSet(P.bonus.tries);
   for (let k = 0; k < ans.length; k++) {
     if (ans[k] === " ") { box.appendChild(el("div", "slot gap")); continue; }
+    const found = P.bonus.found.includes(wordOf(k));
     const open = state === "won" || state === "lost" || shown.has(k);
-    const s = el("div", "slot" + (open ? "" : " static") + (state === "won" ? " won" : state === "lost" && !shown.has(k) ? " lost" : ""), open ? ans[k] : "");
+    const s = el("div", "slot" + (open ? "" : " static") + (state === "won" || found ? " won" : state === "lost" && !shown.has(k) ? " lost" : ""), open ? ans[k] : "");
     if (state === "won") s.style.animationDelay = (k * 0.05) + "s";
     box.appendChild(s);
   }
   const tr = $("tries"); tr.textContent = "";
   for (let k = 0; k < 3; k++) tr.appendChild(el("div", "try" + (k < P.bonus.tries ? " used" : "")));
+  const gl = $("guesses"); gl.textContent = "";
+  (P.bonus.guesses || []).forEach((x) => {
+    const row = el("div", "guess " + x.r);
+    row.appendChild(el("span", null, x.t.toUpperCase()));
+    row.appendChild(el("b", null, x.r === "right" ? "CORRECT" : x.r === "part" ? "PART RIGHT" : "WRONG"));
+    gl.appendChild(row);
+  });
 }
-function bonusPoints() { return P.bonus && P.bonus.solved ? [300, 200, 100][P.bonus.tries - 1] || 100 : 0; }
+function bonusPoints() {
+  const b = P.bonus; if (!b) return 0;
+  if (b.solved) return [300, 200, 100][b.tries - 1] || 100;
+  return (b.found ? b.found.length : 0) * PART_PTS;
+}
+function bonusNoteText() {
+  const b = P.bonus;
+  if (b.solved) return "Cracked on try " + b.tries + ": +" + bonusPoints() + " pts";
+  if (b.done) return "Line's dead. It was " + C.bonus.answer + "." + (b.found.length ? " You still got +" + bonusPoints() + " pts for part of it." : "");
+  return (3 - b.tries) + (3 - b.tries === 1 ? " try left." : " tries left.") + (b.found.length ? " +" + bonusPoints() + " pts banked so far." : "");
+}
 function showBonus() {
-  if (!P.bonus) { P.bonus = { tries: 0, solved: false, done: false }; save(); }
-  const b = P.bonus, done = b.done;
+  if (!P.bonus) { P.bonus = { tries: 0, solved: false, done: false, found: [], guesses: [] }; save(); }
+  const b = P.bonus; b.found = b.found || []; b.guesses = b.guesses || [];
   $("bonusText").textContent = C.bonus.pre + " ▒▒▒▒▒" + C.bonus.post;
-  drawSlots(done ? (b.solved ? "won" : "lost") : "");
-  $("bonusForm").hidden = done; $("bonusSkip").hidden = done; $("bonusDone").hidden = !done;
-  $("bonusNote").textContent = done ? (b.solved ? "Decoded on try " + b.tries + ": +" + bonusPoints() + " pts" : "Line's dead. It was " + C.bonus.answer + ".") : "3 tries. After every miss, a bit more of the static clears.";
+  drawSlots(b.done ? (b.solved ? "won" : "lost") : "");
+  $("bonusForm").hidden = b.done; $("bonusSkip").hidden = b.done; $("bonusDone").hidden = !b.done;
+  $("bonusNote").textContent = b.tries || b.done ? bonusNoteText() : "Type your best guess. 3 tries, and every miss clears a bit more static. Get part of the name and you still score.";
   show("bonus");
-  if (!done) {
-    Sound.ringOnce(); buzz([90, 60, 90]);
-    setTimeout(() => { say("bonusBell", "bonusSay", "Hang on. Someone else is on the line. Fill in the gap and it's worth 300.", "shocked"); hop("bonusBell"); }, 300);
+  if (!b.done) {
+    if (!b.tries) { Sound.ringOnce(); buzz([90, 60, 90]); }
+    setTimeout(() => { say("bonusBell", "bonusSay", b.tries ? "Still there? Have another go." : "Hang on. Someone else is on the line. Fill in the gap and it's worth 300.", "shocked"); hop("bonusBell"); }, 300);
     setTimeout(() => { try { $("bonusInput").focus({ preventScroll: true }); } catch (e) {} }, 600);
   } else { $("bonusSay").textContent = b.solved ? "Crystal clear. Lovely work." : "Static got the better of you there."; setMood("bonusBell", b.solved ? "happy" : "sad"); }
 }
 function submitBonus(e) {
   e.preventDefault();
   const b = P.bonus; if (!b || b.done) return;
-  const val = $("bonusInput").value; if (!norm(val)) return;
+  const raw = $("bonusInput").value.trim();
+  if (!raw) { $("bonusInput").focus(); $("bonusForm").classList.remove("shake"); void $("bonusForm").offsetWidth; $("bonusForm").classList.add("shake"); return; }
   b.tries++;
-  if (bonusMatch(val)) {
-    b.solved = true; b.done = true; save(); Sound.hit(); buzz(40);
-    say("bonusBell", "bonusSay", b.tries === 1 ? "First time? Get out. That's brilliant." : "There it is. Crystal clear.", "happy"); hop("bonusBell");
-  } else if (b.tries >= 3) {
-    b.done = true; save(); Sound.froze(); buzz([120, 80, 120]);
-    say("bonusBell", "bonusSay", "Line's gone dead. It was " + C.bonus.answer + ".", "sad");
-  } else {
-    save(); Sound.miss(); buzz(90);
+  let result;
+  if (bonusMatch(raw)) { b.solved = true; b.found = ANS_WORDS().map((_, k) => k); result = "right"; }
+  else {
+    const nw = newWordsFound(raw); nw.forEach((k) => b.found.push(k));
+    if (b.found.length === ANS_WORDS().length) { b.solved = true; result = "right"; }
+    else result = nw.length ? "part" : "wrong";
+  }
+  b.guesses.push({ t: raw.slice(0, 40), r: result });
+  if (b.solved || b.tries >= 3) b.done = true;
+  save();
+  if (result === "right") { Sound.hit(); buzz(40); say("bonusBell", "bonusSay", b.tries === 1 ? "First time? Get out. That's brilliant." : "There it is. Crystal clear.", "happy"); hop("bonusBell"); }
+  else if (result === "part") { Sound.clue(); buzz(40); say("bonusBell", "bonusSay", b.done ? "Half of it. I'll give you something for that." : "Ooh, part of it's right. Keep going.", "happy"); hop("bonusBell"); }
+  else {
+    Sound.miss(); buzz(90);
     $("bonusForm").classList.remove("shake"); void $("bonusForm").offsetWidth; $("bonusForm").classList.add("shake");
-    say("bonusBell", "bonusSay", b.tries === 1 ? "Not that. Hang on, the line's clearing a bit..." : "Last go. I've cleared all I can.", "smug");
-    Sound.clue();
+    say("bonusBell", "bonusSay", b.done ? "No, that's wrong. Line's gone dead. It was " + C.bonus.answer + "." : b.tries === 1 ? "No, that's wrong. Hang on, the line's clearing a bit..." : "No, that's wrong. Last go. I've cleared all I can.", b.done ? "sad" : "smug");
   }
   $("bonusInput").value = "";
   drawSlots(b.done ? (b.solved ? "won" : "lost") : "");
-  if (b.done) {
-    $("bonusForm").hidden = true; $("bonusSkip").hidden = true; $("bonusDone").hidden = false;
-    $("bonusNote").textContent = b.solved ? "Decoded on try " + b.tries + ": +" + bonusPoints() + " pts" : "Line's dead. It was " + C.bonus.answer + ".";
-  } else { $("bonusNote").textContent = (3 - b.tries) + (3 - b.tries === 1 ? " try left." : " tries left."); try { $("bonusInput").focus({ preventScroll: true }); } catch (e2) {} }
+  $("bonusNote").textContent = bonusNoteText();
+  if (b.done) { $("bonusForm").hidden = true; $("bonusSkip").hidden = true; $("bonusDone").hidden = false; }
+  else { try { $("bonusInput").focus({ preventScroll: true }); } catch (e2) {} }
 }
 
 function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
@@ -1142,7 +1182,7 @@ async function showFinal(fresh) {
   row("Speed bonus", "+" + S.speed);
   row(C.stake.label + ": " + fmtStake(P.stake), "+" + S.survive);
   row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
-  row(P.bonus && P.bonus.solved ? "Crossed line: decoded on try " + P.bonus.tries : "Crossed line: not decoded", "+" + S.bonus);
+  row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : P.bonus && P.bonus.found && P.bonus.found.length ? "Crossed line: part right" : "Crossed line: not cracked", "+" + S.bonus);
   if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
   row("Today's total", String(S.total), "total");
 
@@ -1233,7 +1273,7 @@ $("cover").addEventListener("click", breakSeal);
 $("story").addEventListener("click", () => { if (storyJob) storyJob(); });
 $("start").addEventListener("click", () => { Sound.click(); const i = P.picks.length; incoming(i, () => showDecision(i)); });
 $("bonusForm").addEventListener("submit", submitBonus);
-$("bonusSkip").addEventListener("click", () => { Sound.click(); P.bonus = P.bonus || { tries: 0 }; P.bonus.done = true; P.bonus.solved = false; P.bonus.skipped = true; save(); showFinal(true); });
+$("bonusSkip").addEventListener("click", () => { Sound.click(); P.bonus = P.bonus || { tries: 0, found: [], guesses: [] }; P.bonus.done = true; P.bonus.solved = false; P.bonus.skipped = true; save(); showFinal(true); });
 $("bonusDone").addEventListener("click", () => { Sound.click(); showFinal(true); });
 document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) Sound.ringStart(); }, { once: true });
 $("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else incoming(i, () => showDecision(i)); });
