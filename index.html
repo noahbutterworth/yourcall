@@ -771,9 +771,17 @@ const LINES = {
 };
 
 // ===== STATE =====
+// Testing only: add ?reset to the address to wipe saved progress, and ?case=1..4 to load a specific case file.
+const QS = new URLSearchParams(location.search);
+if (QS.has("reset")) {
+  try { Object.keys(localStorage).filter((k) => k.startsWith("yc-") && k !== "yc-sound").forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  QS.delete("reset");
+  window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
+}
 const today = dayKey();
 const dayIndex = Math.max(0, Math.round((new Date(today + "T00:00:00") - new Date(START_DATE + "T00:00:00")) / 86400000));
-const C = CASES[dayIndex % CASES.length];
+const forced = parseInt(QS.get("case"), 10);
+const C = forced >= 1 && forced <= CASES.length ? CASES[forced - 1] : CASES[dayIndex % CASES.length];
 const number = dayIndex + 1;
 let sb = null;
 if (SUPABASE_URL && SUPABASE_KEY && window.supabase) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; } }
@@ -796,10 +804,10 @@ function drawDots(id, upto) {
   for (let i = 0; i < 5; i++) { const p = P.picks[i]; box.appendChild(el("div", "dot" + (p ? (p === "a" ? " hit" : " miss") : (i === upto ? " now" : "")))); }
 }
 function optById(st, id) { return st.opts.find((o) => o.id === id); }
-function history() { return store.get("yc-history", {}); }
+function savedHistory() { return store.get("yc-history", {}); }
 function streakBefore(hist) { let s = 0; for (let i = 1; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (hist[dayKey(d)]) s++; else break; } return s; }
 function updatePill() {
-  const hist = history(), s = streakBefore(hist) + (hist[today] ? 1 : 0);
+  const hist = savedHistory(), s = streakBefore(hist) + (hist[today] ? 1 : 0);
   $("streak").textContent = s > 1 ? s + "-DAY STREAK" : "DAY " + number;
 }
 
@@ -1150,7 +1158,7 @@ function scoreBreakdown(prevStreak) {
 function pathString() { return P.picks.join(""); }
 
 async function showFinal(fresh) {
-  const hist = history();
+  const hist = savedHistory();
   const prev = hist[today] ? hist[today].prev : streakBefore(hist);
   const S = scoreBreakdown(prev);
   const career = store.get("yc-career", { points: 0, seals: {} });
@@ -1276,7 +1284,7 @@ $("next").addEventListener("click", () => { Sound.click(); const i = P.picks.len
 $("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
 $("share").addEventListener("click", async () => {
   Sound.click();
-  const S = scoreBreakdown(history()[today] ? history()[today].prev : 0);
+  const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
   const lines = ["Your Call #" + number + ": " + C.codename, squares + " " + S.matched + "/5 matched history",
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? " · Event named" : "") + (P.bonus && P.bonus.solved ? " · 📞 Line decoded" : ""), S.total.toLocaleString() + " pts · " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
@@ -1290,7 +1298,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 // ===== RESUME WHERE THEY LEFT OFF =====
 updatePill();
 const n = P.picks.length;
-if (n >= 5 && P.guess && P.bonus && P.bonus.done && history()[today]) showFinal(false);
+if (n >= 5 && P.guess && P.bonus && P.bonus.done && savedHistory()[today]) showFinal(false);
 else if (n >= 5 && P.guess) showBonus();
 else if (n >= 5) showIdentify();
 else if (P.started[n]) showDecision(n);
