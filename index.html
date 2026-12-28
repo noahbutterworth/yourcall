@@ -113,39 +113,120 @@
   .foot { margin-top:auto; display:flex; flex-direction:column; gap:10px; }
   .center { text-align:center; }
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--card); border:1px solid var(--line); padding:10px 16px; border-radius:10px; font-size:14px; display:none; }
+
+  .mini { width:34px; height:34px; display:inline-block; }
+  .bell { display:block; overflow:visible; width:100%; height:auto; }
+  .bell .eyes { transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform:scaleY(1); } 95% { transform:scaleY(.1); } }
+  .bell .rings { opacity:0; }
+  .bell .dial { transform-origin:100px 116px; }
+  .bell.dialing .dial { animation:spin 1s cubic-bezier(.3,.8,.3,1); }
+  @keyframes spin { 0% { transform:rotate(0); } 45% { transform:rotate(220deg); } 100% { transform:rotate(0); } }
+  .bell.ringing { transform-origin:50% 90%; animation:ringshake 3s infinite; }
+  .bell.ringing .handset { animation:ringlift 3s infinite; }
+  .bell.ringing .rings { animation:ringwaves 3s infinite; }
+  .bell.hop { animation:hop .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes hop { 40% { transform:translateY(-10px) rotate(-4deg); } }
+  .ringsec { align-items:center; text-align:center; justify-content:center; gap:14px; }
+  .incoming { font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
+  .bigbell { width:210px; margin:18px auto 6px; filter:drop-shadow(0 20px 40px rgba(216,52,44,.25)); }
+  .caller { font-family:'Space Grotesk', sans-serif; font-size:26px; font-weight:700; }
+  .tagline { font-family:'Special Elite', monospace; color:var(--soft); font-size:15px; }
+  .callbtns { display:flex; gap:14px; width:100%; margin-top:18px; }
+  .callbtns .btn { flex:2; }
+  .decline { flex:1; height:56px; border-radius:14px; border:2px solid var(--line); background:transparent; color:var(--muted); font-weight:600; font-size:15px; cursor:pointer; font-family:inherit; }
+  .answer { background:var(--green) !important; box-shadow:0 8px 28px rgba(123,211,137,.3) !important; animation:glow 1.2s ease infinite alternate; }
+  @keyframes glow { to { box-shadow:0 8px 40px rgba(123,211,137,.6); } }
+  .bubble { position:relative; background:var(--paper); color:var(--ink); border-radius:16px; padding:14px 16px; font-family:'Special Elite', 'Courier New', monospace; font-size:16px; line-height:1.5; min-height:54px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .bubble.up::before { content:""; position:absolute; top:-10px; left:50%; margin-left:-10px; border:10px solid transparent; border-top:0; border-bottom-color:var(--paper); }
+  .say { display:flex; gap:12px; align-items:center; }
+  .say .sbell { width:62px; flex:none; }
+  .say .bubble { flex:1; font-size:14.5px; padding:12px 14px; min-height:0; }
+  .say .bubble::before { content:""; position:absolute; left:-9px; top:50%; margin-top:-9px; border:9px solid transparent; border-left:0; border-right-color:var(--paper); }
+  .briefbell { width:190px; margin:0 auto 8px; }
+  #brief { justify-content:center; }
+  .wrap { position:relative; }
+  #brief .skip { position:absolute; top:74px; right:18px; }
+  #brief .foot { margin-top:18px; }
+  .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
+  .fwrap { position:relative; perspective:1400px; margin-top:12px; }
+  .fwrap .file { margin-top:0; }
+  .cover { position:absolute; inset:-2px; z-index:3; border:none; border-radius:6px 6px 14px 14px; cursor:pointer; overflow:hidden;
+           background:linear-gradient(165deg, #DDBB82, #C49A5C); box-shadow:inset 0 0 0 2px rgba(0,0,0,.08), 0 14px 40px rgba(0,0,0,.45);
+           transform:rotate(-.6deg); transform-origin:left center; transition:transform 1s cubic-bezier(.65,0,.35,1), opacity .35s ease .75s;
+           display:flex; align-items:center; justify-content:center; font:inherit; }
+  .cover.open { transform:rotate(-.6deg) rotateY(-125deg); opacity:0; pointer-events:none; }
+  .ctab { position:absolute; top:12px; left:16px; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:1px; color:#5A4220; }
+  .tape { position:absolute; left:-15%; right:-15%; top:calc(50% - 15px); background:var(--stamp); color:var(--paper); transform:rotate(-7deg); font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:12px; letter-spacing:4px; padding:8px 0; white-space:nowrap; overflow:hidden; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
+  .wax.crack { animation:crack .45s forwards; }
+  @keyframes crack { 30% { transform:scale(1.18) rotate(-10deg); } 100% { transform:scale(.4) rotate(25deg); opacity:0; } }
+  .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
+  .ghost { color:transparent; }
+  .later { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
+  .later.shown { opacity:1; transform:none; pointer-events:auto; }
   [hidden] { display:none !important; }
-  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill { transition:none; } .stamp, .timer.low .tnum { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="top">
-    <div class="brand"><span class="q" aria-hidden="true">?</span>Your Call</div>
+    <div class="brand"><span class="mini" data-bell="neutral"></span>Your Call</div>
     <div class="pills">
       <button type="button" class="pill" id="snd" aria-label="Turn sound off">SOUND ON</button>
       <div class="pill" id="streak">DAY 1</div>
     </div>
   </div>
 
-  <!-- Intro -->
-  <section id="intro" class="sec">
-    <div class="file">
-      <span class="tab">CASE FILE · CLASSIFIED</span>
-      <div class="seal" aria-hidden="true">TRUE<br>STORY</div>
-      <div class="tag" id="tag"></div>
-      <h1 id="title"></h1>
-      <p class="story" id="story"></p>
+  <!-- Incoming call -->
+  <section id="ring" class="sec ringsec" hidden>
+    <div class="incoming">INCOMING CALL</div>
+    <div class="bigbell" data-bell="neutral" id="ringBell"></div>
+    <div class="caller">History</div>
+    <div class="muted" id="ringSub">Case file No. 001 · Caller withheld</div>
+    <div class="callbtns">
+      <button type="button" class="decline" id="decline">Decline</button>
+      <button type="button" class="btn answer" id="answer">Answer</button>
     </div>
-    <div class="meter" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
-    <div class="rules">
+    <div class="tagline">History's on the line. It's your call.</div>
+  </section>
+
+  <!-- Bellamy's briefing -->
+  <section id="brief" class="sec" hidden>
+    <button type="button" class="skip" id="skipBrief">SKIP ›</button>
+    <div class="briefbell" data-bell="neutral" id="briefBell"></div>
+    <div class="bubble up" id="briefText" role="status"></div>
+    <div class="muted center">Tap the bubble to hurry him along</div>
+    <div class="foot"><button type="button" class="btn later" id="toFile">Open the file</button></div>
+  </section>
+
+  <!-- The case file -->
+  <section id="intro" class="sec" hidden>
+    <div class="fwrap">
+      <div class="file">
+        <span class="tab">CASE FILE · CLASSIFIED</span>
+        <div class="seal" aria-hidden="true">TRUE<br>STORY</div>
+        <div class="tag" id="tag"></div>
+        <h1 id="title"></h1>
+        <p class="story" id="story"><span id="storyTyped"></span><span class="ghost" id="storyGhost"></span></p>
+      </div>
+      <button type="button" class="cover" id="cover" aria-label="Break the seal and open the file">
+        <span class="ctab" id="coverTab">CASE FILE No. 001</span>
+        <span class="tape" aria-hidden="true">CLASSIFIED · CLASSIFIED · CLASSIFIED · CLASSIFIED</span>
+        <span class="wax" id="wax" aria-hidden="true">YC</span>
+        <span class="hint">TAP TO BREAK THE SEAL</span>
+      </button>
+    </div>
+    <div class="meter later" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
+    <div class="rules later">
       <div class="rule"><b>MATCH HISTORY</b>5 real decisions. Pick what really happened.</div>
-      <div class="rule"><b>20 SECONDS</b>Answer fast for bonus points. Freeze and you pay.</div>
+      <div class="rule"><b>20 SECONDS</b>Answer fast for bonus points. Let it ring out and you pay.</div>
       <div class="rule"><b>KEEP THEM ALIVE</b>Wrong calls have real costs.</div>
       <div class="rule"><b>NAME IT</b>The event is hidden. Guess it at the end.</div>
     </div>
-    <div class="foot">
-      <button type="button" class="btn" id="start">Open the file</button>
-      <div class="muted center">Takes about 2 minutes · Sound on for the full effect</div>
+    <div class="foot later">
+      <button type="button" class="btn" id="start">Take the first call</button>
     </div>
   </section>
 
@@ -171,6 +252,7 @@
       <div class="stamp" id="stamp"></div>
     </div>
     <div class="loss" id="loss"></div>
+    <div class="say"><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
     <div class="bars"><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
     <div class="truth">
       <div class="tag">Declassified: what really happened</div>
@@ -188,6 +270,7 @@
       <h1 style="margin-bottom:6px">Which event was this?</h1>
       <p class="story">Name it for up to 150 points. Each clue you open costs 40.</p>
     </div>
+    <div class="say"><div class="sbell" data-bell="smug" id="idBell"></div><div class="bubble" id="idSay">Right then. Who do you reckon it was?</div></div>
     <div class="clues" id="clues"></div>
     <button type="button" class="btn2" id="clueBtn">Open a clue (−40 pts)</button>
     <div class="choices" id="idChoices"></div>
@@ -200,6 +283,7 @@
       <h1 class="big" id="headline"></h1>
       <div class="muted" id="subline" style="margin-top:6px;font-size:15px"></div>
     </div>
+    <div class="say"><div class="sbell" data-bell="neutral" id="finalBell"></div><div class="bubble" id="finalSay"></div></div>
     <div class="grid5" id="grid5"></div>
     <div class="card">
       <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px"><span class="pts" id="total">0</span><span class="muted" style="font-size:16px">points</span></div>
@@ -236,7 +320,7 @@
     </a>
     <div class="foot">
       <button type="button" class="btn" id="share">Share your result</button>
-      <div class="muted center">New classified file at midnight</div>
+      <div class="muted center">Bellamy rings again at midnight</div>
     </div>
   </section>
 </main>
@@ -259,7 +343,7 @@ const RANKS = [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Capt
 // cost = how much of the stake a wrong call loses. r = what that call leads to.
 const CASES = [
   {
-    id: "shackleton", codename: "Trapped",
+    id: "shackleton", codename: "Trapped", brief: "This one's cold. Properly, bone-achingly cold.",
     stake: { label: "Men alive", start: 28, unit: "men", headline: "You brought {v} of 28 men home." },
     story: "You lead 27 men on an expedition to the far south. Your ship gets stuck fast in the sea ice, hundreds of kilometres from land. No radio can reach anyone. Nobody knows where you are.",
     steps: [
@@ -299,7 +383,7 @@ const CASES = [
     ending: "Every one of Shackleton's 28 men survived. In August 1916, he came back for the 22 men left on Elephant Island."
   },
   {
-    id: "apollo13", codename: "The Bang",
+    id: "apollo13", codename: "The Bang", brief: "Long-distance call, this one. Very long distance.",
     stake: { label: "Life support", start: 100, unit: "%", headline: "Life support held at {v}%." },
     story: "You're one of three people in a spacecraft, 300,000 km from home. There's a loud bang. Warning lights are everywhere, and something is venting out into space.",
     steps: [
@@ -339,7 +423,7 @@ const CASES = [
     ending: "Jim Lovell, Jack Swigert and Fred Haise splashed down safely in the Pacific on 17 April 1970."
   },
   {
-    id: "cuba", codename: "The Line in the Sea",
+    id: "cuba", codename: "The Line in the Sea", brief: "Grab a coffee. This one goes all the way to the top.",
     stake: { label: "Chance of peace", start: 100, unit: "%", headline: "The chance of peace held at {v}%." },
     story: "You lead a superpower. Spy photos show your rival building nuclear missile sites on an island just off your coast. Once they're ready, your cities could be hit within minutes.",
     steps: [
@@ -379,7 +463,7 @@ const CASES = [
     ending: "The Soviet Union removed its missiles from Cuba. Months later, the US quietly removed its missiles from Turkey."
   },
   {
-    id: "apollo11", codename: "The Descent",
+    id: "apollo11", codename: "The Descent", brief: "Keep one eye on the fuel gauge. Trust me.",
     stake: { label: "Landing chance", start: 100, unit: "%", headline: "Landing chance held at {v}%." },
     story: "You and one other pilot are flying a fragile craft down to a dusty, airless surface. Your fuel is limited, your computer is primitive, and millions of people are listening in.",
     steps: [
@@ -435,46 +519,176 @@ function shuffled(key, arr) {
 }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-// ===== SOUND (made in the browser, no files) =====
+// ===== SOUND (synthesised in the browser: no files to host) =====
 const Sound = (() => {
-  let ctx = null, on = store.get("yc-sound", true);
-  function ac() {
-    if (!on) return null;
-    try {
-      if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
-      if (ctx.state === "suspended") ctx.resume();
-      return ctx;
-    } catch (e) { return null; }
+  let ctx = null, master = null, verb = null, nbuf = null, ringTimer = null, on = store.get("yc-sound", true);
+  function init() {
+    if (ctx) return ctx;
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+    try { ctx = new A(); } catch (e) { return null; }
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+    master = ctx.createGain(); master.gain.value = 0.85; master.connect(comp); comp.connect(ctx.destination);
+    // small room reverb from a decaying noise impulse
+    const len = Math.floor(ctx.sampleRate * 1.6), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    const conv = ctx.createConvolver(); conv.buffer = ir; verb = ctx.createGain(); verb.gain.value = 0.3; verb.connect(conv); conv.connect(master);
+    nbuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const nd = nbuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    return ctx;
   }
-  function tone(f, d, type, vol, f2, delay) {
-    const c = ac(); if (!c) return;
-    const t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
-    o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.03);
+  function ac() { if (!on) return null; const c = init(); if (!c) return null; if (c.state === "suspended") { try { c.resume(); } catch (e) {} } return c; }
+  function out(node, wet) { node.connect(master); if (wet) { const s = ctx.createGain(); s.gain.value = wet; node.connect(s); s.connect(verb); } }
+  function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+  function osc(type, f, t, a, peak, d, wet, f2) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d);
+    env(g, t, a, peak, d); o.connect(g); out(g, wet); o.start(t); o.stop(t + a + d + 0.05);
   }
-  function noise(d, vol, cutoff, delay) {
-    const c = ac(); if (!c) return;
-    const t = c.currentTime + (delay || 0), b = c.createBuffer(1, Math.max(1, Math.floor(c.sampleRate * d)), c.sampleRate), ch = b.getChannelData(0);
-    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / ch.length, 2);
-    const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
-    s.buffer = b; fl.type = "lowpass"; fl.frequency.value = cutoff || 800; g.gain.value = vol || 0.3;
-    s.connect(fl); fl.connect(g); g.connect(c.destination); s.start(t);
+  function hold(f, t, dur, peak, type) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + 0.01); g.gain.setValueAtTime(peak, t + dur - 0.02); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); out(g, 0); o.start(t); o.stop(t + dur + 0.02);
   }
-  return {
+  function noise(t, d, peak, type, freq, q, wet, a, f2) {
+    const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = nbuf; fl.type = type || "lowpass"; fl.frequency.setValueAtTime(freq || 1000, t);
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d); fl.Q.value = q || 0.7;
+    env(g, t, a || 0.002, peak, d); s.connect(fl); fl.connect(g); out(g, wet); s.start(t, Math.random() * 0.5); s.stop(t + (a || 0) + d + 0.05);
+  }
+  // struck bell with inharmonic partials, like a desk bell
+  function bell(f, t, peak, d, wet) { [[1, 1], [2.76, 0.4], [5.4, 0.16], [8.93, 0.06]].forEach(([r, v]) => osc("sine", f * r, t, 0.002, peak * v, d / Math.sqrt(r), wet)); }
+  function now() { const c = ac(); return c ? c.currentTime + 0.01 : null; }
+  function ringBurst(t) {
+    // old telephone bell: metal partials hammered ~22 times a second
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.13, t + 0.02); g.gain.setValueAtTime(0.13, t + 0.36); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    const trem = ctx.createGain(); trem.gain.value = 0.5;
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.type = "triangle"; lfo.frequency.value = 22; lg.gain.value = 0.5; lfo.connect(lg); lg.connect(trem.gain);
+    [[1180, 1], [1510, 0.55], [2420, 0.3], [3140, 0.14]].forEach(([f, v]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = f; og.gain.value = v; o.connect(og); og.connect(trem); o.start(t); o.stop(t + 0.55); });
+    trem.connect(g); out(g, 0.35); lfo.start(t); lfo.stop(t + 0.55);
+  }
+  const S = {
     isOn: () => on,
-    toggle() { on = !on; store.set("yc-sound", on); if (on) tone(660, 0.06, "square", 0.05); return on; },
-    click() { tone(700, 0.045, "square", 0.04); },
-    open() { noise(0.35, 0.18, 2200); tone(196, 0.25, "triangle", 0.07, 262, 0.05); },
-    tick() { tone(1250, 0.03, "square", 0.035); },
-    hit() { noise(0.14, 0.55, 450); tone(523, 0.12, "triangle", 0.13, null, 0.06); tone(784, 0.26, "triangle", 0.13, null, 0.16); },
-    miss() { noise(0.18, 0.6, 320); tone(170, 0.4, "sawtooth", 0.06, 85, 0.04); },
-    froze() { tone(330, 0.6, "sawtooth", 0.06, 110); noise(0.2, 0.4, 300, 0.05); },
-    clue() { tone(880, 0.08, "sine", 0.09); tone(1175, 0.14, "sine", 0.07, null, 0.08); },
-    finale(good) { (good ? [523, 659, 784, 1047] : [392, 330, 262]).forEach((f, i) => tone(f, 0.3, "triangle", 0.11, null, i * 0.13)); }
+    toggle() { on = !on; store.set("yc-sound", on); if (!on) S.ringStop(); else S.click(); return on; },
+    unlock() { ac(); },
+    click() { const t = now(); if (t == null) return; osc("sine", 1050, t, 0.001, 0.1, 0.05, 0, 620); noise(t, 0.012, 0.06, "highpass", 3500); },
+    key() { const t = now(); if (t == null) return; noise(t, 0.016, 0.09 + Math.random() * 0.05, "bandpass", 1800 + Math.random() * 1600, 1.4); osc("sine", 150, t, 0.001, 0.035, 0.035); },
+    blip() { const t = now(); if (t == null) return; osc("triangle", 210 + Math.random() * 110, t, 0.006, 0.045, 0.05); },
+    tick(alt) { const t = now(); if (t == null) return; noise(t, 0.01, 0.22, "highpass", alt ? 2400 : 3600); osc("sine", alt ? 1700 : 2300, t, 0.001, 0.04, 0.02); },
+    ringStart() {
+      if (ringTimer || !ac()) return;
+      const cycle = () => { if (!ctx || ctx.state !== "running" || !on) return; const t = ctx.currentTime + 0.02; ringBurst(t); ringBurst(t + 0.6); };
+      setTimeout(cycle, 60); ringTimer = setInterval(cycle, 3000);
+    },
+    ringStop() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } },
+    pickup() { const t = now(); if (t == null) return; noise(t, 0.05, 0.3, "lowpass", 1600); osc("sine", 190, t, 0.002, 0.28, 0.11, 0, 70); noise(t + 0.1, 0.03, 0.14, "bandpass", 900, 2); osc("sine", 120, t + 0.1, 0.002, 0.12, 0.07); noise(t + 0.18, 0.5, 0.012, "bandpass", 1400, 0.5, 0, 0.1); },
+    rustle() { const t = now(); if (t == null) return; noise(t, 0.45, 0.2, "bandpass", 700, 0.9, 0.12, 0.05, 3400); noise(t + 0.12, 0.32, 0.1, "highpass", 2600, 0.7, 0, 0.04); },
+    seal() { const t = now(); if (t == null) return; noise(t, 0.05, 0.5, "highpass", 1400); noise(t + 0.03, 0.04, 0.35, "highpass", 2200); osc("sine", 95, t, 0.002, 0.45, 0.22, 0.12, 40); },
+    stamp(t) { if (t == null) t = now(); if (t == null) return; osc("sine", 120, t, 0.002, 0.5, 0.17, 0.08, 45); noise(t, 0.08, 0.38, "lowpass", 1300); },
+    hit() { const t = now(); if (t == null) return; S.stamp(t); bell(784, t + 0.13, 0.11, 1.3, 0.35); bell(1175, t + 0.27, 0.1, 1.5, 0.4); },
+    miss() { const t = now(); if (t == null) return; S.stamp(t); osc("triangle", 311, t + 0.14, 0.01, 0.1, 0.32, 0.2); osc("triangle", 233, t + 0.36, 0.01, 0.1, 0.6, 0.25); },
+    froze() { const t = now(); if (t == null) return; for (let i = 0; i < 3; i++) hold(400, t + i * 0.42, 0.3, 0.07); },
+    clue() { const t = now(); if (t == null) return; bell(1568, t, 0.06, 0.8, 0.4); bell(2093, t + 0.1, 0.05, 0.9, 0.4); },
+    finale(level) {
+      const t = now(); if (t == null) return;
+      if (level >= 2) { [523, 659, 784, 1047].forEach((f, i) => bell(f, t + i * 0.11, 0.09, 1.8, 0.45)); [262, 330, 392].forEach((f) => osc("triangle", f, t + 0.3, 0.25, 0.035, 1.6, 0.4)); }
+      else if (level === 1) { [523, 659, 784].forEach((f, i) => bell(f, t + i * 0.14, 0.08, 1.4, 0.4)); }
+      else { noise(t, 0.06, 0.3, "lowpass", 1200); osc("sine", 160, t, 0.002, 0.3, 0.12, 0, 60); [392, 330, 262].forEach((f, i) => osc("triangle", f, t + 0.25 + i * 0.22, 0.01, 0.08, 0.5, 0.3)); }
+    },
+    rankUp() { const t = now(); if (t == null) return; [784, 988, 1175, 1568].forEach((f, i) => bell(f, t + i * 0.08, 0.08, 1.2, 0.45)); }
   };
+  return S;
 })();
+
+// ===== BELLAMY, the hotline phone =====
+const MOODS = {
+  neutral: { m: "M94 121 Q100 124.5 106 121", b: "M88 104 L96 103 M104 103 L112 104" },
+  happy:   { m: "M91.5 118.5 Q100 129 108.5 118.5", b: "M88 102.5 Q92 99 96 102 M104 102 Q108 99 112 102.5" },
+  smug:    { m: "M93 122 Q101.5 124.5 108 117.5", b: "M88 104 L96 104 M104 101 L112 98.5" },
+  shocked: { m: "M96.8 122 Q100 115.5 103.2 122 Q100 128.5 96.8 122", b: "M88 99.5 L96 97.5 M104 97.5 L112 99.5" },
+  sad:     { m: "M93.5 124 Q100 117.5 106.5 124", b: "M88 101.5 L96 104 M104 104 L112 101.5" },
+  open:    { m: "M95 119.5 Q100 127 105 119.5 Q100 121 95 119.5" }
+};
+function bellSVG(mood) {
+  const md = MOODS[mood] || MOODS.neutral;
+  let holes = "";
+  for (let k = 0; k < 10; k++) { const ang = (-70 + k * 29) * Math.PI / 180; holes += '<circle cx="' + (100 + 32.5 * Math.cos(ang)).toFixed(1) + '" cy="' + (116 + 32.5 * Math.sin(ang)).toFixed(1) + '" r="6.3" fill="#1B2232"/>'; }
+  return '<svg class="bell" viewBox="0 0 200 190" aria-hidden="true">' +
+    '<ellipse cx="100" cy="177" rx="72" ry="8" fill="rgba(0,0,0,.35)"/>' +
+    '<path d="M44 74 Q48 64 60 64 H140 Q152 64 156 74 L174 150 Q177 166 160 166 H40 Q23 166 26 150 Z" fill="#D8342C"/>' +
+    '<path d="M27 145 Q26 154 40 154 H160 Q174 154 173 145 L174 150 Q177 166 160 166 H40 Q23 166 26 150 Z" fill="#A8221C"/>' +
+    '<path d="M60 64 H140 Q152 64 156 74 L157.5 80 Q100 72 42.5 80 L44 74 Q48 64 60 64 Z" fill="#F06A5F" opacity=".55"/>' +
+    '<circle cx="100" cy="116" r="44" fill="#EFE6D2" stroke="#A8221C" stroke-width="3"/>' +
+    '<g class="dial">' + holes + '</g>' +
+    '<path d="M131 140 L139 150" stroke="#C9BBA0" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="100" cy="116" r="21.5" fill="#FFF8EA" stroke="#C9BBA0" stroke-width="2"/>' +
+    '<circle cx="88.5" cy="121.5" r="2.6" fill="#F2A08F" opacity=".85"/><circle cx="111.5" cy="121.5" r="2.6" fill="#F2A08F" opacity=".85"/>' +
+    '<path class="brows" d="' + md.b + '" stroke="#2A2418" stroke-width="2.8" stroke-linecap="round" fill="none"/>' +
+    '<g class="eyes"><ellipse cx="93.5" cy="111.5" rx="2.7" ry="3.4" fill="#2A2418"/><ellipse cx="106.5" cy="111.5" rx="2.7" ry="3.4" fill="#2A2418"/></g>' +
+    '<path class="mouth" d="' + md.m + '" stroke="#2A2418" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="#2A2418" fill-opacity="0"/>' +
+    '<g class="handset"><path d="M28 56 Q28 32 54 32 H146 Q172 32 172 56 V60 Q172 68 163 68 H151 Q144 68 144 60 V52 H56 V60 Q56 68 49 68 H37 Q28 68 28 60 Z" fill="#D8342C"/>' +
+    '<path d="M54 33 H146 Q164 33 169 46 Q150 39 54 40.5 Q38 40.5 31 46 Q36 33 54 33 Z" fill="#F06A5F" opacity=".6"/></g>' +
+    '<g class="rings" stroke="#FFB23F" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M18 40 Q9 56 18 72"/><path d="M6 30 Q-7 56 6 82"/><path d="M182 40 Q191 56 182 72"/><path d="M194 30 Q207 56 194 82"/></g>' +
+    '</svg>';
+}
+function setMood(host, mood) {
+  if (typeof host === "string") host = $(host);
+  if (!host) return; const md = MOODS[mood] || MOODS.neutral, svg = host.querySelector("svg"); if (!svg) return;
+  host.dataset.mood = mood;
+  svg.querySelector(".mouth").setAttribute("d", md.m);
+  svg.querySelector(".mouth").setAttribute("fill-opacity", "0");
+  if (md.b) svg.querySelector(".brows").setAttribute("d", md.b);
+}
+function hop(host) { const s = (typeof host === "string" ? $(host) : host).querySelector("svg"); s.classList.remove("hop"); void s.getBoundingClientRect(); s.classList.add("hop"); }
+document.querySelectorAll("[data-bell]").forEach((h) => { h.innerHTML = bellSVG(h.dataset.bell); h.dataset.mood = h.dataset.bell; });
+// ringing animation timed to the bell: two bursts, then a pause (3s cycle)
+(function () {
+  let shake = "", lift = "", waves = "";
+  [[0, 13], [20, 33]].forEach(([a, b]) => {
+    for (let p = a; p <= b; p++) { const r = p === a || p === b ? 0 : (p % 2 ? 5 : -5); shake += p + "%{transform:rotate(" + r + "deg)}"; lift += p + "%{transform:translateY(" + (p === a || p === b ? 0 : (p % 2 ? -7 : -3)) + "px)}"; }
+    waves += a + "%{opacity:0}" + (a + 1) + "%{opacity:1}" + b + "%{opacity:1}" + (b + 1) + "%{opacity:0}";
+  });
+  const st = document.createElement("style");
+  st.textContent = "@keyframes ringshake{" + shake + "100%{transform:rotate(0)}}@keyframes ringlift{" + lift + "100%{transform:none}}@keyframes ringwaves{" + waves + "100%{opacity:0}}";
+  document.head.appendChild(st);
+})();
+
+// Bellamy talks: types the line with little voice blips and flaps his mouth
+let talkJob = null;
+function say(hostId, textId, text, mood, done) {
+  if (talkJob) talkJob.finish(true);
+  const host = $(hostId), box = $(textId), svg = host.querySelector("svg"), mouth = svg.querySelector(".mouth");
+  setMood(host, mood || "neutral");
+  const md = MOODS[mood || "neutral"];
+  let i = 0, flap = false, alive = true, iv = null;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const job = {
+    finish(silent) {
+      if (!alive) return; alive = false; clearInterval(iv); box.textContent = text;
+      mouth.setAttribute("d", md.m); mouth.setAttribute("fill-opacity", "0");
+      if (talkJob === job) talkJob = null;
+      if (!silent && done) done();
+    }
+  };
+  talkJob = job;
+  box.textContent = "";
+  if (reduced) { job.finish(); return job; }
+  iv = setInterval(() => {
+    i++; box.textContent = text.slice(0, i);
+    const ch = text[i - 1];
+    if (i % 3 === 1 && ch && ch !== " ") Sound.blip();
+    if (i % 2 === 0) { flap = !flap && /[a-z]/i.test(ch || ""); mouth.setAttribute("d", flap ? MOODS.open.m : md.m); mouth.setAttribute("fill-opacity", flap ? "1" : "0"); }
+    if (i >= text.length) job.finish();
+  }, 32);
+  return job;
+}
+function line(list, key) { return list[hash(key) % list.length]; }
+const LINES = {
+  hit: ["Spot on. That's exactly what they did.", "Textbook. I'd put you straight through.", "Correct. Don't let it go to your head.", "That's the call they made. Nicely done.", "Ooh, you've done this before."],
+  miss: ["Bold. Wrong, but bold.", "Ooh. That's not how it went.", "I'll pretend I didn't hear that.", "History would like a quiet word.", "Interesting. Very, very wrong. But interesting."],
+  froze: ["Hello? Anyone there?", "You let it ring out. Never let it ring out.", "Dead air. History doesn't wait for anyone."],
+  idRight: ["Got it in one. I'm impressed.", "That's the one. You know your stuff."],
+  idWrong: ["Not quite. Close, but not quite.", "Nope. I'll let you off. This time."],
+  final: [["...I'll hang up now.", "sad"], ["I'm going to need a minute.", "sad"], ["We lost a few. I've had worse callers.", "smug"], ["Not bad at all. They'd have kept you on.", "happy"], ["Flawless. I'm framing this one.", "happy"]]
+};
 
 // ===== STATE =====
 const today = dayKey();
@@ -488,7 +702,7 @@ let P = store.get("yc-p-" + today, null);
 if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
 function save() { store.set("yc-p-" + today, P); }
 
-function show(id) { ["intro", "decide", "after", "identify", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function show(id) { if (id !== "ring") Sound.ringStop(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "decide", "after", "identify", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
 function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v + " / " + C.stake.start; }
 function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : "−" + cost + " " + C.stake.unit; }
 function drawMeter(p) {
@@ -510,12 +724,72 @@ function updatePill() {
 }
 
 // ===== SCREENS =====
+function showRing() {
+  $("ringSub").textContent = "Case file No. " + String(number).padStart(3, "0") + " · Caller withheld";
+  const svg = $("ringBell").querySelector("svg"); svg.classList.add("ringing"); setMood("ringBell", "neutral");
+  show("ring");
+  Sound.ringStart();
+}
+let declines = 0;
+function decline() {
+  Sound.click(); declines++;
+  const svg = $("ringBell").querySelector("svg");
+  setMood("ringBell", declines > 1 ? "smug" : "shocked");
+  toast(declines > 1 ? "History doesn't take no for an answer." : "Nice try. It's still ringing.");
+  $("decline").textContent = declines > 1 ? "Still no" : "Decline";
+  hop("ringBell");
+}
+function answer() {
+  Sound.ringStop(); Sound.unlock(); Sound.pickup();
+  const svg = $("ringBell").querySelector("svg"); svg.classList.remove("ringing");
+  const played = Object.keys(history()).length > 0;
+  const lines = played
+    ? ["Back again? Good. I've got another one.", C.brief, "Same rules. Twenty seconds a call. Off you go."]
+    : ["Oh, you picked up. Brilliant.", "I'm Bellamy. I've sat on every desk where history got decided.", C.brief, "Five calls. Twenty seconds each. Don't let it ring out."];
+  const moods = played ? ["happy", "smug", "neutral"] : ["happy", "smug", "neutral", "smug"];
+  show("brief");
+  const bsvg = $("briefBell").querySelector("svg"); bsvg.classList.remove("dialing"); void bsvg.getBoundingClientRect(); bsvg.classList.add("dialing");
+  $("toFile").classList.remove("shown");
+  let k = 0;
+  const nextLine = () => {
+    if (k >= lines.length) { $("toFile").classList.add("shown"); return; }
+    const idx = k++;
+    say("briefBell", "briefText", lines[idx], moods[idx], () => { briefTimer = setTimeout(nextLine, 950); });
+  };
+  nextLine();
+  briefAdvance = () => { clearTimeout(briefTimer); if (talkJob) talkJob.finish(); else nextLine(); };
+}
+let briefTimer = null, briefAdvance = null;
+
 function showIntro() {
   $("tag").textContent = "No. " + String(number).padStart(3, "0") + " · Identity classified";
+  $("coverTab").textContent = "CASE FILE No. " + String(number).padStart(3, "0");
   $("title").textContent = C.codename;
-  $("story").textContent = C.story;
+  $("storyTyped").textContent = ""; $("storyGhost").textContent = C.story;
+  $("cover").classList.remove("open"); $("wax").classList.remove("crack");
+  document.querySelectorAll("#intro .later").forEach((e) => e.classList.remove("shown"));
   drawMeter("m0");
   show("intro");
+  Sound.rustle();
+}
+let storyJob = null;
+function breakSeal() {
+  if ($("cover").classList.contains("open")) return;
+  Sound.seal(); $("wax").classList.add("crack");
+  setTimeout(() => { $("cover").classList.add("open"); Sound.rustle(); }, 260);
+  const text = C.story, reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveal = () => document.querySelectorAll("#intro .later").forEach((e, k) => setTimeout(() => e.classList.add("shown"), k * 160));
+  if (reduced) { $("storyTyped").textContent = text; $("storyGhost").textContent = ""; reveal(); return; }
+  setTimeout(() => {
+    let i = 0;
+    const iv = setInterval(() => {
+      i = Math.min(text.length, i + 1);
+      $("storyTyped").textContent = text.slice(0, i); $("storyGhost").textContent = text.slice(i);
+      if (i % 2 === 0 && text[i - 1] !== " ") Sound.key();
+      if (i >= text.length) { clearInterval(iv); storyJob = null; reveal(); }
+    }, 22);
+    storyJob = () => { clearInterval(iv); storyJob = null; $("storyTyped").textContent = text; $("storyGhost").textContent = ""; reveal(); };
+  }, 1000);
 }
 
 let timerId = null, lastSec = null;
@@ -527,7 +801,7 @@ function runTimer(i) {
     $("tFill").style.width = (left / TIME_LIMIT * 100) + "%";
     $("tNum").textContent = s + "s";
     $("timer").classList.toggle("low", left <= 5);
-    if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) Sound.tick(); lastSec = s; }
+    if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) Sound.tick(s % 2); lastSec = s; }
     if (left <= 0) { stopTimer(); pick("t"); return false; }
     return true;
   };
@@ -588,6 +862,9 @@ async function showAfter(i, fresh) {
   if (hit) { loss.appendChild(el("b", "ok", "No losses. ")); loss.appendChild(document.createTextNode(optById(st, "a").r)); }
   else { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(froze ? "You hesitated, and events made the choice for you." : optById(st, id).r)); }
   if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); }
+  const sayText = line(hit ? LINES.hit : froze ? LINES.froze : LINES.miss, C.id + i + id), sayMood = hit ? "happy" : froze ? "sad" : (hash(C.id + i) % 2 ? "shocked" : "smug");
+  if (fresh) { setTimeout(() => { if (!$("after").hidden) { say("afterBell", "afterSay", sayText, sayMood); hop("afterBell"); } }, 450); $("afterSay").textContent = ""; setMood("afterBell", sayMood); }
+  else { $("afterSay").textContent = sayText; setMood("afterBell", sayMood); }
 
   const list = $("barsList"); list.textContent = "";
   const rows = {};
@@ -616,6 +893,7 @@ function showIdentify() {
   drawDots("dots3", -1);
   const clues = $("clues"); clues.textContent = "";
   for (let k = 0; k < P.clues; k++) clues.appendChild(el("div", "clue", "Clue " + (k + 1) + ": " + C.identify.clues[k]));
+  setMood("idBell", P.clues ? "happy" : "smug");
   const cb = $("clueBtn");
   cb.disabled = P.clues >= C.identify.clues.length;
   cb.textContent = cb.disabled ? "No more clues" : "Open a clue (−" + CLUE_COST + " pts)";
@@ -685,7 +963,11 @@ async function showFinal(fresh) {
   const tot = $("total"), t0 = performance.now();
   const count = (now) => { const k = Math.min(1, (now - t0) / 900); tot.textContent = Math.round(S.total * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(count); };
   if (fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(count); else tot.textContent = S.total.toLocaleString();
-  if (fresh) setTimeout(() => Sound.finale(f >= 0.75), 250);
+  const tier = f === 1 ? 4 : f >= 0.75 ? 3 : f >= 0.4 ? 2 : f > 0 ? 1 : 0;
+  const verdict = LINES.final[tier], idLine = P.guess ? (S.idOK ? line(LINES.idRight, C.id) : line(LINES.idWrong, C.id)) : "";
+  const finalText = (idLine ? idLine + " " : "") + verdict[0];
+  if (fresh) { setTimeout(() => Sound.finale(tier >= 3 ? 2 : tier >= 2 ? 1 : 0), 250); setTimeout(() => { say("finalBell", "finalSay", finalText, verdict[1]); hop("finalBell"); }, 700); $("finalSay").textContent = ""; setMood("finalBell", verdict[1]); }
+  else { $("finalSay").textContent = finalText; setMood("finalBell", verdict[1]); }
 
   $("reveal").textContent = C.identify.options[0];
   $("ending").textContent = C.ending;
@@ -708,7 +990,7 @@ async function showFinal(fresh) {
     $("rankFill").style.width = ((career.points - lo) / (nextR[0] - lo) * 100) + "%";
     $("rankNext").textContent = (nextR[0] - career.points).toLocaleString() + " pts to " + nextR[1];
   } else { $("rankFill").style.width = "100%"; $("rankNext").textContent = "Top rank. History bows to you."; }
-  if (fresh && rankFor(before) < ri) { setTimeout(() => { Sound.finale(true); toast("Promoted to " + RANKS[ri][1] + "!"); }, 1200); }
+  if (fresh && rankFor(before) < ri) { setTimeout(() => { Sound.rankUp(); toast("Promoted to " + RANKS[ri][1] + "!"); }, 1800); }
 
   // seals
   const playedIds = {}; Object.keys(hist).forEach((k) => { playedIds[hist[k].case] = true; });
@@ -756,7 +1038,15 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display
 // ===== EVENTS =====
 $("snd").textContent = Sound.isOn() ? "SOUND ON" : "SOUND OFF";
 $("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").textContent = on ? "SOUND ON" : "SOUND OFF"; $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
-$("start").addEventListener("click", () => { Sound.open(); showDecision(P.picks.length); });
+$("answer").addEventListener("click", answer);
+$("decline").addEventListener("click", decline);
+$("briefText").addEventListener("click", () => { if (briefAdvance) briefAdvance(); });
+$("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(briefTimer); showIntro(); });
+$("toFile").addEventListener("click", () => { clearTimeout(briefTimer); showIntro(); });
+$("cover").addEventListener("click", breakSeal);
+$("story").addEventListener("click", () => { if (storyJob) storyJob(); });
+$("start").addEventListener("click", () => { Sound.pickup(); showDecision(P.picks.length); });
+document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) Sound.ringStart(); }, { once: true });
 $("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else showDecision(i); });
 $("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
 $("followLink").href = TIKTOK;
@@ -780,7 +1070,7 @@ if (n >= 5 && P.guess) showFinal(false);
 else if (n >= 5) showIdentify();
 else if (P.started[n]) showDecision(n);
 else if (n > 0) showAfter(n - 1, false);
-else showIntro();
+else showRing();
 
 </script>
 </body>
