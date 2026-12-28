@@ -8,9 +8,9 @@
 <meta property="og:title" content="Your Call: would you have survived?">
 <meta property="og:description" content="Five real decisions from history. Twenty seconds each. How rare is your path?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F4F1EA; --soft:#D5D9E3; --muted:#A9B0C2; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
+  :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
           --paper:#EFE6D2; --ink:#2A2418; --inkSoft:#5A4E3A; --stamp:#B5401F; --green:#7BD389; }
   * { box-sizing:border-box; }
   body { margin:0; color:var(--text); font-family:Inter, system-ui, sans-serif; background-color:var(--bg);
@@ -168,8 +168,73 @@
   .ghost { color:transparent; }
   .later { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
   .later.shown { opacity:1; transform:none; pointer-events:auto; }
+
+  /* ===== readability + glow pass ===== */
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:50; background:repeating-linear-gradient(rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+  .story, .truth p, .clue { font-family:Inter, system-ui, sans-serif; font-weight:500; font-size:17px; line-height:1.55; color:#1E1910; letter-spacing:0; }
+  .truth p { font-size:16px; }
+  .clue { color:var(--soft); font-size:15.5px; }
+  .bubble { font-family:Inter, system-ui, sans-serif; font-weight:600; font-size:17px; line-height:1.45; color:#1E1910; }
+  .say .bubble { font-size:15.5px; }
+  #decide .file, #after .truth, #final .truth { transform:none; }
+  .file .tag, .truth .tag { font-size:12.5px; }
+  .ctitle { font-size:17.5px; font-weight:700; }
+  .csub { font-size:14.5px; color:#C9CFDB; }
+  .loss { font-size:16px; }
+  .label, .incoming, .tag.glow { text-shadow:0 0 12px rgba(255,178,63,.55); }
+  .digital { font-family:'Share Tech Mono', 'IBM Plex Mono', monospace; letter-spacing:1px; }
+  .meter .row span:last-child { font-family:'Share Tech Mono', monospace; font-size:15px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.6); }
+  .pts { text-shadow:0 0 24px rgba(255,178,63,.55); }
+  .stamp.hit { text-shadow:0 0 14px rgba(255,178,63,.6); box-shadow:0 0 18px rgba(255,178,63,.25), inset 0 0 12px rgba(255,178,63,.15); }
+  .stamp.miss { text-shadow:0 0 14px rgba(255,138,122,.6); box-shadow:0 0 18px rgba(255,138,122,.22), inset 0 0 12px rgba(255,138,122,.12); }
+  .choice { background:linear-gradient(180deg, #182033, #131A29); }
+  .choice:hover, .choice:focus-visible { box-shadow:0 0 0 1px rgba(255,178,63,.35), 0 8px 28px rgba(255,178,63,.2); }
+  .letter { box-shadow:0 0 14px rgba(255,178,63,.45); }
+  /* call bar */
+  .callbar { display:flex; align-items:center; gap:12px; background:linear-gradient(180deg, #121A2B, #0F1524); border:1px solid #2B3550; border-radius:16px; padding:8px 14px 8px 8px; box-shadow:0 0 0 1px rgba(123,211,137,.08), 0 10px 30px rgba(0,0,0,.35); }
+  .cb-bell { width:54px; flex:none; }
+  .cb-mid { flex:1; display:flex; flex-direction:column; gap:7px; }
+  .cb-line { font-family:'Share Tech Mono', monospace; font-size:14px; color:var(--green); letter-spacing:1.5px; text-shadow:0 0 10px rgba(123,211,137,.6); }
+  .live { display:inline-block; animation:pulse .7s ease infinite alternate; }
+  .callbar .tnum { width:auto; min-width:64px; font-family:'Share Tech Mono', monospace; font-size:30px; color:var(--amber); text-shadow:0 0 14px rgba(255,178,63,.7); }
+  .callbar.low { border-color:rgba(255,138,122,.6); box-shadow:0 0 22px rgba(255,138,122,.25); }
+  .callbar.low .tnum { color:var(--red); text-shadow:0 0 16px rgba(255,138,122,.8); animation:pulse .5s ease infinite alternate; }
+  .callbar.low .cb-line { color:var(--red); text-shadow:0 0 10px rgba(255,138,122,.6); }
+  .callbar.low .tfill { background:var(--red); }
+  /* incoming line between decisions */
+  #line { align-items:center; justify-content:center; text-align:center; gap:10px; cursor:pointer; }
+  .linebell { width:190px; margin:8px auto; filter:drop-shadow(0 18px 40px rgba(216,52,44,.3)); }
+  .lineno { font-family:'Share Tech Mono', monospace; font-size:44px; color:var(--amber); text-shadow:0 0 22px rgba(255,178,63,.7); }
+  .linewhen { font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:700; }
+  /* Bellamy movement */
+  .bell.idle:not(.ringing):not(.talk):not(.hop):not(.pop):not(.panic) { animation:idle 2.8s ease-in-out infinite; }
+  @keyframes idle { 0%, 100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-4px) rotate(-1.6deg); } }
+  .bell.pop { animation:pop .38s cubic-bezier(.3,1.7,.5,1); }
+  @keyframes pop { 0% { transform:scale(.86, 1.1); } 60% { transform:scale(1.08, .94); } 100% { transform:scale(1); } }
+  .bell.panic { animation:panic .11s linear infinite alternate; }
+  @keyframes panic { from { transform:rotate(-5deg) translateY(-1px); } to { transform:rotate(5deg) translateY(1px); } }
+  /* Crossed Line bonus */
+  .radio { background:radial-gradient(ellipse at 50% 0%, rgba(123,211,137,.1), transparent 70%), #0E1422; border:1px solid #2B3550; border-radius:16px; padding:16px; }
+  .intercept { margin:10px 0 14px; font-family:'Share Tech Mono', monospace; font-size:17px; line-height:1.55; color:#CFF5D6; text-shadow:0 0 8px rgba(123,211,137,.45); }
+  .slots { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+  .slot { width:min(27px, 7vw); height:38px; border-radius:7px; border:1.5px solid #34405E; background:#0A0F1A; display:flex; align-items:center; justify-content:center; font-family:'Share Tech Mono', monospace; font-size:20px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.8); }
+  .slot.static { color:transparent; text-shadow:none; background:repeating-linear-gradient(90deg, #1A2236 0 2px, #0A0F1A 2px 4px); animation:fuzz .25s steps(2) infinite; }
+  @keyframes fuzz { 50% { background-position:2px 0; opacity:.8; } }
+  .slot.gap { border:none; background:none; width:10px; }
+  .slot.won { border-color:var(--green); box-shadow:0 0 14px rgba(123,211,137,.5); animation:flip .5s ease both; }
+  .slot.lost { color:var(--red); border-color:rgba(255,138,122,.6); text-shadow:0 0 10px rgba(255,138,122,.8); }
+  @keyframes flip { from { transform:rotateX(90deg); } to { transform:none; } }
+  .bonusform { display:flex; gap:10px; }
+  .bonusform input { flex:1; min-width:0; height:56px; border-radius:14px; border:2px solid #34405E; background:#0A0F1A; color:var(--text); font-family:'Share Tech Mono', monospace; font-size:20px; padding:0 14px; outline:none; letter-spacing:1px; }
+  .bonusform input:focus { border-color:var(--green); box-shadow:0 0 16px rgba(123,211,137,.3); }
+  .bonusform .btn { width:auto; padding:0 20px; }
+  .tries { display:flex; gap:6px; justify-content:center; }
+  .try { width:10px; height:10px; border-radius:5px; background:var(--green); box-shadow:0 0 8px rgba(123,211,137,.8); }
+  .try.used { background:var(--line); box-shadow:none; }
+  .shake { animation:shakeX .35s ease; }
+  @keyframes shakeX { 20%, 60% { transform:translateX(-8px); } 40%, 80% { transform:translateX(8px); } }
   [hidden] { display:none !important; }
-  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .wax.crack, .incoming, .hint, .answer { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
 </head>
 <body>
@@ -235,14 +300,27 @@
   <!-- A decision -->
   <section id="decide" class="sec" hidden>
     <div class="dots" id="dots1"></div>
+    <div class="callbar" id="timer">
+      <div class="cb-bell" data-bell="neutral" id="callBell"></div>
+      <div class="cb-mid"><div class="cb-line"><span class="live">●</span> <span id="lineLabel">LINE 1 · LIVE</span></div><div class="ttrack"><div class="tfill" id="tFill"></div></div></div>
+      <div class="tnum" id="tNum">0:20</div>
+    </div>
     <div class="meter"><div class="row"><span id="m1Label"></span><span id="m1Val"></span></div><div class="mtrack"><div class="mfill" id="m1Fill"></div></div></div>
     <div class="file">
       <span class="tab" id="stepTab">DECISION 1 OF 5</span>
       <div class="tag" id="stepWhen"></div>
       <p class="story" id="stepSetup" style="margin-top:8px"></p>
     </div>
-    <div class="timer" id="timer"><div class="ttrack"><div class="tfill" id="tFill"></div></div><div class="tnum" id="tNum">20s</div></div>
     <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- Incoming line before each decision -->
+  <section id="line" class="sec" hidden>
+    <div class="incoming">INCOMING CALL</div>
+    <div class="linebell" data-bell="ringing" id="lineBell"></div>
+    <div class="lineno" id="lineNo">LINE 1</div>
+    <div class="linewhen" id="lineWhen"></div>
+    <div class="muted">Tap to pick up</div>
   </section>
 
   <!-- After a decision -->
@@ -276,6 +354,27 @@
     <div class="clues" id="clues"></div>
     <button type="button" class="btn2" id="clueBtn">Open a clue (−40 pts)</button>
     <div class="choices" id="idChoices"></div>
+  </section>
+
+  <!-- Crossed Line bonus -->
+  <section id="bonus" class="sec" hidden>
+    <div class="incoming">CROSSED LINE · BONUS ROUND</div>
+    <div class="say"><div class="sbell" data-bell="shocked" id="bonusBell"></div><div class="bubble" id="bonusSay"></div></div>
+    <div class="radio">
+      <div class="label">Intercepted transmission</div>
+      <p class="intercept" id="bonusText"></p>
+      <div class="slots" id="slots"></div>
+    </div>
+    <form class="bonusform" id="bonusForm" autocomplete="off">
+      <input id="bonusInput" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Missing name…" aria-label="Your answer">
+      <button type="submit" class="btn" id="bonusSend">Send</button>
+    </form>
+    <div class="tries" id="tries"></div>
+    <div class="muted center" id="bonusNote">3 tries. After every miss, a bit more of the static clears.</div>
+    <div class="foot">
+      <button type="button" class="btn" id="bonusDone" hidden>See your results</button>
+      <button type="button" class="btn2" id="bonusSkip">Hang up (skip the bonus)</button>
+    </div>
   </section>
 
   <!-- Final -->
@@ -382,6 +481,7 @@ const CASES = [
     ],
     identify: { options: ["Shackleton's Endurance expedition (1914–16)", "Scott's Terra Nova expedition (1910–13)", "The lost Franklin expedition (1845–48)", "The Kon-Tiki voyage (1947)"],
       clues: ["It happened while the First World War was raging back home.", "The ship was called Endurance."] },
+    bonus: { pre: "...the 7-metre lifeboat that sailed 1,300 km for help was named the", post: ", after one of the expedition's backers...", answer: "James Caird", accept: ["james caird", "caird", "the james caird"] },
     ending: "Every one of Shackleton's 28 men survived. In August 1916, he came back for the 22 men left on Elephant Island."
   },
   {
@@ -422,6 +522,7 @@ const CASES = [
     ],
     identify: { options: ["Apollo 13 (1970)", "Apollo 1 (1967)", "Soyuz 11 (1971)", "Gemini 8 (1966)"],
       clues: ["It was meant to be the third crewed Moon landing.", "Its commander was Jim Lovell."] },
+    bonus: { pre: "...the lunar module the crew used as a lifeboat had the call sign", post: ". Over.", answer: "Aquarius", accept: ["aquarius"] },
     ending: "Jim Lovell, Jack Swigert and Fred Haise splashed down safely in the Pacific on 17 April 1970."
   },
   {
@@ -462,6 +563,7 @@ const CASES = [
     ],
     identify: { options: ["The Cuban Missile Crisis (1962)", "The Berlin Blockade (1948)", "The Able Archer scare (1983)", "The Suez Crisis (1956)"],
       clues: ["It lasted thirteen days.", "The two leaders were Kennedy and Khrushchev."] },
+    bonus: { pre: "...the U-2 pilot shot down over Cuba on 27 October was Major Rudolf", post: "...", answer: "Anderson", accept: ["anderson", "rudolf anderson", "major anderson", "rudolf anderson jr", "anderson jr"] },
     ending: "The Soviet Union removed its missiles from Cuba. Months later, the US quietly removed its missiles from Turkey."
   },
   {
@@ -502,6 +604,7 @@ const CASES = [
     ],
     identify: { options: ["Apollo 11 (1969)", "Apollo 12 (1969)", "Apollo 15 (1971)", "Apollo 17 (1972)"],
       clues: ["No human had ever landed there before.", "The commander was Neil Armstrong."] },
+    bonus: { pre: "...while the lander was on the surface, Michael Collins circled overhead alone in the command module", post: ". Do you copy?", answer: "Columbia", accept: ["columbia"] },
     ending: "Neil Armstrong and Buzz Aldrin landed on the Moon on 20 July 1969, and made it home with Michael Collins."
   }
 ];
@@ -580,6 +683,7 @@ const Sound = (() => {
       const cycle = () => { if (!ctx || ctx.state !== "running" || !on) return; const t = ctx.currentTime + 0.02; ringBurst(t); ringBurst(t + 0.6); };
       setTimeout(cycle, 60); ringTimer = setInterval(cycle, 3000);
     },
+    ringOnce() { if (!ac() || ctx.state !== "running") return; const t = ctx.currentTime + 0.02; ringBurst(t); ringBurst(t + 0.6); },
     ringStop() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } },
     pickup() { const t = now(); if (t == null) return; noise(t, 0.05, 0.3, "lowpass", 1600); osc("sine", 190, t, 0.002, 0.28, 0.11, 0, 70); noise(t + 0.1, 0.03, 0.14, "bandpass", 900, 2); osc("sine", 120, t + 0.1, 0.002, 0.12, 0.07); noise(t + 0.18, 0.5, 0.012, "bandpass", 1400, 0.5, 0, 0.1); },
     rustle() { const t = now(); if (t == null) return; noise(t, 0.45, 0.2, "bandpass", 700, 0.9, 0.12, 0.05, 3400); noise(t + 0.12, 0.32, 0.1, "highpass", 2600, 0.7, 0, 0.04); },
@@ -607,10 +711,12 @@ function setMood(host, mood) {
   if (typeof host === "string") host = $(host);
   if (!host) return; const img = host.querySelector("img"); if (!img) return;
   if (POSES.indexOf(mood) < 0) mood = "neutral";
+  if (host.dataset.mood !== mood) { img.classList.remove("pop"); void img.getBoundingClientRect(); img.classList.add("pop"); setTimeout(() => img.classList.remove("pop"), 400); }
   host.dataset.mood = mood; img.src = "bellamy-" + mood + ".webp";
 }
+function buzz(pattern) { try { if (navigator.vibrate && Sound.isOn()) navigator.vibrate(pattern); } catch (e) {} }
 function hop(host) { const s = (typeof host === "string" ? $(host) : host).querySelector("img"); if (!s) return; s.classList.remove("hop"); void s.getBoundingClientRect(); s.classList.add("hop"); }
-document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.bell; h.innerHTML = '<img class="bell" alt="Bellamy the phone" draggable="false" src="bellamy-' + m + '.webp">'; h.dataset.mood = m; });
+document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.bell; h.innerHTML = '<img class="bell idle" alt="Bellamy the phone" draggable="false" src="bellamy-' + m + '.webp">'; h.dataset.mood = m; });
 // ringing animation timed to the bell: two bursts, then a pause (3s cycle)
 (function () {
   let shake = "", lift = "", waves = "";
@@ -672,7 +778,7 @@ let P = store.get("yc-p-" + today, null);
 if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
 function save() { store.set("yc-p-" + today, P); }
 
-function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "decide", "after", "identify", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
 function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v + " / " + C.stake.start; }
 function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : "−" + cost + " " + C.stake.unit; }
 function drawMeter(p) {
@@ -697,6 +803,7 @@ function updatePill() {
 function showRing() {
   $("ringSub").textContent = "Case file No. " + String(number).padStart(3, "0") + " · Caller withheld";
   setMood("ringBell", "ringing"); $("ringBell").querySelector("img").classList.add("ringing");
+  buzz([400, 200, 400]);
   show("ring");
   Sound.ringStart();
 }
@@ -788,22 +895,37 @@ let timerId = null, lastSec = null;
 function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
 function runTimer(i) {
   stopTimer(); lastSec = null;
+  const bar = $("timer"), bimg = $("callBell").querySelector("img");
+  setMood("callBell", "neutral"); bimg.classList.remove("panic");
   const step = () => {
     const left = Math.max(0, TIME_LIMIT - (Date.now() - P.started[i]) / 1000), s = Math.ceil(left);
     $("tFill").style.width = (left / TIME_LIMIT * 100) + "%";
-    $("tNum").textContent = s + "s";
-    $("timer").classList.toggle("low", left <= 5);
-    if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) Sound.tick(s % 2); lastSec = s; }
-    if (left <= 0) { stopTimer(); pick("t"); return false; }
+    $("tNum").textContent = "0:" + String(s).padStart(2, "0");
+    const low = left <= 5; bar.classList.toggle("low", low);
+    if (low && $("callBell").dataset.mood !== "shocked") { setMood("callBell", "shocked"); setTimeout(() => bimg.classList.add("panic"), 400); $("lineLabel").textContent = "LINE " + (i + 1) + " · HURRY!"; }
+    if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) { Sound.tick(s % 2); buzz(25); } lastSec = s; }
+    if (left <= 0) { stopTimer(); bimg.classList.remove("panic"); pick("t"); return false; }
     return true;
   };
   if (step()) timerId = setInterval(step, 100);
+}
+
+function incoming(i, then) {
+  $("lineNo").textContent = "LINE " + (i + 1) + " OF 5";
+  $("lineWhen").textContent = C.steps[i].when;
+  const im = $("lineBell").querySelector("img"); setMood("lineBell", "ringing"); im.classList.add("ringing");
+  show("line"); Sound.ringOnce(); buzz([180, 90, 180]);
+  let gone = false;
+  const go = () => { if (gone) return; gone = true; clearTimeout(tm); $("line").onclick = null; Sound.pickup(); then(); };
+  const tm = setTimeout(go, 1300);
+  $("line").onclick = go;
 }
 
 function showDecision(i) {
   const st = C.steps[i];
   drawDots("dots1", i); drawMeter("m1");
   $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5";
+  $("lineLabel").textContent = "LINE " + (i + 1) + " · LIVE";
   $("stepWhen").textContent = st.when;
   $("stepSetup").textContent = st.setup;
   const box = $("choices"); box.textContent = "";
@@ -849,10 +971,11 @@ async function showAfter(i, fresh) {
   const stamp = $("stamp");
   stamp.className = ""; void stamp.offsetWidth;
   stamp.className = "stamp " + (hit ? "hit" : "miss");
-  stamp.textContent = hit ? "MATCHED HISTORY" : froze ? "YOU FROZE" : "HISTORY DISAGREED";
+  stamp.textContent = hit ? "MATCHED HISTORY" : froze ? "CALL DROPPED" : "HISTORY DISAGREED";
+  if (fresh && !hit) buzz(froze ? [120, 80, 120, 80, 120] : 90);
   const loss = $("loss"); loss.textContent = "";
   if (hit) { loss.appendChild(el("b", "ok", "No losses. ")); loss.appendChild(document.createTextNode(optById(st, "a").r)); }
-  else { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(froze ? "You hesitated, and events made the choice for you." : optById(st, id).r)); }
+  else { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(froze ? "You let it ring out, and events made the choice for you." : optById(st, id).r)); }
   if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); }
   const sayText = line(hit ? LINES.hit : froze ? LINES.froze : LINES.miss, C.id + i + id), sayMood = hit ? "happy" : froze ? "sad" : (hash(C.id + i) % 2 ? "shocked" : "smug");
   if (fresh) { setTimeout(() => { if (!$("after").hidden) { say("afterBell", "afterSay", sayText, sayMood); hop("afterBell"); } }, 450); $("afterSay").textContent = ""; setMood("afterBell", sayMood); }
@@ -897,11 +1020,81 @@ function showIdentify() {
       if (P.guess) return;
       P.guess = o; save();
       o === C.identify.options[0] ? Sound.hit() : Sound.miss();
-      showFinal(true);
+      setTimeout(showBonus, 350);
     });
     box.appendChild(b);
   });
   show("identify");
+}
+
+// ===== CROSSED LINE: typed bonus =====
+function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); }
+function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+function bonusMatch(guess) {
+  const g0 = norm(guess); if (!g0) return false;
+  return C.bonus.accept.some((a) => { const t = norm(a); return g0 === t || (t.length >= 6 && lev(g0, t) <= 1); });
+}
+function revealSet(tries) {
+  // which letters the static has cleared: none at first, then first letters, then more
+  const ans = C.bonus.answer, idx = [];
+  for (let k = 0; k < ans.length; k++) if (ans[k] !== " ") idx.push(k);
+  const shown = new Set();
+  if (tries >= 1) { ans.split(" ").reduce((pos, w) => { shown.add(pos); return pos + w.length + 1; }, 0); }
+  if (tries >= 2) { shuffled(C.id + "-bonus", idx).slice(0, Math.ceil(idx.length * 0.35)).forEach((k) => shown.add(k)); }
+  return shown;
+}
+function drawSlots(state) {
+  const box = $("slots"); box.textContent = "";
+  const ans = C.bonus.answer.toUpperCase(), shown = revealSet(P.bonus.tries);
+  for (let k = 0; k < ans.length; k++) {
+    if (ans[k] === " ") { box.appendChild(el("div", "slot gap")); continue; }
+    const open = state === "won" || state === "lost" || shown.has(k);
+    const s = el("div", "slot" + (open ? "" : " static") + (state === "won" ? " won" : state === "lost" && !shown.has(k) ? " lost" : ""), open ? ans[k] : "");
+    if (state === "won") s.style.animationDelay = (k * 0.05) + "s";
+    box.appendChild(s);
+  }
+  const tr = $("tries"); tr.textContent = "";
+  for (let k = 0; k < 3; k++) tr.appendChild(el("div", "try" + (k < P.bonus.tries ? " used" : "")));
+}
+function bonusPoints() { return P.bonus && P.bonus.solved ? [300, 200, 100][P.bonus.tries - 1] || 100 : 0; }
+function showBonus() {
+  if (!P.bonus) { P.bonus = { tries: 0, solved: false, done: false }; save(); }
+  const b = P.bonus, done = b.done;
+  $("bonusText").textContent = C.bonus.pre + " ▒▒▒▒▒" + C.bonus.post;
+  drawSlots(done ? (b.solved ? "won" : "lost") : "");
+  $("bonusForm").hidden = done; $("bonusSkip").hidden = done; $("bonusDone").hidden = !done;
+  $("bonusNote").textContent = done ? (b.solved ? "Decoded on try " + b.tries + ": +" + bonusPoints() + " pts" : "Line's dead. It was " + C.bonus.answer + ".") : "3 tries. After every miss, a bit more of the static clears.";
+  show("bonus");
+  if (!done) {
+    Sound.ringOnce(); buzz([90, 60, 90]);
+    setTimeout(() => { say("bonusBell", "bonusSay", "Hang on. Someone else is on the line. Fill in the gap and it's worth 300.", "shocked"); hop("bonusBell"); }, 300);
+    setTimeout(() => { try { $("bonusInput").focus({ preventScroll: true }); } catch (e) {} }, 600);
+  } else { $("bonusSay").textContent = b.solved ? "Crystal clear. Lovely work." : "Static got the better of you there."; setMood("bonusBell", b.solved ? "happy" : "sad"); }
+}
+function submitBonus(e) {
+  e.preventDefault();
+  const b = P.bonus; if (!b || b.done) return;
+  const val = $("bonusInput").value; if (!norm(val)) return;
+  b.tries++;
+  if (bonusMatch(val)) {
+    b.solved = true; b.done = true; save(); Sound.hit(); buzz(40);
+    say("bonusBell", "bonusSay", b.tries === 1 ? "First time? Get out. That's brilliant." : "There it is. Crystal clear.", "happy"); hop("bonusBell");
+  } else if (b.tries >= 3) {
+    b.done = true; save(); Sound.froze(); buzz([120, 80, 120]);
+    say("bonusBell", "bonusSay", "Line's gone dead. It was " + C.bonus.answer + ".", "sad");
+  } else {
+    save(); Sound.miss(); buzz(90);
+    $("bonusForm").classList.remove("shake"); void $("bonusForm").offsetWidth; $("bonusForm").classList.add("shake");
+    say("bonusBell", "bonusSay", b.tries === 1 ? "Not that. Hang on, the line's clearing a bit..." : "Last go. I've cleared all I can.", "smug");
+    Sound.clue();
+  }
+  $("bonusInput").value = "";
+  drawSlots(b.done ? (b.solved ? "won" : "lost") : "");
+  if (b.done) {
+    $("bonusForm").hidden = true; $("bonusSkip").hidden = true; $("bonusDone").hidden = false;
+    $("bonusNote").textContent = b.solved ? "Decoded on try " + b.tries + ": +" + bonusPoints() + " pts" : "Line's dead. It was " + C.bonus.answer + ".";
+  } else { $("bonusNote").textContent = (3 - b.tries) + (3 - b.tries === 1 ? " try left." : " tries left."); try { $("bonusInput").focus({ preventScroll: true }); } catch (e2) {} }
 }
 
 function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
@@ -913,8 +1106,9 @@ function scoreBreakdown(prevStreak) {
   const idOK = P.guess === C.identify.options[0];
   const idPts = idOK ? Math.max(0, 150 - CLUE_COST * P.clues) : 0;
   const mult = Math.round((1 + Math.min(prevStreak, 10) * 0.1) * 10) / 10;
-  const base = matched * 100 + speed + survive + idPts;
-  return { matched, speed, survive, idOK, idPts, mult, base, total: Math.round(base * mult) };
+  const bonus = bonusPoints();
+  const base = matched * 100 + speed + survive + idPts + bonus;
+  return { matched, speed, survive, idOK, idPts, bonus, mult, base, total: Math.round(base * mult) };
 }
 
 function pathString() { return P.picks.join(""); }
@@ -948,6 +1142,7 @@ async function showFinal(fresh) {
   row("Speed bonus", "+" + S.speed);
   row(C.stake.label + ": " + fmtStake(P.stake), "+" + S.survive);
   row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
+  row(P.bonus && P.bonus.solved ? "Crossed line: decoded on try " + P.bonus.tries : "Crossed line: not decoded", "+" + S.bonus);
   if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
   row("Today's total", String(S.total), "total");
 
@@ -1036,9 +1231,12 @@ $("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(bri
 $("toFile").addEventListener("click", () => { clearTimeout(briefTimer); showIntro(); });
 $("cover").addEventListener("click", breakSeal);
 $("story").addEventListener("click", () => { if (storyJob) storyJob(); });
-$("start").addEventListener("click", () => { Sound.pickup(); showDecision(P.picks.length); });
+$("start").addEventListener("click", () => { Sound.click(); const i = P.picks.length; incoming(i, () => showDecision(i)); });
+$("bonusForm").addEventListener("submit", submitBonus);
+$("bonusSkip").addEventListener("click", () => { Sound.click(); P.bonus = P.bonus || { tries: 0 }; P.bonus.done = true; P.bonus.solved = false; P.bonus.skipped = true; save(); showFinal(true); });
+$("bonusDone").addEventListener("click", () => { Sound.click(); showFinal(true); });
 document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) Sound.ringStart(); }, { once: true });
-$("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else showDecision(i); });
+$("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else incoming(i, () => showDecision(i)); });
 $("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
 $("followLink").href = TIKTOK;
 $("share").addEventListener("click", async () => {
@@ -1046,7 +1244,7 @@ $("share").addEventListener("click", async () => {
   const S = scoreBreakdown(history()[today] ? history()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
   const lines = ["Your Call #" + number + ": " + C.codename, squares + " " + S.matched + "/5 matched history",
-    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? " · Event named" : ""), S.total.toLocaleString() + " pts · " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? " · Event named" : "") + (P.bonus && P.bonus.solved ? " · 📞 Line decoded" : ""), S.total.toLocaleString() + " pts · " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = location.href.split("#")[0];
   try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { return; }
@@ -1057,7 +1255,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 // ===== RESUME WHERE THEY LEFT OFF =====
 updatePill();
 const n = P.picks.length;
-if (n >= 5 && P.guess) showFinal(false);
+if (n >= 5 && P.guess && P.bonus && P.bonus.done && history()[today]) showFinal(false);
+else if (n >= 5 && P.guess) showBonus();
 else if (n >= 5) showIdentify();
 else if (P.started[n]) showDecision(n);
 else if (n > 0) showAfter(n - 1, false);
