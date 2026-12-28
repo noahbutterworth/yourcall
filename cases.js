@@ -504,3 +504,7 @@ const NEW_CASES = [
   const order = ["shackleton", "titanic", "apollo13", "hudson", "lightbrigade", "cuba", "thaicave", "chernobyl", "apollo11", "dunkirk", "bighorn", "chile"];
   window.YC_CASES = order.map((id) => byId[id]);
 })();
+
+// ===== Weekly additions: append new case objects inside this push, in day order. Never edit or reorder anything above. =====
+window.YC_CASES.push(
+);
