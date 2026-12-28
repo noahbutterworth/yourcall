@@ -115,7 +115,10 @@
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--card); border:1px solid var(--line); padding:10px 16px; border-radius:10px; font-size:14px; display:none; }
 
   .mini { width:34px; height:34px; display:inline-block; }
-  .bell { display:block; overflow:visible; width:100%; height:auto; }
+  .bell { display:block; overflow:visible; width:100%; height:auto; user-select:none; -webkit-user-drag:none; transform-origin:50% 95%; }
+  .bell.talk { animation:talk .26s ease-in-out infinite alternate; }
+  @keyframes talk { to { transform:translateY(-3px) scale(1.025, .975); } }
+  .mini .bell { width:34px; }
   .bell .eyes { transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite; }
   @keyframes blink { 0%, 93%, 100% { transform:scaleY(1); } 95% { transform:scaleY(.1); } }
   .bell .rings { opacity:0; }
@@ -129,7 +132,7 @@
   @keyframes hop { 40% { transform:translateY(-10px) rotate(-4deg); } }
   .ringsec { align-items:center; text-align:center; justify-content:center; gap:14px; }
   .incoming { font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
-  .bigbell { width:210px; margin:18px auto 6px; filter:drop-shadow(0 20px 40px rgba(216,52,44,.25)); }
+  .bigbell { width:240px; margin:18px auto 6px; filter:drop-shadow(0 20px 40px rgba(216,52,44,.25)); }
   .caller { font-family:'Space Grotesk', sans-serif; font-size:26px; font-weight:700; }
   .tagline { font-family:'Special Elite', monospace; color:var(--soft); font-size:15px; }
   .callbtns { display:flex; gap:14px; width:100%; margin-top:18px; }
@@ -146,7 +149,7 @@
   .briefbell { width:190px; margin:0 auto 8px; }
   #brief { justify-content:center; }
   .wrap { position:relative; }
-  #brief .skip { position:absolute; top:74px; right:18px; }
+  #brief .skip { position:absolute; top:74px; right:18px; font-size:13px; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:7px 12px; }
   #brief .foot { margin-top:18px; }
   .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
   .fwrap { position:relative; perspective:1400px; margin-top:12px; }
@@ -166,7 +169,7 @@
   .later { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
   .later.shown { opacity:1; transform:none; pointer-events:auto; }
   [hidden] { display:none !important; }
-  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .wax.crack, .incoming, .hint, .answer { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
 </head>
 <body>
@@ -194,10 +197,9 @@
 
   <!-- Bellamy's briefing -->
   <section id="brief" class="sec" hidden>
-    <button type="button" class="skip" id="skipBrief">SKIP ›</button>
+    <button type="button" class="skip" id="skipBrief">SKIP CALL ›</button>
     <div class="briefbell" data-bell="neutral" id="briefBell"></div>
-    <div class="bubble up" id="briefText" role="status"></div>
-    <div class="muted center">Tap the bubble to hurry him along</div>
+    <div class="bubble up" id="briefWrap"><div class="tag" id="briefTag" style="margin-bottom:6px">ON THE LINE</div><div id="briefText" role="status" aria-live="polite"></div></div>
     <div class="foot"><button type="button" class="btn later" id="toFile">Open the file</button></div>
   </section>
 
@@ -599,46 +601,16 @@ const Sound = (() => {
 })();
 
 // ===== BELLAMY, the hotline phone =====
-const MOODS = {
-  neutral: { m: "M94 121 Q100 124.5 106 121", b: "M88 104 L96 103 M104 103 L112 104" },
-  happy:   { m: "M91.5 118.5 Q100 129 108.5 118.5", b: "M88 102.5 Q92 99 96 102 M104 102 Q108 99 112 102.5" },
-  smug:    { m: "M93 122 Q101.5 124.5 108 117.5", b: "M88 104 L96 104 M104 101 L112 98.5" },
-  shocked: { m: "M96.8 122 Q100 115.5 103.2 122 Q100 128.5 96.8 122", b: "M88 99.5 L96 97.5 M104 97.5 L112 99.5" },
-  sad:     { m: "M93.5 124 Q100 117.5 106.5 124", b: "M88 101.5 L96 104 M104 104 L112 101.5" },
-  open:    { m: "M95 119.5 Q100 127 105 119.5 Q100 121 95 119.5" }
-};
-function bellSVG(mood) {
-  const md = MOODS[mood] || MOODS.neutral;
-  let holes = "";
-  for (let k = 0; k < 10; k++) { const ang = (-70 + k * 29) * Math.PI / 180; holes += '<circle cx="' + (100 + 32.5 * Math.cos(ang)).toFixed(1) + '" cy="' + (116 + 32.5 * Math.sin(ang)).toFixed(1) + '" r="6.3" fill="#1B2232"/>'; }
-  return '<svg class="bell" viewBox="0 0 200 190" aria-hidden="true">' +
-    '<ellipse cx="100" cy="177" rx="72" ry="8" fill="rgba(0,0,0,.35)"/>' +
-    '<path d="M44 74 Q48 64 60 64 H140 Q152 64 156 74 L174 150 Q177 166 160 166 H40 Q23 166 26 150 Z" fill="#D8342C"/>' +
-    '<path d="M27 145 Q26 154 40 154 H160 Q174 154 173 145 L174 150 Q177 166 160 166 H40 Q23 166 26 150 Z" fill="#A8221C"/>' +
-    '<path d="M60 64 H140 Q152 64 156 74 L157.5 80 Q100 72 42.5 80 L44 74 Q48 64 60 64 Z" fill="#F06A5F" opacity=".55"/>' +
-    '<circle cx="100" cy="116" r="44" fill="#EFE6D2" stroke="#A8221C" stroke-width="3"/>' +
-    '<g class="dial">' + holes + '</g>' +
-    '<path d="M131 140 L139 150" stroke="#C9BBA0" stroke-width="4" stroke-linecap="round"/>' +
-    '<circle cx="100" cy="116" r="21.5" fill="#FFF8EA" stroke="#C9BBA0" stroke-width="2"/>' +
-    '<circle cx="88.5" cy="121.5" r="2.6" fill="#F2A08F" opacity=".85"/><circle cx="111.5" cy="121.5" r="2.6" fill="#F2A08F" opacity=".85"/>' +
-    '<path class="brows" d="' + md.b + '" stroke="#2A2418" stroke-width="2.8" stroke-linecap="round" fill="none"/>' +
-    '<g class="eyes"><ellipse cx="93.5" cy="111.5" rx="2.7" ry="3.4" fill="#2A2418"/><ellipse cx="106.5" cy="111.5" rx="2.7" ry="3.4" fill="#2A2418"/></g>' +
-    '<path class="mouth" d="' + md.m + '" stroke="#2A2418" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="#2A2418" fill-opacity="0"/>' +
-    '<g class="handset"><path d="M28 56 Q28 32 54 32 H146 Q172 32 172 56 V60 Q172 68 163 68 H151 Q144 68 144 60 V52 H56 V60 Q56 68 49 68 H37 Q28 68 28 60 Z" fill="#D8342C"/>' +
-    '<path d="M54 33 H146 Q164 33 169 46 Q150 39 54 40.5 Q38 40.5 31 46 Q36 33 54 33 Z" fill="#F06A5F" opacity=".6"/></g>' +
-    '<g class="rings" stroke="#FFB23F" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M18 40 Q9 56 18 72"/><path d="M6 30 Q-7 56 6 82"/><path d="M182 40 Q191 56 182 72"/><path d="M194 30 Q207 56 194 82"/></g>' +
-    '</svg>';
-}
+const POSES = ["neutral", "happy", "smug", "shocked", "sad", "ringing"];
+POSES.forEach((p) => { const im = new Image(); im.src = "bellamy-" + p + ".webp"; });
 function setMood(host, mood) {
   if (typeof host === "string") host = $(host);
-  if (!host) return; const md = MOODS[mood] || MOODS.neutral, svg = host.querySelector("svg"); if (!svg) return;
-  host.dataset.mood = mood;
-  svg.querySelector(".mouth").setAttribute("d", md.m);
-  svg.querySelector(".mouth").setAttribute("fill-opacity", "0");
-  if (md.b) svg.querySelector(".brows").setAttribute("d", md.b);
+  if (!host) return; const img = host.querySelector("img"); if (!img) return;
+  if (POSES.indexOf(mood) < 0) mood = "neutral";
+  host.dataset.mood = mood; img.src = "bellamy-" + mood + ".webp";
 }
-function hop(host) { const s = (typeof host === "string" ? $(host) : host).querySelector("svg"); s.classList.remove("hop"); void s.getBoundingClientRect(); s.classList.add("hop"); }
-document.querySelectorAll("[data-bell]").forEach((h) => { h.innerHTML = bellSVG(h.dataset.bell); h.dataset.mood = h.dataset.bell; });
+function hop(host) { const s = (typeof host === "string" ? $(host) : host).querySelector("img"); if (!s) return; s.classList.remove("hop"); void s.getBoundingClientRect(); s.classList.add("hop"); }
+document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.bell; h.innerHTML = '<img class="bell" alt="Bellamy the phone" draggable="false" src="bellamy-' + m + '.webp">'; h.dataset.mood = m; });
 // ringing animation timed to the bell: two bursts, then a pause (3s cycle)
 (function () {
   let shake = "", lift = "", waves = "";
@@ -655,27 +627,25 @@ document.querySelectorAll("[data-bell]").forEach((h) => { h.innerHTML = bellSVG(
 let talkJob = null;
 function say(hostId, textId, text, mood, done) {
   if (talkJob) talkJob.finish(true);
-  const host = $(hostId), box = $(textId), svg = host.querySelector("svg"), mouth = svg.querySelector(".mouth");
+  const host = $(hostId), box = $(textId), img = host.querySelector("img");
   setMood(host, mood || "neutral");
-  const md = MOODS[mood || "neutral"];
-  let i = 0, flap = false, alive = true, iv = null;
+  let i = 0, alive = true, iv = null;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const job = {
     finish(silent) {
       if (!alive) return; alive = false; clearInterval(iv); box.textContent = text;
-      mouth.setAttribute("d", md.m); mouth.setAttribute("fill-opacity", "0");
+      if (img) img.classList.remove("talk");
       if (talkJob === job) talkJob = null;
       if (!silent && done) done();
     }
   };
-  talkJob = job;
-  box.textContent = "";
+  talkJob = job; box.textContent = "";
   if (reduced) { job.finish(); return job; }
+  if (img) img.classList.add("talk");
   iv = setInterval(() => {
     i++; box.textContent = text.slice(0, i);
     const ch = text[i - 1];
     if (i % 3 === 1 && ch && ch !== " ") Sound.blip();
-    if (i % 2 === 0) { flap = !flap && /[a-z]/i.test(ch || ""); mouth.setAttribute("d", flap ? MOODS.open.m : md.m); mouth.setAttribute("fill-opacity", flap ? "1" : "0"); }
     if (i >= text.length) job.finish();
   }, 32);
   return job;
@@ -702,7 +672,7 @@ let P = store.get("yc-p-" + today, null);
 if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
 function save() { store.set("yc-p-" + today, P); }
 
-function show(id) { if (id !== "ring") Sound.ringStop(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "decide", "after", "identify", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "decide", "after", "identify", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
 function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v + " / " + C.stake.start; }
 function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : "−" + cost + " " + C.stake.unit; }
 function drawMeter(p) {
@@ -726,40 +696,62 @@ function updatePill() {
 // ===== SCREENS =====
 function showRing() {
   $("ringSub").textContent = "Case file No. " + String(number).padStart(3, "0") + " · Caller withheld";
-  const svg = $("ringBell").querySelector("svg"); svg.classList.add("ringing"); setMood("ringBell", "neutral");
+  setMood("ringBell", "ringing"); $("ringBell").querySelector("img").classList.add("ringing");
   show("ring");
   Sound.ringStart();
 }
 let declines = 0;
 function decline() {
   Sound.click(); declines++;
-  const svg = $("ringBell").querySelector("svg");
   setMood("ringBell", declines > 1 ? "smug" : "shocked");
+  setTimeout(() => { if (!$("ring").hidden) setMood("ringBell", "ringing"); }, 1400);
   toast(declines > 1 ? "History doesn't take no for an answer." : "Nice try. It's still ringing.");
   $("decline").textContent = declines > 1 ? "Still no" : "Decline";
   hop("ringBell");
 }
 function answer() {
   Sound.ringStop(); Sound.unlock(); Sound.pickup();
-  const svg = $("ringBell").querySelector("svg"); svg.classList.remove("ringing");
-  const played = Object.keys(history()).length > 0;
-  const lines = played
-    ? ["Back again? Good. I've got another one.", C.brief, "Same rules. Twenty seconds a call. Off you go."]
-    : ["Oh, you picked up. Brilliant.", "I'm Bellamy. I've sat on every desk where history got decided.", C.brief, "Five calls. Twenty seconds each. Don't let it ring out."];
-  const moods = played ? ["happy", "smug", "neutral"] : ["happy", "smug", "neutral", "smug"];
-  show("brief");
-  const bsvg = $("briefBell").querySelector("svg"); bsvg.classList.remove("dialing"); void bsvg.getBoundingClientRect(); bsvg.classList.add("dialing");
   $("toFile").classList.remove("shown");
-  let k = 0;
-  const nextLine = () => {
-    if (k >= lines.length) { $("toFile").classList.add("shown"); return; }
-    const idx = k++;
-    say("briefBell", "briefText", lines[idx], moods[idx], () => { briefTimer = setTimeout(nextLine, 950); });
-  };
-  nextLine();
-  briefAdvance = () => { clearTimeout(briefTimer); if (talkJob) talkJob.finish(); else nextLine(); };
+  show("brief");
+  hop("briefBell");
+  try { CALL.currentTime = 0; } catch (e) {}
+  setTimeout(playCall, 250);
 }
 let briefTimer = null, briefAdvance = null;
+const CALL = new Audio("call.mp3"); CALL.preload = "auto";
+const CAPTIONS = [[0.52, 0.95, "Hello?"], [1.38, 2.16, "Yeah, it's me."], [2.8, 5.81, "Listen, something's happened and I need you to decide what we do."],
+  [6.36, 7.6, "I'm sending the file over now."], [7.98, 9.69, "You've got twenty seconds each time, alright?"], [10.13, 10.83, "It's your call."]];
+let callTick = null;
+function stopCall() { try { CALL.pause(); } catch (e) {} clearInterval(callTick); callTick = null; const im = $("briefBell").querySelector("img"); if (im) im.classList.remove("talk"); }
+function afterCall() {
+  stopCall();
+  $("briefTag").textContent = "BELLAMY";
+  say("briefBell", "briefText", C.brief, "smug", () => { $("toFile").classList.add("shown"); });
+}
+function playCall() {
+  const box = $("briefText"), im = $("briefBell").querySelector("img");
+  $("briefTag").textContent = "ON THE LINE";
+  setMood("briefBell", "neutral"); box.textContent = "…";
+  let started = false;
+  const p = Sound.isOn() ? CALL.play() : Promise.reject(new Error("muted"));
+  Promise.resolve(p).then(() => {
+    started = true; if (im) im.classList.add("talk");
+    callTick = setInterval(() => {
+      const t = CALL.currentTime; let cap = null;
+      for (const c of CAPTIONS) if (t >= c[0]) cap = c;
+      if (cap) { const k = Math.min(1, (t - cap[0]) / Math.max(0.3, cap[1] - cap[0])); box.textContent = cap[2].slice(0, Math.max(1, Math.ceil(cap[2].length * k))); }
+      if (CALL.ended) afterCall();
+    }, 50);
+  }).catch(() => { if (!started) textBrief(); });
+}
+function textBrief() {
+  // fallback when audio can't play (muted, blocked or missing): Bellamy reads it out instead
+  $("briefTag").textContent = "ON THE LINE";
+  const lines = ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
+  let k = 0;
+  const nextLine = () => { if (k >= lines.length) { afterCall(); return; } const idx = k++; say("briefBell", "briefText", lines[idx], "neutral", () => { briefTimer = setTimeout(nextLine, 700); }); };
+  nextLine();
+}
 
 function showIntro() {
   $("tag").textContent = "No. " + String(number).padStart(3, "0") + " · Identity classified";
@@ -1040,8 +1032,7 @@ $("snd").textContent = Sound.isOn() ? "SOUND ON" : "SOUND OFF";
 $("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").textContent = on ? "SOUND ON" : "SOUND OFF"; $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
 $("answer").addEventListener("click", answer);
 $("decline").addEventListener("click", decline);
-$("briefText").addEventListener("click", () => { if (briefAdvance) briefAdvance(); });
-$("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(briefTimer); showIntro(); });
+$("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(briefTimer); if (talkJob) talkJob.finish(true); showIntro(); });
 $("toFile").addEventListener("click", () => { clearTimeout(briefTimer); showIntro(); });
 $("cover").addEventListener("click", breakSeal);
 $("story").addEventListener("click", () => { if (storyJob) storyJob(); });
