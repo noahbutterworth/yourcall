@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Call: Heists. One real job a day</title>
-<meta name="description" content="A real heist every day. Five calls, twenty seconds each. Keep as much of the money as you can, match what the real crew did, then name the job.">
+<meta name="description" content="A real heist every day. Five calls, twenty seconds each. Guess what the real crew did, then name the job.">
 <meta property="og:title" content="Your Call: Heists. Would you have got away with it?">
 <meta property="og:description" content="Five real decisions from real heists. Twenty seconds each. How much would you walk away with?">
 <meta name="theme-color" content="#1A0F0B">
@@ -356,6 +356,10 @@
   .memo::before { content:""; position:absolute; top:-9px; left:50%; width:86px; height:22px; margin-left:-43px; background:rgba(233,214,170,.75); transform:rotate(-3deg); box-shadow:0 1px 2px rgba(0,0,0,.2); }
   .memohead { font-family:'Courier Prime', monospace; font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--stamp); margin-bottom:8px; }
   .memo p { margin:0 0 8px; }
+  .memo .tally { margin:6px 0 12px; padding:8px 0; border-top:1px dashed rgba(60,40,20,.35); border-bottom:1px dashed rgba(60,40,20,.35); }
+  .memo .tally div { display:flex; justify-content:space-between; gap:12px; font-size:14px; line-height:1.7; }
+  .memo .tally b { font-weight:700; white-space:nowrap; }
+
   .memo .sig { margin:4px 0 0; text-align:right; font-size:22px; transform:rotate(-4deg); color:#2C3E6B; }
   /* keep the file's inside hidden until the seal breaks */
   .fwrap:has(.cover:not(.open)) .seal, .fwrap:has(.cover:not(.open)) .file .tab, .fwrap:has(.cover:not(.open)) .file::before { visibility:hidden; }
@@ -402,6 +406,20 @@
   body.heist .meter, body.heist .card, body.heist .bars, body.heist .callbar, body.heist .radio, body.heist .switchboard, body.heist .statgrid, body.heist .rule, body.heist .toast { border-color:#3A2333; background:linear-gradient(180deg, #1E1219, #170E14); box-shadow:inset 0 1px 0 rgba(255,200,230,.05), 0 3px 0 #070407, 0 10px 24px rgba(0,0,0,.4); }
   .spytag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#5CC8FF; text-shadow:0 0 6px rgba(92,200,255,.9), 0 0 14px rgba(92,200,255,.5); }
   .sharebox { margin-top:12px; text-align:left; } .sharebox textarea { width:100%; margin:8px 0 6px; padding:10px; font:14px/1.45 'Courier Prime', monospace; color:inherit; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:6px; resize:none; }
+  .howto { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,3,2,.72); backdrop-filter:blur(2px); animation:fadein .2s ease; }
+  .howtocard { width:100%; max-width:420px; max-height:88vh; overflow:auto; transform:rotate(-.6deg); }
+  .howtocard .btn { width:100%; margin-top:6px; }
+  .howtobtn { margin-top:18px; }
+  .howtox { position:absolute; top:6px; right:8px; width:36px; height:36px; border:0; background:none; color:var(--ink); font-size:28px; line-height:1; cursor:pointer; opacity:.7; }
+  .howtox:hover { opacity:1; }
+  @keyframes fadein { from { opacity:0; } to { opacity:1; } }
+  /* answers: the box appears at once, then A, B and C fade up one after another */
+  #choices.later { opacity:1; transform:none; transition:none; }
+  #choices.later .choice { opacity:0; transform:translateY(6px); transition:opacity .35s ease, transform .35s ease, border-color .15s ease, box-shadow .15s ease; }
+  #choices.later.shown .choice { opacity:1; transform:none; }
+  #choices.later.shown .choice:nth-child(2) { transition-delay:.09s, .09s, 0s, 0s; }
+  #choices.later.shown .choice:nth-child(3) { transition-delay:.18s, .18s, 0s, 0s; }
+  @media (prefers-reduced-motion: reduce) { #choices.later .choice { transition:none; } }
   [hidden] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .pop, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
@@ -428,6 +446,7 @@
     <div class="muted" id="connectSub">Case file No. 001</div>
     <button type="button" class="btn" id="connectBtn" style="margin-top:22px">Put it through</button>
     <div class="muted" style="margin-top:4px">Sound on. It's a phone call.</div>
+    <button type="button" class="btn2 howtobtn" id="howtoHome">How to play</button>
   </section>
 
   <!-- Incoming call -->
@@ -472,10 +491,18 @@
     <div class="meter later" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
     <div class="memo later">
       <div class="memohead">From the desk of Bellamy</div>
-      <p>Five calls are coming through. All real jobs.</p>
-      <p>You get twenty seconds a call. Let one ring out and I'll pick for you, and you won't like what I pick.</p>
-      <p>Keep as much of the money as you can. Most crews didn't.</p>
-      <p>Then tell me which job it was.</p>
+      <p>Five calls are coming through. All real jobs. Twenty seconds each.</p>
+      <p>Guess what the real crew did. That's the game.</p>
+      <div class="tally">
+        <div><span>Each call you match</span><b>100</b></div>
+        <div><span>Answering quickly</span><b>up to 30</b></div>
+        <div><span>What you keep at the end</span><b>up to 200</b></div>
+        <div><span>Keeping more than the crew did</span><b>150</b></div>
+        <div><span>Naming the job</span><b>150</b></div>
+        <div><span>Cracking the crossed line</span><b>up to 300</b></div>
+      </div>
+      <p>Some crews blew it. Spot where and you'll beat them.</p>
+      <p>Let a call ring out and I'll pick for you. You won't like what I pick.</p>
       <p class="sig">B.</p>
     </div>
     <div class="foot later">
@@ -655,6 +682,15 @@
   </section>
 <nav class="modes" id="modes"><a class="modejump back" href="/" aria-label="Back to Your Call: History"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M22 4h20M22 36h20M24 4c0 9 16 11 16 16s-16 7-16 16M40 4c0 9-16 11-16 16s16 7 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HISTORY</span></a><a class="modejump spyjump" href="/spies" aria-label="Play Your Call: Spies, Switchboard Pass"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M5 22c8 3 46 3 54 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M15 21c1-9 5-15 17-15s16 6 17 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 15c10 2 22 2 32 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 29h13v2c0 3-3 5-6.5 5S15 34 15 31zM36 29h13v2c0 3-3 5-6.5 5S36 34 36 31zM28 30h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>SPIES<svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="currentColor"/></svg></span></a></nav>
 </main>
+<div class="howto" id="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+  <div class="memo howtocard">
+    <button type="button" class="howtox" id="howtoX" aria-label="Close">&times;</button>
+    <div class="memohead" id="howtoTitle">How to play</div>
+    <p id="howtoFlow"></p>
+    <div id="howtoBody"></div>
+    <button type="button" class="btn" id="howtoOk">Got it</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -682,15 +718,15 @@ const RANKS = SPY ? [[0, "Asset"], [800, "Courier"], [2000, "Field Agent"], [400
 // Words that change between History and Heists
 const W = SPY ? { real: "the real spies", Real: "The real spies", tag: "REAL SPIES", matched: "MATCHED THE SPIES", beat: "OUTSPIED THEM", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real spies: ",
     beatBy: "You beat the real spies by ", exact: "Exactly what the real spies managed.", worse: "Worse than the real spies, but not by much.", much: "The real spies did better. Thank God you weren't in the field.", none: "Blown. Every last bit of it.",
-    matchedRow: "Matched the spies: ", recap: "real spies: ", top: "Top rank. Every agency wants you.", shareMatched: "/5 matched the spies", shareTitle: "Your Call Spies #", shareArch: "Your Call Spies archive #",
+    matchedRow: "Matched the spies: ", recap: "real spies: ", top: "Top rank. Every agency wants you.", shareMatched: "/5 matched the spies", shareBeat: "Beat the real spies", shareEqual: "Matched the real spies", shareWorse: "The real spies did better", sealHow: "Match all 5 calls on a case to seal it.", shareTitle: "Your Call Spies #", shareArch: "Your Call Spies archive #",
     decline: ["This line doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com/spies" }
   : HEIST ? { real: "the real crew", Real: "The real crew", tag: "REAL CREW", matched: "MATCHED THE CREW", beat: "BEAT THE CREW", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real crew: ",
     beatBy: "You beat the real crew by ", exact: "Exactly what the real crew got away with.", worse: "Worse than the real crew, but not by much.", much: "The real crew did better. Thank God you weren't on it.", none: "Not a penny left.",
-    matchedRow: "Matched the crew: ", recap: "real crew: ", top: "Top rank. Every crew wants you.", shareMatched: "/5 matched the crew", shareTitle: "Your Call Heists #", shareArch: "Your Call Heists archive #",
+    matchedRow: "Matched the crew: ", recap: "real crew: ", top: "Top rank. Every crew wants you.", shareMatched: "/5 matched the crew", shareBeat: "Beat the real crew", shareEqual: "Matched the real crew", shareWorse: "The real crew did better", sealHow: "Match all 5 calls on a case to seal it.", shareTitle: "Your Call Heists #", shareArch: "Your Call Heists archive #",
     decline: ["The job's on whether you like it or not.", "Nice try. It's still ringing."], url: "https://playyourcall.com/heist" }
   : { real: "history", Real: "History", tag: "HISTORY", matched: "MATCHED HISTORY", beat: "BEAT HISTORY", disagreed: "HISTORY DISAGREED", sameAs: "Same as history: ",
     beatBy: "You beat history by ", exact: "Exactly what history managed.", worse: "Worse than history, but not by much.", much: "History did better. Thank God you weren't there.", none: "Nobody would have made it.",
-    matchedRow: "Matched history: ", recap: "history: ", top: "Top rank. History bows to you.", shareMatched: "/5 matched history", shareTitle: "Your Call #", shareArch: "Your Call archive #",
+    matchedRow: "Matched history: ", recap: "history: ", top: "Top rank. History bows to you.", shareMatched: "/5 matched history", shareBeat: "Beat history", shareEqual: "Matched history", shareWorse: "History did better", sealHow: "Match all 5 calls on a case to seal it.", shareTitle: "Your Call #", shareArch: "Your Call archive #",
     decline: ["History doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com" };
 
 // ===== CASE FILES =====
@@ -701,7 +737,7 @@ var setupJob = null; // set while a decision is typing out
 
 // ===== HELPERS =====
 const $ = (id) => document.getElementById(id);
-const skey = (k) => (PFX !== "yc-" && k.indexOf("yc-") === 0 && k !== "yc-sound" && k !== "yc-pass" ? PFX + k.slice(3) : k);
+const skey = (k) => (PFX !== "yc-" && k.indexOf("yc-") === 0 && k !== "yc-sound" && k !== "yc-pass" && k !== "yc-howto" ? PFX + k.slice(3) : k);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(skey(k)); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(skey(k), JSON.stringify(v)); } catch (e) {} }
@@ -1080,10 +1116,13 @@ function incoming(i, then) {
 function showDecision(i) {
   const st = C.steps[i];
   drawDots("dots1", i); drawMeter("m1");
-  $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5";
+  $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5" + (i ? ", MATCHED " + P.picks.filter((x) => x === "a").length + " OF " + i : "");
   $("lineLabel").textContent = "LINE " + (i + 1) + " LIVE";
   $("stepWhen").textContent = st.when;
-  const box = $("choices"); box.textContent = "";
+  const box = $("choices");
+  // hide the old answers instantly (no fade-out), so the new ones fade in once
+  box.style.transition = "none"; box.classList.add("later"); box.classList.remove("shown"); void box.offsetWidth; box.style.transition = "";
+  box.textContent = "";
   shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
     const b = el("button", "choice"); b.type = "button";
     b.appendChild(el("span", "letter", "ABC"[k]));
@@ -1136,7 +1175,7 @@ async function showAfter(i, fresh) {
   const st = C.steps[i], id = P.picks[i], hit = id === "a", froze = id === "t";
   const cost = id === "t" ? Math.max.apply(null, st.opts.map((o) => o.cost)) : optById(st, id).cost;
   drawDots("dots2", -1); drawMeter("m2");
-  $("afterLabel").textContent = "Decision " + (i + 1) + " of 5" + (hit && P.times[i] != null ? ", in " + P.times[i] + "s" : "");
+  $("afterLabel").textContent = "Decision " + (i + 1) + " of 5" + (hit && P.times[i] != null ? ", in " + P.times[i] + "s" : "") + ". Matched " + P.picks.slice(0, i + 1).filter((x) => x === "a").length + " of " + (i + 1) + " so far";
   const stamp = $("stamp");
   stamp.className = ""; void stamp.offsetWidth;
   const beatH = !hit && !froze && (id === "t" ? 0 : optById(st, id).cost) < optById(st, "a").cost;
@@ -1307,14 +1346,16 @@ function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pt
 
 function scoreBreakdown(prevStreak) {
   const matched = P.picks.filter((x) => x === "a").length;
-  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(50 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
+  // Matching what really happened is the main score. Beating history is a bonus that only pays when they got it wrong.
+  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(30 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
   const survive = Math.round(200 * P.stake / C.stake.start);
+  const beat = P.stake > HIST_STAKE ? 150 : 0;
   const idOK = P.guess === C.identify.options[0];
   const idPts = idOK ? Math.max(0, 150 - CLUE_COST * P.clues) : 0;
   const mult = Math.round((1 + Math.min(prevStreak, 10) * 0.1) * 10) / 10;
   const bonus = bonusPoints();
-  const base = matched * 100 + speed + survive + idPts + bonus;
-  return { matched, speed, survive, idOK, idPts, bonus, mult, base, total: Math.round(base * mult) };
+  const base = matched * 100 + speed + survive + beat + idPts + bonus;
+  return { matched, speed, survive, beat, idOK, idPts, bonus, mult, base, total: Math.round(base * mult) };
 }
 
 function pathString() { return P.picks.join(""); }
@@ -1327,7 +1368,7 @@ async function showFinal(fresh) {
   const before = career.points;
   if (ARCH) { const a = store.get("yc-arch", {}); if (!a[ARCH] || a[ARCH].pts < S.total) { a[ARCH] = { pts: S.total, matched: S.matched }; store.set("yc-arch", a); } }
   else if (!hist[today]) {
-    hist[today] = { case: C.id, matched: S.matched, pts: S.total, prev: prev };
+    hist[today] = { case: C.id, matched: S.matched, beat: P.stake > HIST_STAKE, pts: S.total, prev: prev };
     store.set("yc-history", hist);
     career.points += S.total;
     if (S.matched === 5) career.seals[C.id] = true;
@@ -1337,10 +1378,10 @@ async function showFinal(fresh) {
   const f = P.stake / C.stake.start;
 
   $("finalLabel").textContent = (ARCH ? "Archive, " : "") + "Case file #" + number + ": " + C.codename;
-  $("headline").textContent = C.stake.headline.replace("{v}", C.stake.unit === "money" ? money(P.stake) : P.stake.toLocaleString());
+  $("headline").textContent = "You matched " + S.matched + " of 5 calls.";
   const vsHist = P.stake - HIST_STAKE;
-  $("subline").textContent = vsHist > 0 ? W.beatBy + fmtAmt(vsHist) + ". They could've done with you."
-    : vsHist === 0 ? W.exact : f >= 0.75 ? W.worse : f > 0 ? W.much : W.none;
+  $("subline").textContent = C.stake.headline.replace("{v}", C.stake.unit === "money" ? money(P.stake) : P.stake.toLocaleString()) + " " +
+    (vsHist > 0 ? W.beatBy + fmtAmt(vsHist) + ". They could've done with you." : vsHist === 0 ? W.exact : f >= 0.75 ? W.worse : f > 0 ? W.much : W.none);
 
   const g = $("grid5"); g.textContent = "";
   P.picks.forEach((p, i) => g.appendChild(el("div", "sq" + (p === "a" ? " hit" : ""), p === "t" ? "!" : String(i + 1))));
@@ -1350,6 +1391,7 @@ async function showFinal(fresh) {
   row(W.matchedRow + S.matched + "/5", "+" + S.matched * 100);
   row("Speed bonus", "+" + S.speed);
   row(C.stake.label + ": " + fmtStake(P.stake), "+" + S.survive);
+  if (S.beat) row(W.shareBeat + " bonus", "+" + S.beat);
   row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
   row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : P.bonus && P.bonus.found && P.bonus.found.length ? "Crossed line: part right" : "Crossed line: not cracked", "+" + S.bonus);
   if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
@@ -1398,7 +1440,7 @@ async function showFinal(fresh) {
     s.title = playedIds[cs.id] ? cs.codename : "Not opened yet";
     seals.appendChild(s);
   });
-  $("sealNote").textContent = "Gold seals: " + gold + " of " + Math.min(CASES.length, dayIndex + 1) + ". Match all 5 decisions on a case to seal it.";
+  $("sealNote").textContent = "Gold seals: " + gold + " of " + Math.min(CASES.length, dayIndex + 1) + ". " + W.sealHow;
 
   renderWeek(hist);
   startCountdown();
@@ -1518,6 +1560,22 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display
 
 // ===== EVENTS =====
 $("snd").classList.toggle("off", !Sound.isOn());
+// How to play: pops up the first time someone opens this game, and any time they press "?"
+function showHowTo() {
+  const memo = document.querySelector("#intro .memo");
+  $("howtoFlow").textContent = HEIST ? "Answer the phone, open the job file, make five calls, then name the job."
+    : SPY ? "Answer the phone, open the file, make five calls, then name the operation."
+    : "Answer the phone, open the case file, make five calls, then name the event.";
+  const body = $("howtoBody"); body.textContent = "";
+  if (memo) memo.querySelectorAll(":scope > p:not(.sig), :scope > .tally").forEach((n) => body.appendChild(n.cloneNode(true)));
+  $("howto").hidden = false; $("howtoOk").focus();
+}
+function hideHowTo() { $("howto").hidden = true; store.set("yc-howto", 1); }
+$("howtoHome").addEventListener("click", () => { Sound.click(); showHowTo(); });
+$("howtoX").addEventListener("click", () => { Sound.click(); hideHowTo(); });
+$("howtoOk").addEventListener("click", () => { Sound.click(); hideHowTo(); });
+$("howto").addEventListener("click", (e) => { if (e.target === $("howto")) hideHowTo(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("howto").hidden) hideHowTo(); });
 $("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").classList.toggle("off", !on); $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
 $("archBtn").addEventListener("click", () => { Sound.click(); openPanel(showArchive); });
 $("statsBtn").addEventListener("click", () => { Sound.click(); openPanel(showStats); });
@@ -1557,7 +1615,7 @@ $("share").addEventListener("click", async () => {
   Sound.click();
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
-  const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched,
+  const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched + (P.stake > HIST_STAKE ? ". " + W.shareBeat + "." : ""),
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.total.toLocaleString() + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = W.url;
@@ -1593,6 +1651,7 @@ else if (ARCH) showIntro();
 else showConnect();
 if (QS.has("play") && !ARCH && !LOCKED) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
 if (!LOCKED) claimNote();
+if (!LOCKED && !store.get("yc-howto", 0) && !ARCH && P.picks.length === 0) setTimeout(showHowTo, 350);
 if (hasPass()) document.querySelectorAll(".modejump .lk").forEach((e) => e.remove());
 
 };
