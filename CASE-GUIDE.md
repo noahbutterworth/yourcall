@@ -1,6 +1,6 @@
 # Your Call Daily: how to write case files
 
-Live game: https://noahbutterworth.github.io/yourcall/
+Live game: https://playyourcall.com/
 Day 1 = 28 December 2026. Day N plays case number N in `cases.js`. Never edit, reorder or remove existing cases: people have already played them.
 
 ## Where new cases go
