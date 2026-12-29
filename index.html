@@ -354,6 +354,28 @@
   /* keep the file's inside hidden until the seal breaks */
   .fwrap:has(.cover:not(.open)) .seal, .fwrap:has(.cover:not(.open)) .file .tab, .fwrap:has(.cover:not(.open)) .file::before { visibility:hidden; }
   .tape { letter-spacing:3px; }
+
+  /* ===== mode switch: neon sign in the corner ===== */
+  .modejump { position:fixed; right:16px; bottom:16px; z-index:40; display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none; color:#FF4FA0; padding:8px 10px 6px; border-radius:8px; background:rgba(12,8,12,.55); border:1px solid rgba(255,79,160,.25); box-shadow:0 0 18px rgba(255,79,160,.12), inset 0 0 12px rgba(255,79,160,.06); transition:opacity .3s ease, transform .15s ease; }
+  .modejump:hover { transform:translateY(-2px); }
+  .modejump svg { width:42px; height:26px; overflow:visible; filter:drop-shadow(0 0 2px #FF4FA0) drop-shadow(0 0 8px rgba(255,79,160,.8)); animation:neon 7s infinite; }
+  .modejump span { font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; text-shadow:0 0 6px rgba(255,79,160,.9); }
+  .modejump.back { color:#E9B44C; border-color:rgba(233,180,76,.3); box-shadow:0 0 18px rgba(233,180,76,.12); }
+  .modejump.back svg { filter:drop-shadow(0 0 2px #E9B44C) drop-shadow(0 0 8px rgba(233,180,76,.7)); }
+  .modejump.back span { text-shadow:0 0 6px rgba(233,180,76,.9); }
+  @keyframes neon { 0%, 91%, 94%, 100% { opacity:1; } 92% { opacity:.35; } 93% { opacity:.85; } 95% { opacity:.5; } }
+  body.playing .modejump { opacity:0; pointer-events:none; }
+  body:not(.playing) .wrap { padding-bottom:104px; }
+  /* ===== heists: same exchange, after dark ===== */
+  body.heist { --bg:#0D0A10; --card:#1A1218; --line:#33222D; --chip:#24171F; --brass:#FF5CA8; --green:#5BE39A;
+         background-color:var(--bg);
+         background-image: radial-gradient(ellipse at 85% -5%, rgba(255,79,160,.16), transparent 45%), radial-gradient(ellipse at 0% 110%, rgba(80,120,255,.10), transparent 50%),
+           repeating-linear-gradient(90deg, rgba(255,220,240,.012) 0 2px, transparent 2px 9px, rgba(0,0,0,.05) 9px 11px, transparent 11px 23px); }
+  body.heist .label { color:#FF6FB2; text-shadow:0 0 10px rgba(255,79,160,.45); }
+  body.heist .pill, body.heist button.pill { color:#FF8CC3; border-color:rgba(255,79,160,.4); }
+  body.heist .mfill { background:var(--green); }
+  body.heist .meter .row span:last-child { color:var(--green); text-shadow:0 0 10px rgba(91,227,154,.6); }
+  .heisttag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#FF4FA0; text-shadow:0 0 6px rgba(255,79,160,.9), 0 0 14px rgba(255,79,160,.5); }
   [hidden] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
@@ -604,6 +626,7 @@
       <a class="small center" href="about.html">How it works / Privacy / Contact</a>
     </div>
   </section>
+<a class="modejump" id="modeJump" href="/heist" aria-label="Play Your Call: Heists"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M3 13c9-8 21-8 29-2 8-6 20-6 29 2-1 13-8 21-17 21-6 0-10-4-12-9-2 5-6 9-12 9C11 34 4 26 3 13z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 19c3-4 9-4 12 0-3 4-9 4-12 0zM40 19c3-4 9-4 12 0-3 4-9 4-12 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>HEISTS</span></a>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -614,7 +637,8 @@
 // Paste your two Supabase values here (Project URL and the publishable/anon key). Never the service_role or secret key.
 const SUPABASE_URL = "https://oasregznjgksbgzkrieo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vjhzrkaOFQixD0knH5RNhg_vcUKjk7b"; // public key, safe in the page
-const START_DATE = "2026-12-28"; // Day 1
+const HEIST = window.YC_MODE === "heist"; // /heist/ sets this before the game loads
+const START_DATE = HEIST ? "2026-12-29" : "2026-12-28"; // Day 1 for each mode
 // Switchboard Pass (Polar). Paste the checkout link and organisation ID from your Polar dashboard. Both are public values.
 // In Polar, set the product's success URL to: <your site>/?checkout_id={CHECKOUT_ID}
 const POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_XR2oW70DMRgFcnA4E4BOMJVqrORPgfyclyH8S2Oc0z7";
@@ -622,18 +646,30 @@ const POLAR_ORG_ID = "215c427a-c221-4668-97e7-bbc95f1f81bb";
 const PASS_PRICE = "£2.99";
 const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
-const RANKS = [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
+const RANKS = HEIST ? [[0, "Lookout"], [800, "Driver"], [2000, "Inside Man"], [4000, "Safecracker"], [7500, "Fixer"], [12000, "Mastermind"], [20000, "Legend"]]
+  : [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
+// Words that change between History and Heists
+const W = HEIST ? { real: "the real crew", Real: "The real crew", tag: "REAL CREW", matched: "MATCHED THE CREW", beat: "BEAT THE CREW", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real crew: ",
+    beatBy: "You beat the real crew by ", exact: "Exactly what the real crew got away with.", worse: "Worse than the real crew, but not by much.", much: "The real crew did better. Thank God you weren't on it.", none: "Not a penny left.",
+    matchedRow: "Matched the crew: ", recap: "real crew: ", top: "Top rank. Every crew wants you.", shareMatched: "/5 matched the crew", shareTitle: "Your Call Heists #", shareArch: "Your Call Heists archive #",
+    decline: ["The job's on whether you like it or not.", "Nice try. It's still ringing."], url: "https://playyourcall.com/heist" }
+  : { real: "history", Real: "History", tag: "HISTORY", matched: "MATCHED HISTORY", beat: "BEAT HISTORY", disagreed: "HISTORY DISAGREED", sameAs: "Same as history: ",
+    beatBy: "You beat history by ", exact: "Exactly what history managed.", worse: "Worse than history, but not by much.", much: "History did better. Thank God you weren't there.", none: "Nobody would have made it.",
+    matchedRow: "Matched history: ", recap: "history: ", top: "Top rank. History bows to you.", shareMatched: "/5 matched history", shareTitle: "Your Call #", shareArch: "Your Call archive #",
+    decline: ["History doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com" };
 
 // ===== CASE FILES =====
 // The first option ("a") in each step is what really happened. Display order is shuffled.
 // cost = how much of the stake a wrong call loses. r = what that call leads to.
 const CASES = window.YC_CASES || [];
+var setupJob = null; // set while a decision is typing out
 
 // ===== HELPERS =====
 const $ = (id) => document.getElementById(id);
+const skey = (k) => (window.YC_MODE === "heist" && k.indexOf("yc-") === 0 && k !== "yc-sound" && k !== "yc-pass" ? "yh-" + k.slice(3) : k);
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem(skey(k)); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(skey(k), JSON.stringify(v)); } catch (e) {} }
 };
 function dayKey(date) { const d = date || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -698,10 +734,16 @@ const Sound = (() => {
     key() { const t = now(); if (t == null) return; noise(t, 0.016, 0.09 + Math.random() * 0.05, "bandpass", 1800 + Math.random() * 1600, 1.4); osc("sine", 150, t, 0.001, 0.035, 0.035); },
     blip() { const t = now(); if (t == null) return; osc("triangle", 210 + Math.random() * 110, t, 0.006, 0.045, 0.05); },
     tick(alt) { const t = now(); if (t == null) return; noise(t, 0.01, 0.22, "highpass", alt ? 2400 : 3600); osc("sine", alt ? 1700 : 2300, t, 0.001, 0.04, 0.02); },
-    ringStart() {
-      if (ringTimer || !ac()) return;
-      const cycle = () => { if (!ctx || ctx.state !== "running" || !on) return; const t = ctx.currentTime + 0.02; ringBurst(t); ringBurst(t + 0.6); };
-      setTimeout(cycle, 60); ringTimer = setInterval(cycle, 3000);
+    ringStart(beat) {
+      if (ringTimer) return;
+      ac();
+      // One clock for everything: each cycle plays the two bursts AND restarts the shake + buzz, so they can't drift apart.
+      const cycle = () => {
+        let t0 = 0;
+        if (ctx && ctx.state === "running" && on) { const t = ctx.currentTime + 0.03; ringBurst(t); ringBurst(t + 0.6); t0 = 30; }
+        if (beat) setTimeout(beat, t0);
+      };
+      cycle(); ringTimer = setInterval(cycle, 3000);
     },
     ringOnce() { if (!ac() || ctx.state !== "running") return; const t = ctx.currentTime + 0.02; ringBurst(t); ringBurst(t + 0.6); },
     ringStop() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } },
@@ -777,7 +819,16 @@ function say(hostId, textId, text, mood, done) {
   return job;
 }
 function line(list, key) { return list[hash(key) % list.length]; }
-const LINES = {
+const LINES = HEIST ? {
+  hit: ["Spot on. That's exactly what the crew did.", "Textbook. You've done this before, haven't you?", "Correct. I won't ask how you knew.", "That's what they did. Nicely done.", "Cool head. I like it."],
+  miss: ["Bold. Wrong, but bold.", "That's not how they did it.", "I'll pretend I didn't hear that.", "Thank God you weren't on this crew.", "Interesting. Very, very wrong. But interesting."],
+  hitBad: ["Yep, that's what they did. Cost them, too.", "Spot on. Didn't end well, but spot on.", "Correct. Crime doesn't always pay."],
+  beat: ["Wrong answer. Honestly? They could've done with you.", "Not what they did. Better than what they did, mind.", "The real crew blew that one. You didn't."],
+  froze: ["Hello? Anyone there?", "You let it ring out. Never let it ring out.", "Dead air. The alarm won't wait for you."],
+  idRight: ["Got it in one. I'm impressed.", "That's the one. You know your stuff."],
+  idWrong: ["Not quite. Close, but not quite.", "Nope. I'll let you off. This time."],
+  final: [["...I'll hang up now.", "sad"], ["I'm going to need a minute.", "sad"], ["Lost a bit. I've had worse crews.", "smug"], ["Not bad at all. They'd have kept you on.", "happy"], ["Clean job. I'm framing this one.", "happy"]]
+} : {
   hit: ["Spot on. That's exactly what they did.", "Textbook. I'd put you straight through.", "Correct. Don't let it go to your head.", "That's the call they made. Nicely done.", "Ooh, you've done this before."],
   miss: ["Bold. Wrong, but bold.", "Ooh. That's not how it went.", "I'll pretend I didn't hear that.", "Thank God you weren't there.", "Interesting. Very, very wrong. But interesting."],
   hitBad: ["Yep, that's what they did. Didn't go great.", "Spot on. Grim, but spot on.", "Correct. History's not always pretty."],
@@ -792,7 +843,7 @@ const LINES = {
 // Testing only: add ?reset to the address to wipe saved progress, and ?case=1..4 to load a specific case file.
 const QS = new URLSearchParams(location.search);
 if (QS.has("reset")) {
-  try { Object.keys(localStorage).filter((k) => k.startsWith("yc-") && k !== "yc-sound").forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { Object.keys(localStorage).filter((k) => k.startsWith(HEIST ? "yh-" : "yc-") && k !== "yc-sound" && k !== "yc-pass").forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   QS.delete("reset");
   window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
 }
@@ -820,11 +871,13 @@ let P = store.get(SAVE_KEY, null);
 if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
 function save() { store.set(SAVE_KEY, P); }
 
-function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
-function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v.toLocaleString() + " / " + C.stake.start.toLocaleString(); }
+function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "decide" && setupJob) setupJob(true); document.body.classList.toggle("playing", ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus"].indexOf(id) >= 0); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function money(v) { const a = Math.abs(v), c = C.stake.cur || "£"; if (a >= 1e6) { const d = a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2; return c + String(+(a / 1e6).toFixed(d)) + "m"; } if (a >= 1e3) return c + Math.round(a / 1e3) + "k"; return c + a; }
+function fmtAmt(v) { return C.stake.unit === "%" ? v + "%" : C.stake.unit === "money" ? money(v) : v.toLocaleString() + " " + C.stake.unit; }
+function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : C.stake.unit === "money" ? money(v) + " / " + money(C.stake.start) : v.toLocaleString() + " / " + C.stake.start.toLocaleString(); }
 const HIST_STAKE = C.stake.start - C.steps.reduce((s, st) => s + st.opts[0].cost, 0);
 function lc(t) { return t && t.length > 1 && t[1] === t[1].toLowerCase() && t[0] !== "I" ? t[0].toLowerCase() + t.slice(1) : t; }
-function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : "−" + cost.toLocaleString() + " " + C.stake.unit; }
+function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : C.stake.unit === "money" ? "−" + money(cost) : "−" + cost.toLocaleString() + " " + C.stake.unit; }
 function drawMeter(p) {
   const f = P.stake / C.stake.start;
   $(p + "Label").textContent = C.stake.label; $(p + "Val").textContent = fmtStake(p === "m0" ? C.stake.start : P.stake);
@@ -850,19 +903,23 @@ function showConnect() {
   show("connect");
 }
 function connect() { Sound.unlock(); Sound.click(); showRing(); }
+function ringBeat() {
+  const img = $("ringBell").querySelector("img"); if (!img || $("ring").hidden) return;
+  img.classList.remove("ringing"); void img.getBoundingClientRect(); img.classList.add("ringing");
+  buzz([390, 210, 390]);
+}
 function showRing() {
   $("ringSub").textContent = "File " + String(number).padStart(3, "0") + ". Number withheld.";
-  setMood("ringBell", "ringing"); $("ringBell").querySelector("img").classList.add("ringing");
-  buzz([400, 200, 400]);
+  setMood("ringBell", "ringing");
   show("ring");
-  Sound.ringStart();
+  Sound.ringStart(ringBeat);
 }
 let declines = 0;
 function decline() {
   Sound.click(); declines++;
   setMood("ringBell", declines > 1 ? "smug" : "shocked");
   setTimeout(() => { if (!$("ring").hidden) setMood("ringBell", "ringing"); }, 1400);
-  toast(declines > 1 ? "History doesn't take no for an answer." : "Nice try. It's still ringing.");
+  toast(declines > 1 ? W.decline[0] : W.decline[1]);
   $("decline").textContent = declines > 1 ? "Still no" : "Decline";
   hop("ringBell");
 }
@@ -911,7 +968,7 @@ function textBrief() {
 }
 
 function showIntro() {
-  $("tag").textContent = "File " + String(number).padStart(3, "0") + ", identity classified";
+  $("tag").textContent = "File " + String(number).padStart(3, "0") + (HEIST ? ", job unnamed" : ", identity classified");
   $("coverTab").textContent = "CASE FILE No. " + String(number).padStart(3, "0");
   $("title").textContent = C.codename;
   $("storyTyped").textContent = ""; $("storyGhost").textContent = C.story;
@@ -977,7 +1034,6 @@ function showDecision(i) {
   $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5";
   $("lineLabel").textContent = "LINE " + (i + 1) + " LIVE";
   $("stepWhen").textContent = st.when;
-  $("stepSetup").textContent = st.setup;
   const box = $("choices"); box.textContent = "";
   shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
     const b = el("button", "choice"); b.type = "button";
@@ -986,9 +1042,28 @@ function showDecision(i) {
     b.addEventListener("click", () => { Sound.click(); pick(o.id); });
     box.appendChild(b);
   });
-  if (!P.started[i]) { P.started[i] = Date.now(); save(); }
   show("decide");
-  runTimer(i);
+  const go = () => { box.classList.add("shown"); if (!P.started[i]) { P.started[i] = Date.now(); save(); } runTimer(i); };
+  typeSetup(st.setup, !!P.started[i], go);
+}
+function typeSetup(text, instant, done) {
+  const out = $("stepSetup"), box = $("choices"), ghost = el("span", "ghost", text), typed = el("span");
+  if (setupJob) setupJob(true);
+  out.textContent = ""; out.appendChild(typed); out.appendChild(ghost);
+  box.classList.add("later"); box.classList.remove("shown");
+  $("stopTimerHint") && ($("stopTimerHint").textContent = "");
+  $("tFill").style.width = "100%"; $("tNum").textContent = "0:" + TIME_LIMIT; $("timer").classList.remove("low");
+  if (instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { typed.textContent = text; ghost.textContent = ""; done(); return; }
+  let i = 0; const step = Math.max(1, Math.round(text.length / 70)); // whole line in roughly a second
+  const iv = setInterval(() => {
+    i = Math.min(text.length, i + step);
+    typed.textContent = text.slice(0, i); ghost.textContent = text.slice(i);
+    if (text[i - 1] !== " ") Sound.key();
+    if (i >= text.length) finish();
+  }, 16);
+  const finish = (silent) => { clearInterval(iv); setupJob = null; out.onclick = null; typed.textContent = text; ghost.textContent = ""; if (!silent) done(); };
+  setupJob = finish;
+  out.onclick = () => finish();
 }
 
 function pick(id) {
@@ -1022,12 +1097,12 @@ async function showAfter(i, fresh) {
   stamp.className = ""; void stamp.offsetWidth;
   const beatH = !hit && !froze && (id === "t" ? 0 : optById(st, id).cost) < optById(st, "a").cost;
   stamp.className = "stamp " + (hit ? "hit" : beatH ? "beat" : "miss");
-  stamp.textContent = hit ? "MATCHED HISTORY" : froze ? "CALL DROPPED" : beatH ? "BEAT HISTORY" : "HISTORY DISAGREED";
+  stamp.textContent = hit ? W.matched : froze ? "CALL DROPPED" : beatH ? W.beat : W.disagreed;
   if (fresh && !hit) buzz(froze ? [120, 80, 120, 80, 120] : 90);
   const loss = $("loss"); loss.textContent = "";
   const realCost = optById(st, "a").cost;
   if (hit && !cost) { loss.appendChild(el("b", "ok", "No losses. ")); loss.appendChild(document.createTextNode(optById(st, "a").r)); }
-  else if (hit) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("Same as history: " + lc(optById(st, "a").r))); }
+  else if (hit) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(W.sameAs + lc(optById(st, "a").r))); }
   else if (froze) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("You let it ring out, and events made the choice for you.")); }
   else { loss.appendChild(el("b", cost ? null : "ok", cost ? fmtLoss(cost) + ". " : "No losses. ")); loss.appendChild(document.createTextNode("Under your call, " + lc(optById(st, id).r))); }
   if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); }
@@ -1041,7 +1116,7 @@ async function showAfter(i, fresh) {
   shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
     const row = el("div", o.id === id ? "mine" : "");
     const top = el("div", "barrow"), name = el("span", null, "ABC"[k] + ". " + o.t);
-    if (o.id === "a") name.appendChild(el("span", "hist", "HISTORY"));
+    if (o.id === "a") name.appendChild(el("span", "hist", W.tag));
     const pct = el("span"); top.appendChild(name); top.appendChild(pct); row.appendChild(top);
     const tr = el("div", "track"), fill = el("div", "fill"); tr.appendChild(fill); row.appendChild(tr);
     list.appendChild(row); rows[o.id] = { pct, fill };
@@ -1218,17 +1293,17 @@ async function showFinal(fresh) {
   const f = P.stake / C.stake.start;
 
   $("finalLabel").textContent = (ARCH ? "Archive, " : "") + "Case file #" + number + ": " + C.codename;
-  $("headline").textContent = C.stake.headline.replace("{v}", P.stake.toLocaleString());
+  $("headline").textContent = C.stake.headline.replace("{v}", C.stake.unit === "money" ? money(P.stake) : P.stake.toLocaleString());
   const vsHist = P.stake - HIST_STAKE;
-  $("subline").textContent = vsHist > 0 ? "You beat history by " + (C.stake.unit === "%" ? vsHist + "%" : vsHist.toLocaleString() + " " + C.stake.unit) + ". They could've done with you."
-    : vsHist === 0 ? "Exactly what history managed." : f >= 0.75 ? "Worse than history, but not by much." : f > 0 ? "History did better. Thank God you weren't there." : "Nobody would have made it.";
+  $("subline").textContent = vsHist > 0 ? W.beatBy + fmtAmt(vsHist) + ". They could've done with you."
+    : vsHist === 0 ? W.exact : f >= 0.75 ? W.worse : f > 0 ? W.much : W.none;
 
   const g = $("grid5"); g.textContent = "";
   P.picks.forEach((p, i) => g.appendChild(el("div", "sq" + (p === "a" ? " hit" : ""), p === "t" ? "!" : String(i + 1))));
 
   const stats = $("stats"); stats.textContent = "";
   const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
-  row("Matched history: " + S.matched + "/5", "+" + S.matched * 100);
+  row(W.matchedRow + S.matched + "/5", "+" + S.matched * 100);
   row("Speed bonus", "+" + S.speed);
   row(C.stake.label + ": " + fmtStake(P.stake), "+" + S.survive);
   row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
@@ -1254,7 +1329,7 @@ async function showFinal(fresh) {
     const p = P.picks[i], hit = p === "a", line = el("div");
     line.appendChild(el("b", null, (i + 1) + ". " + (hit ? "Matched: " : p === "t" ? "Froze: " : "Missed: ")));
     const real = optById(st, "a").t;
-    line.appendChild(document.createTextNode(hit ? real : p === "t" ? "ran out of time (history: " + real + ")" : optById(st, p).t + " (history: " + real + ")"));
+    line.appendChild(document.createTextNode(hit ? real : p === "t" ? "ran out of time (" + W.recap + real + ")" : optById(st, p).t + " (" + W.recap + real + ")"));
     r.appendChild(line);
   });
 
@@ -1266,7 +1341,7 @@ async function showFinal(fresh) {
     const lo = RANKS[ri][0];
     $("rankFill").style.width = ((career.points - lo) / (nextR[0] - lo) * 100) + "%";
     $("rankNext").textContent = (nextR[0] - career.points).toLocaleString() + " pts to " + nextR[1];
-  } else { $("rankFill").style.width = "100%"; $("rankNext").textContent = "Top rank. History bows to you."; }
+  } else { $("rankFill").style.width = "100%"; $("rankNext").textContent = W.top; }
   if (fresh && rankFor(before) < ri) { setTimeout(() => { Sound.rankUp(); toast("Promoted to " + RANKS[ri][1] + "!"); }, 1800); }
 
   // seals
@@ -1413,21 +1488,21 @@ $("start").addEventListener("click", () => { Sound.click(); const i = P.picks.le
 $("bonusForm").addEventListener("submit", submitBonus);
 $("bonusSkip").addEventListener("click", () => { Sound.click(); P.bonus = P.bonus || { tries: 0, found: [], guesses: [] }; P.bonus.done = true; P.bonus.solved = false; P.bonus.skipped = true; save(); showFinal(true); });
 $("bonusDone").addEventListener("click", () => { Sound.click(); showFinal(true); });
-document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) Sound.ringStart(); }, { once: true });
+document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) { Sound.ringStop(); Sound.ringStart(ringBeat); } }, { once: true });
 $("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else incoming(i, () => showDecision(i)); });
 $("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
 $("share").addEventListener("click", async () => {
   Sound.click();
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
-  const lines = [(ARCH ? "Your Call archive #" : "Your Call #") + number + ": " + C.codename, squares + " " + S.matched + "/5 matched history",
+  const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched,
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.total.toLocaleString() + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
-  const text = lines.join("\n"), url = "https://playyourcall.com";
+  const text = lines.join("\n"), url = W.url;
   try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { return; }
   try { await navigator.clipboard.writeText(text + "\n" + url); toast("Copied. Paste it anywhere."); } catch (e) { toast("Couldn't copy on this browser."); }
 });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("decide").hidden) runTimer(P.picks.length); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("decide").hidden && P.started[P.picks.length]) runTimer(P.picks.length); });
 
 // ===== RESUME WHERE THEY LEFT OFF =====
 updatePill();
