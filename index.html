@@ -7,20 +7,28 @@
 <meta name="description" content="A classified moment from history every day. Five calls, twenty seconds each. Keep everyone alive, match what really happened, then name the event.">
 <meta property="og:title" content="Your Call: would you have survived?">
 <meta property="og:description" content="Five real decisions from history. Twenty seconds each. How rare is your path?">
+<meta name="theme-color" content="#0B0F1A">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://noahbutterworth.github.io/yourcall/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://noahbutterworth.github.io/yourcall/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
           --paper:#EFE6D2; --ink:#2A2418; --inkSoft:#5A4E3A; --stamp:#B5401F; --green:#7BD389; }
   * { box-sizing:border-box; }
-  body { margin:0; color:var(--text); font-family:Inter, system-ui, sans-serif; background-color:var(--bg);
+  body { margin:0; color:var(--text); font-family:'IBM Plex Sans', system-ui, sans-serif; background-color:var(--bg);
          background-image: radial-gradient(ellipse at 50% -10%, rgba(255,178,63,.16), transparent 55%),
            linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
          background-size:100% 100%, 28px 28px, 28px 28px; min-height:100vh; }
   .wrap { max-width:430px; margin:0 auto; min-height:100vh; padding:22px 18px 28px; display:flex; flex-direction:column; gap:18px; }
   .sec { display:flex; flex-direction:column; flex:1; gap:16px; }
   .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .brand { display:flex; align-items:center; gap:9px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; }
+  .brand { display:flex; align-items:center; gap:9px; font-family:'Archivo', sans-serif; font-weight:700; font-size:20px; }
   .q { width:32px; height:32px; border-radius:16px; background:var(--card); color:var(--amber); display:flex; align-items:center; justify-content:center; box-shadow:0 0 18px rgba(255,178,63,.35); font-size:18px; }
   .pills { display:flex; gap:6px; }
   .pill { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; background:transparent; }
@@ -30,11 +38,11 @@
   .file::before { content:""; position:absolute; top:-12px; left:22px; width:190px; height:16px; background:var(--paper); border-radius:6px 6px 0 0; }
   .file .tab { position:absolute; top:-10px; left:30px; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; color:var(--inkSoft); letter-spacing:1px; }
   .tag { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--stamp); text-transform:uppercase; }
-  .file h1 { margin:6px 0 12px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
+  .file h1 { margin:6px 0 12px; font-family:'Archivo', sans-serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
   .story { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:15px; line-height:1.6; color:var(--ink); }
   .redact { background:var(--ink); color:var(--ink); border-radius:2px; padding:0 4px; user-select:none; }
   .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:58px; height:58px; border-radius:29px; border:2px solid var(--stamp); color:var(--stamp); font-family:'IBM Plex Mono', monospace; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.85; }
-  .ask { margin:2px 0 0; font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:700; }
+  .ask { margin:2px 0 0; font-family:'Archivo', sans-serif; font-size:20px; font-weight:700; }
   .rules { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .rule { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--soft); }
   .rule b { display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:3px; }
@@ -54,11 +62,11 @@
   .choice { display:flex; gap:14px; align-items:center; text-align:left; min-height:74px; padding:12px 16px; border-radius:16px; border:2px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; font:inherit; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
   .choice:hover, .choice:focus-visible { border-color:var(--amber); outline:none; transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,178,63,.15); }
   .choice.slim { min-height:56px; }
-  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'Archivo', sans-serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
   .ctitle { display:block; font-weight:600; font-size:16px; }
   .csub { display:block; font-size:13px; color:var(--muted); margin-top:3px; line-height:1.4; }
   .label { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--amber); text-transform:uppercase; }
-  h1.big { margin:6px 0 0; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:28px; line-height:1.12; }
+  h1.big { margin:6px 0 0; font-family:'Archivo', sans-serif; font-weight:700; font-size:28px; line-height:1.12; }
   .stamp { display:inline-block; margin-top:12px; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
   .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); }
   @keyframes stamp { from { transform:rotate(-6deg) scale(2.2); opacity:0; } to { transform:rotate(-6deg) scale(1); opacity:1; } }
@@ -75,21 +83,21 @@
   .truth { position:relative; background:var(--paper); color:var(--ink); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.35); transform:rotate(.4deg); }
   .truth .tag { margin-bottom:8px; }
   .truth p { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:14.5px; line-height:1.6; color:var(--ink); }
-  .truth h2 { margin:0 0 8px; font-family:'Space Grotesk', sans-serif; font-size:21px; color:var(--ink); }
+  .truth h2 { margin:0 0 8px; font-family:'Archivo', sans-serif; font-size:21px; color:var(--ink); }
   .clues { display:flex; flex-direction:column; gap:8px; }
   .clue { background:var(--chip); border-left:3px solid var(--amber); border-radius:8px; padding:10px 12px; font-family:'Special Elite', monospace; font-size:14px; color:var(--soft); }
   .dots { display:flex; gap:6px; }
   .dot { flex:1; height:6px; border-radius:3px; background:var(--line); }
   .dot.hit { background:var(--amber); } .dot.miss { background:var(--bar); } .dot.now { background:var(--text); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
-  .pts { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
+  .pts { font-family:'Archivo', sans-serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
   .stats { display:flex; flex-direction:column; gap:9px; }
   .stat { display:flex; justify-content:space-between; font-size:14px; color:var(--soft); gap:10px; }
   .stat span:last-child { font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--text); white-space:nowrap; }
   .stat.total { border-top:1px solid var(--line); padding-top:10px; font-weight:600; color:var(--text); }
   .stat.total span:last-child { color:var(--amber); }
   .rare { text-align:center; padding:18px 16px; border:2px dashed rgba(255,178,63,.45); border-radius:16px; }
-  .rare .n { font-family:'Space Grotesk', sans-serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
+  .rare .n { font-family:'Archivo', sans-serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
   .grid5 { display:flex; gap:8px; }
   .sq { flex:1; height:40px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--bg); }
   .sq.hit { background:var(--amber); }
@@ -97,7 +105,7 @@
   .recap div { font-size:14px; line-height:1.45; color:var(--soft); }
   .recap b { color:var(--text); }
   .rankrow { display:flex; justify-content:space-between; align-items:baseline; }
-  .rankname { font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:700; }
+  .rankname { font-family:'Archivo', sans-serif; font-size:24px; font-weight:700; }
   .seals { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
   .s2 { width:48px; height:48px; border-radius:24px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--muted); }
   .s2.played { border-style:solid; border-color:var(--bar); color:var(--soft); }
@@ -133,7 +141,7 @@
   .ringsec { align-items:center; text-align:center; justify-content:center; gap:14px; }
   .incoming { font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
   .bigbell { width:240px; margin:18px auto 6px; filter:drop-shadow(0 20px 40px rgba(216,52,44,.25)); }
-  .caller { font-family:'Space Grotesk', sans-serif; font-size:26px; font-weight:700; }
+  .caller { font-family:'Archivo', sans-serif; font-size:26px; font-weight:700; }
   .tagline { font-family:'Special Elite', monospace; color:var(--soft); font-size:15px; }
   .callbtns { display:flex; gap:14px; width:100%; margin-top:18px; }
   .callbtns .btn { flex:2; }
@@ -161,7 +169,7 @@
   .cover.open { transform:rotate(-.6deg) rotateY(-125deg); opacity:0; pointer-events:none; }
   .ctab { position:absolute; top:12px; left:16px; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:1px; color:#5A4220; }
   .tape { position:absolute; left:-15%; right:-15%; top:calc(50% - 15px); background:var(--stamp); color:var(--paper); transform:rotate(-7deg); font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:12px; letter-spacing:4px; padding:8px 0; white-space:nowrap; overflow:hidden; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.25); }
-  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
+  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'Archivo', sans-serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
   .wax.crack { animation:crack .45s forwards; }
   @keyframes crack { 30% { transform:scale(1.18) rotate(-10deg); } 100% { transform:scale(.4) rotate(25deg); opacity:0; } }
   .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
@@ -171,10 +179,10 @@
 
   /* ===== readability + glow pass ===== */
   body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:50; background:repeating-linear-gradient(rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
-  .story, .truth p, .clue { font-family:Inter, system-ui, sans-serif; font-weight:500; font-size:17px; line-height:1.55; color:#1E1910; letter-spacing:0; }
+  .story, .truth p, .clue { font-family:'IBM Plex Sans', system-ui, sans-serif; font-weight:500; font-size:17px; line-height:1.55; color:#1E1910; letter-spacing:0; }
   .truth p { font-size:16px; }
   .clue { color:var(--soft); font-size:15.5px; }
-  .bubble { font-family:Inter, system-ui, sans-serif; font-weight:600; font-size:17px; line-height:1.45; color:#1E1910; }
+  .bubble { font-family:'IBM Plex Sans', system-ui, sans-serif; font-weight:600; font-size:17px; line-height:1.45; color:#1E1910; }
   .say .bubble { font-size:15.5px; }
   #decide .file, #after .truth, #final .truth { transform:none; }
   .file .tag, .truth .tag { font-size:12.5px; }
@@ -205,7 +213,7 @@
   #line { align-items:center; justify-content:center; text-align:center; gap:10px; cursor:pointer; }
   .linebell { width:190px; margin:8px auto; filter:drop-shadow(0 18px 40px rgba(216,52,44,.3)); }
   .lineno { font-family:'Share Tech Mono', monospace; font-size:44px; color:var(--amber); text-shadow:0 0 22px rgba(255,178,63,.7); }
-  .linewhen { font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:700; }
+  .linewhen { font-family:'Archivo', sans-serif; font-size:20px; font-weight:700; }
   /* Bellamy movement */
   .bell.idle:not(.ringing):not(.talk):not(.hop):not(.pop):not(.panic) { animation:idle 2.8s ease-in-out infinite; }
   @keyframes idle { 0%, 100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-4px) rotate(-1.6deg); } }
@@ -240,6 +248,39 @@
   .guess.part { color:var(--amber); border-color:rgba(255,178,63,.5); } .guess.part b { text-shadow:0 0 10px rgba(255,178,63,.7); }
   .guess.right { color:var(--green); border-color:rgba(123,211,137,.6); } .guess.right b { text-shadow:0 0 10px rgba(123,211,137,.8); }
   @keyframes shakeX { 20%, 60% { transform:translateX(-8px); } 40%, 80% { transform:translateX(8px); } }
+
+  /* ===== launch build ===== */
+  .pill.icon { display:flex; align-items:center; padding:5px 8px; }
+  .pill.icon.off .waves { opacity:.15; }
+  .daypill { margin-left:8px; vertical-align:middle; font-size:10px; padding:3px 7px; border:1px solid rgba(255,178,63,.4); }
+  .brand { font-family:'Archivo', sans-serif; font-weight:900; letter-spacing:-.2px; text-transform:uppercase; font-size:17px; white-space:nowrap; }
+  .pills { gap:5px; }
+  .pills .pill { font-size:11px; padding:5px 8px; }
+  .daypill { display:none; }
+  h1.big, .file h1, .caller, .ask { font-family:'Archivo', sans-serif; font-weight:800; letter-spacing:-.3px; }
+  .briefing { margin:0; padding:0; list-style:none; counter-reset:b; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .briefing li { counter-increment:b; display:flex; gap:12px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:15px; color:var(--soft); line-height:1.45; }
+  .briefing li::before { content:"0" counter(b); font-family:'Share Tech Mono', monospace; color:var(--amber); font-size:15px; padding-top:1px; }
+  .briefing b { color:var(--text); }
+  .nextcall { text-align:center; font-family:'Share Tech Mono', monospace; font-size:15px; color:var(--muted); letter-spacing:1px; }
+  .nextcall b { color:var(--amber); font-weight:400; font-size:18px; }
+  .small { font-size:13px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  .archlist { display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .arow { display:flex; align-items:center; gap:12px; padding:13px 4px; border:none; border-bottom:1px solid var(--line); background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; width:100%; }
+  .arow:hover, .arow:focus-visible { background:rgba(255,178,63,.06); outline:none; }
+  .arow .no { font-family:'Share Tech Mono', monospace; color:var(--amber); width:46px; flex:none; }
+  .arow .nm { flex:1; font-weight:600; }
+  .arow .rt { font-family:'Share Tech Mono', monospace; font-size:13px; color:var(--muted); }
+  .arow .lock { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
+  .pass { border-color:rgba(255,178,63,.45); background:linear-gradient(180deg, #19202F, #121827); }
+  .passprice { display:flex; align-items:baseline; gap:10px; margin:6px 0 10px; }
+  .passprice span:first-child { font-family:'Archivo', sans-serif; font-weight:900; font-size:40px; color:var(--amber); }
+  .perks { margin:0 0 14px; padding-left:18px; color:var(--soft); font-size:15px; line-height:1.6; }
+  .statgrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .statgrid div { background:var(--card); padding:14px 10px; text-align:center; }
+  .statgrid b { display:block; font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); }
+  .statgrid span { font-size:12px; color:var(--muted); }
+  .archtag { display:inline-block; margin-bottom:6px; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--amber); padding:2px 7px; border-radius:3px; }
   [hidden] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
@@ -247,10 +288,11 @@
 <body>
 <main class="wrap">
   <div class="top">
-    <div class="brand"><span class="mini" data-bell="neutral"></span>Your Call</div>
+    <div class="brand"><span class="mini" data-bell="neutral"></span><span>Your Call<span class="pill daypill" id="streak">DAY 1</span></span></div>
     <div class="pills">
-      <button type="button" class="pill" id="snd" aria-label="Turn sound off">SOUND ON</button>
-      <div class="pill" id="streak">DAY 1</div>
+      <button type="button" class="pill" id="archBtn">ARCHIVE</button>
+      <button type="button" class="pill" id="statsBtn">STATS</button>
+      <button type="button" class="pill icon" id="snd" aria-label="Turn sound off"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 7h3l4-3v12l-4-3H3z" fill="currentColor"/><path class="waves" d="M13 7c1.2 1.6 1.2 4.4 0 6M15.5 5c2.4 3 2.4 7 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 
@@ -294,12 +336,12 @@
       </button>
     </div>
     <div class="meter later" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
-    <div class="rules later">
-      <div class="rule"><b>MATCH HISTORY</b>5 real decisions. Pick what really happened.</div>
-      <div class="rule"><b>20 SECONDS</b>Answer fast for bonus points. Let it ring out and you pay.</div>
-      <div class="rule"><b>KEEP THEM ALIVE</b>Wrong calls have real costs.</div>
-      <div class="rule"><b>NAME IT</b>The event is hidden. Guess it at the end.</div>
-    </div>
+    <ol class="briefing later">
+      <li><b>Five calls.</b> Each one is a real decision someone had to make.</li>
+      <li><b>Twenty seconds.</b> Answer fast for bonus points. Let it ring out and it costs you.</li>
+      <li><b>Keep them alive.</b> Wrong calls have consequences. Sometimes history's call did too.</li>
+      <li><b>Name it.</b> The event is hidden until the end. Then there's a crossed line.</li>
+    </ol>
     <div class="foot later">
       <button type="button" class="btn" id="start">Take the first call</button>
     </div>
@@ -386,6 +428,48 @@
     </div>
   </section>
 
+  <!-- Archive -->
+  <section id="archive" class="sec" hidden>
+    <div><div class="label">The Switchboard</div><h1 class="big">Past calls</h1>
+    <div class="muted" id="archNote" style="margin-top:6px;font-size:15px"></div></div>
+    <div class="archlist" id="archList"></div>
+    <div class="foot"><button type="button" class="btn2" id="archBack">Back to today</button></div>
+  </section>
+
+  <!-- Unlock -->
+  <section id="unlock" class="sec" hidden>
+    <div class="say"><div class="sbell" data-bell="smug" id="unlockBell"></div><div class="bubble">Missed a few calls? I kept them all. For a small fee, obviously.</div></div>
+    <div class="card pass">
+      <div class="label">Switchboard Pass</div>
+      <div class="passprice"><span id="passPrice">£2.99</span><span class="muted">one-off, yours forever</span></div>
+      <ul class="perks">
+        <li>Every past case file, any time you like</li>
+        <li>New ones added to it every single day</li>
+        <li>Replay the ones you got wrong</li>
+        <li>Helps keep the daily game free for everyone</li>
+      </ul>
+      <button type="button" class="btn" id="buyBtn">Get the pass</button>
+      <div class="muted center" id="buyNote" style="margin-top:8px">Secure checkout by Polar. You'll get a key by email to use on other devices.</div>
+    </div>
+    <div class="card">
+      <div class="label" style="margin-bottom:8px">Already got one?</div>
+      <form class="bonusform" id="keyForm" autocomplete="off">
+        <input id="keyInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your pass key" aria-label="Pass key">
+        <button type="submit" class="btn">Restore</button>
+      </form>
+      <div class="muted" id="keyNote" style="margin-top:8px"></div>
+    </div>
+    <div class="foot"><button type="button" class="btn2" id="unlockBack">Not now</button></div>
+  </section>
+
+  <!-- Stats -->
+  <section id="statsPanel" class="sec" hidden>
+    <div><div class="label">Your record</div><h1 class="big" id="statRank"></h1><div class="muted" id="statPts" style="margin-top:6px;font-size:15px"></div></div>
+    <div class="statgrid" id="statGrid"></div>
+    <div class="card"><div class="label">Gold seals</div><div class="seals" id="statSeals"></div></div>
+    <div class="foot"><button type="button" class="btn2" id="statsBack">Back</button></div>
+  </section>
+
   <!-- Final -->
   <section id="final" class="sec" hidden>
     <div>
@@ -427,7 +511,9 @@
     </div>
     <div class="foot">
       <button type="button" class="btn" id="share">Share your result</button>
-      <div class="muted center">Bellamy rings again at midnight</div>
+      <div class="nextcall" id="nextCall"></div>
+      <button type="button" class="btn2" id="toArchive">Play past calls</button>
+      <a class="small center" href="about.html">How it works · Privacy · Contact</a>
     </div>
   </section>
 </main>
@@ -441,6 +527,11 @@
 const SUPABASE_URL = "https://oasregznjgksbgzkrieo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vjhzrkaOFQixD0knH5RNhg_vcUKjk7b"; // public key, safe in the page
 const START_DATE = "2026-12-28"; // Day 1
+// Switchboard Pass (Polar). Paste the checkout link and organisation ID from your Polar dashboard. Both are public values.
+// In Polar, set the product's success URL to: <your site>/?checkout_id={CHECKOUT_ID}
+const POLAR_CHECKOUT_URL = "";
+const POLAR_ORG_ID = "";
+const PASS_PRICE = "£2.99";
 const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
 const RANKS = [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
@@ -619,17 +710,29 @@ if (QS.has("reset")) {
 }
 const today = dayKey();
 const dayIndex = Math.max(0, Math.round((new Date(today + "T00:00:00") - new Date(START_DATE + "T00:00:00")) / 86400000));
-const forced = parseInt(QS.get("case"), 10);
-const C = forced >= 1 && forced <= CASES.length ? CASES[forced - 1] : (CASES[dayIndex] || CASES[dayIndex % CASES.length]);
-const number = dayIndex + 1;
+// Switchboard Pass: unlocked after a Polar checkout redirect, or by restoring a key
+function hasPass() { return !!store.get("yc-pass", null); }
+if (QS.has("checkout_id")) {
+  store.set("yc-pass", { via: "checkout", id: String(QS.get("checkout_id")).slice(0, 80), at: Date.now() });
+  QS.delete("checkout_id"); window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
+  setTimeout(() => toast("Switchboard Pass unlocked. Every past call is yours."), 600);
+}
+// Testing only: ?case=N&qa=bellamy loads any case
+const forced = QS.get("qa") === "bellamy" ? parseInt(QS.get("case"), 10) : NaN;
+// Archive: ?play=N replays a past day for pass holders
+const playDay = parseInt(QS.get("play"), 10);
+const ARCH = playDay >= 1 && playDay <= dayIndex && playDay <= CASES.length ? playDay : 0;
+const C = forced >= 1 && forced <= CASES.length ? CASES[forced - 1] : ARCH ? CASES[ARCH - 1] : (CASES[dayIndex] || CASES[dayIndex % CASES.length]);
+const number = ARCH || dayIndex + 1;
+const SAVE_KEY = ARCH ? "yc-a-" + ARCH : "yc-p-" + today;
 let sb = null;
 if (SUPABASE_URL && SUPABASE_KEY && window.supabase) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; } }
 
-let P = store.get("yc-p-" + today, null);
+let P = store.get(SAVE_KEY, null);
 if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
-function save() { store.set("yc-p-" + today, P); }
+function save() { store.set(SAVE_KEY, P); }
 
-function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
 function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v.toLocaleString() + " / " + C.stake.start.toLocaleString(); }
 const HIST_STAKE = C.stake.start - C.steps.reduce((s, st) => s + st.opts[0].cost, 0);
 function lc(t) { return t && t.length > 1 && t[1] === t[1].toLowerCase() && t[0] !== "I" ? t[0].toLowerCase() + t.slice(1) : t; }
@@ -648,8 +751,9 @@ function optById(st, id) { return st.opts.find((o) => o.id === id); }
 function savedHistory() { return store.get("yc-history", {}); }
 function streakBefore(hist) { let s = 0; for (let i = 1; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (hist[dayKey(d)]) s++; else break; } return s; }
 function updatePill() {
+  if (ARCH) { $("streak").textContent = "REPLAY"; return; }
   const hist = savedHistory(), s = streakBefore(hist) + (hist[today] ? 1 : 0);
-  $("streak").textContent = s > 1 ? s + "-DAY STREAK" : "DAY " + number;
+  $("streak").textContent = s > 1 ? s + " IN A ROW" : "DAY " + number;
 }
 
 // ===== SCREENS =====
@@ -801,7 +905,7 @@ function pick(id) {
   const cost = id === "t" ? Math.max.apply(null, st.opts.map((o) => o.cost)) : optById(st, id).cost;
   P.picks.push(id); P.times.push(Math.min(TIME_LIMIT, Math.round(used * 10) / 10));
   P.stake = Math.max(0, P.stake - cost); P.lastCost = cost; save();
-  if (sb && id !== "t") { sb.from("votes").insert({ dilemma_id: C.id + "-" + (i + 1), choice: id }).then(() => {}, () => {}); }
+  if (sb && id !== "t" && !ARCH) { sb.from("votes").insert({ dilemma_id: C.id + "-" + (i + 1), choice: id }).then(() => {}, () => {}); }
   showAfter(i, true);
 }
 
@@ -1004,11 +1108,12 @@ function pathString() { return P.picks.join(""); }
 
 async function showFinal(fresh) {
   const hist = savedHistory();
-  const prev = hist[today] ? hist[today].prev : streakBefore(hist);
+  const prev = ARCH ? 0 : hist[today] ? hist[today].prev : streakBefore(hist);
   const S = scoreBreakdown(prev);
   const career = store.get("yc-career", { points: 0, seals: {} });
   const before = career.points;
-  if (!hist[today]) {
+  if (ARCH) { const a = store.get("yc-arch", {}); if (!a[ARCH] || a[ARCH].pts < S.total) { a[ARCH] = { pts: S.total, matched: S.matched }; store.set("yc-arch", a); } }
+  else if (!hist[today]) {
     hist[today] = { case: C.id, matched: S.matched, pts: S.total, prev: prev };
     store.set("yc-history", hist);
     career.points += S.total;
@@ -1018,7 +1123,7 @@ async function showFinal(fresh) {
   updatePill();
   const f = P.stake / C.stake.start;
 
-  $("finalLabel").textContent = "Case file #" + number + " · " + C.codename;
+  $("finalLabel").textContent = (ARCH ? "Archive · " : "") + "Case file #" + number + " · " + C.codename;
   $("headline").textContent = C.stake.headline.replace("{v}", P.stake.toLocaleString());
   const vsHist = P.stake - HIST_STAKE;
   $("subline").textContent = vsHist > 0 ? "You beat history by " + (C.stake.unit === "%" ? vsHist + "%" : vsHist.toLocaleString() + " " + C.stake.unit) + ". They could've done with you."
@@ -1074,15 +1179,17 @@ async function showFinal(fresh) {
   const playedIds = {}; Object.keys(hist).forEach((k) => { playedIds[hist[k].case] = true; });
   const seals = $("seals"); seals.textContent = "";
   let gold = 0;
-  CASES.forEach((cs, k) => {
+  CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).forEach((cs, k) => {
     const has = career.seals[cs.id]; if (has) gold++;
     const s = el("div", "s2" + (has ? " gold" : playedIds[cs.id] ? " played" : ""), has ? "★" : playedIds[cs.id] ? "#" + (k + 1) : "?");
     s.title = playedIds[cs.id] ? cs.codename : "Not opened yet";
     seals.appendChild(s);
   });
-  $("sealNote").textContent = "Gold seals: " + gold + " of " + CASES.length + ". Match all 5 decisions on a case to seal it.";
+  $("sealNote").textContent = "Gold seals: " + gold + " of " + Math.min(CASES.length, dayIndex + 1) + ". Match all 5 decisions on a case to seal it.";
 
   renderWeek(hist);
+  startCountdown();
+  $("toArchive").textContent = ARCH ? "Back to today's call" : "Play past calls";
   show("final");
   rarity();
 }
@@ -1090,7 +1197,7 @@ async function showFinal(fresh) {
 async function rarity() {
   if (!sb) return;
   try {
-    if (!P.sent) { const { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString() }); if (!error) { P.sent = true; save(); } }
+    if (!P.sent && !ARCH) { const { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString() }); if (!error) { P.sent = true; save(); } }
     const { data, error } = await sb.rpc("path_rarity", { c: C.id, p: pathString() });
     if (error || !data || !data[0]) return;
     const total = Number(data[0].total) || 0, same = Number(data[0].same) || 0, perfect = Number(data[0].perfect) || 0;
@@ -1111,11 +1218,95 @@ function renderWeek(hist) {
   }
 }
 
+// ===== NEXT CALL COUNTDOWN =====
+let cdTimer = null;
+function startCountdown() {
+  clearInterval(cdTimer);
+  const tick = () => {
+    const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0);
+    let s = Math.max(0, Math.floor((next - now) / 1000));
+    const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+    const box = $("nextCall"); box.textContent = "Next call in ";
+    box.appendChild(el("b", null, String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0")));
+  };
+  tick(); cdTimer = setInterval(tick, 1000);
+}
+
+// ===== ARCHIVE (Switchboard Pass) =====
+function showArchive() {
+  const list = $("archList"); list.textContent = "";
+  const done = store.get("yc-arch", {}), hist = savedHistory(), pass = hasPass();
+  const past = Math.min(dayIndex, CASES.length);
+  $("archNote").textContent = past ? (pass ? past + " past calls. Pick one." : past + " past calls waiting. Unlock them all with the Switchboard Pass.") : "No past calls yet. Today's is the first.";
+  for (let n = past; n >= 1; n--) {
+    const c = CASES[n - 1], row = el("button", "arow"); row.type = "button";
+    row.appendChild(el("span", "no", "#" + String(n).padStart(3, "0")));
+    row.appendChild(el("span", "nm", c.codename));
+    const d = new Date(START_DATE + "T00:00:00"); d.setDate(d.getDate() + n - 1);
+    const playedDaily = hist[dayKey(d)], a = done[n];
+    if (pass || playedDaily || a) row.appendChild(el("span", "rt", a ? a.pts + " pts" : playedDaily ? playedDaily.pts + " pts" : "Not played"));
+    if (!pass) row.appendChild(el("span", "lock", "LOCKED"));
+    row.addEventListener("click", () => { Sound.click(); if (hasPass()) location.href = location.pathname + "?play=" + n; else showUnlock(); });
+    list.appendChild(row);
+  }
+  show("archive");
+}
+function showUnlock() {
+  $("passPrice").textContent = PASS_PRICE;
+  $("buyBtn").disabled = !POLAR_CHECKOUT_URL;
+  $("buyBtn").textContent = POLAR_CHECKOUT_URL ? "Get the pass" : "Coming very soon";
+  $("keyNote").textContent = "";
+  show("unlock");
+}
+async function restoreKey(e) {
+  e.preventDefault();
+  const key = $("keyInput").value.trim(); if (!key) return;
+  const note = $("keyNote");
+  if (!POLAR_ORG_ID) { note.textContent = "Keys can't be checked just yet. Try again soon."; return; }
+  note.textContent = "Checking with the switchboard…";
+  try {
+    const r = await fetch("https://api.polar.sh/v1/customer-portal/license-keys/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, organization_id: POLAR_ORG_ID }) });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data && (data.status === "granted" || data.id)) {
+      store.set("yc-pass", { via: "key", key, at: Date.now() }); Sound.hit(); toast("Pass restored. Welcome back."); showArchive();
+    } else { Sound.miss(); note.textContent = "That key didn't work. Check it against your email and try again."; }
+  } catch (err) { note.textContent = "Couldn't reach the switchboard. Check your connection and try again."; }
+}
+
+// ===== STATS =====
+function showStats() {
+  const hist = savedHistory(), days = Object.keys(hist).sort(), career = store.get("yc-career", { points: 0, seals: {} });
+  const pts = days.map((k) => hist[k].pts || 0), perfect = days.filter((k) => hist[k].matched === 5).length;
+  let best = 0, run = 0, prevDate = null;
+  days.forEach((k) => { const d = new Date(k + "T00:00:00"); run = prevDate && (d - prevDate) / 86400000 === 1 ? run + 1 : 1; best = Math.max(best, run); prevDate = d; });
+  const cur = streakBefore(hist) + (hist[today] ? 1 : 0);
+  const ri = rankFor(career.points);
+  $("statRank").textContent = RANKS[ri][1];
+  $("statPts").textContent = career.points.toLocaleString() + " career points" + (RANKS[ri + 1] ? " · " + (RANKS[ri + 1][0] - career.points).toLocaleString() + " to " + RANKS[ri + 1][1] : "");
+  const g = $("statGrid"); g.textContent = "";
+  [["Played", days.length], ["Streak", cur], ["Best streak", best], ["Best score", pts.length ? Math.max.apply(null, pts) : 0], ["Average", pts.length ? Math.round(pts.reduce((a, b) => a + b, 0) / pts.length) : 0], ["Perfect 5/5", perfect]]
+    .forEach(([l, v]) => { const c = el("div"); c.appendChild(el("b", null, String(v))); c.appendChild(el("span", null, l)); g.appendChild(c); });
+  const sealBox = $("statSeals"); sealBox.textContent = ""; let gold = 0;
+  CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).forEach((cs, k) => { const has = career.seals[cs.id]; if (has) gold++; const s = el("div", "s2" + (has ? " gold" : ""), has ? "★" : "#" + (k + 1)); s.title = cs.codename; sealBox.appendChild(s); });
+  show("statsPanel");
+}
+let backTo = null;
+function openPanel(fn) { const cur = ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final"].find((id) => !$(id).hidden); if (cur) backTo = cur; if (cur === "decide") return; fn(); }
+function goBack() { Sound.click(); if (backTo === "ring") { showRing(); } else if (backTo && $(backTo)) { show(backTo); } else showRing(); }
+
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 2400); }
 
 // ===== EVENTS =====
-$("snd").textContent = Sound.isOn() ? "SOUND ON" : "SOUND OFF";
-$("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").textContent = on ? "SOUND ON" : "SOUND OFF"; $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
+$("snd").classList.toggle("off", !Sound.isOn());
+$("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").classList.toggle("off", !on); $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
+$("archBtn").addEventListener("click", () => { Sound.click(); openPanel(showArchive); });
+$("statsBtn").addEventListener("click", () => { Sound.click(); openPanel(showStats); });
+$("archBack").addEventListener("click", () => { if (ARCH) { location.href = location.pathname; return; } goBack(); });
+$("statsBack").addEventListener("click", goBack);
+$("unlockBack").addEventListener("click", () => { Sound.click(); showArchive(); });
+$("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL) { Sound.click(); location.href = POLAR_CHECKOUT_URL; } });
+$("keyForm").addEventListener("submit", restoreKey);
+$("toArchive").addEventListener("click", () => { Sound.click(); if (ARCH) location.href = location.pathname; else showArchive(); });
 $("answer").addEventListener("click", answer);
 $("skipRing").addEventListener("click", () => { Sound.ringStop(); Sound.click(); showIntro(); });
 $("decline").addEventListener("click", decline);
@@ -1134,7 +1325,7 @@ $("share").addEventListener("click", async () => {
   Sound.click();
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
-  const lines = ["Your Call #" + number + ": " + C.codename, squares + " " + S.matched + "/5 matched history",
+  const lines = [(ARCH ? "Your Call archive #" : "Your Call #") + number + ": " + C.codename, squares + " " + S.matched + "/5 matched history",
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? " · Event named" : "") + (P.bonus && P.bonus.solved ? " · 📞 Line decoded" : ""), S.total.toLocaleString() + " pts · " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = location.href.split("#")[0];
@@ -1151,7 +1342,10 @@ else if (n >= 5 && P.guess) showBonus();
 else if (n >= 5) showIdentify();
 else if (P.started[n]) showDecision(n);
 else if (n > 0) showAfter(n - 1, false);
+else if (ARCH) showIntro();
 else showRing();
+if (QS.has("play") && !ARCH) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
+if (ARCH && !hasPass()) { setTimeout(showUnlock, 50); }
 
 </script>
 </body>
