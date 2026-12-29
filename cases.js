@@ -507,4 +507,496 @@ const NEW_CASES = [
 
 // ===== Weekly additions: append new case objects inside this push, in day order. Never edit or reorder anything above. =====
 window.YC_CASES.push(
+  {
+    id: "everest1953", codename: "Thin Air", brief: "Wrap up. And try not to look down.",
+    stake: { label: "Summit chance", start: 100, unit: "%", headline: "Summit chance held at {v}%." },
+    story: "You lead a team trying to stand on top of the highest mountain on Earth. Nobody has ever done it. Nine expeditions have tried and failed. You have a few weeks of decent weather, if you're lucky.",
+    steps: [
+      { when: "Spring · Building the route", setup: "You've got a big team: climbers, porters and tonnes of kit. You could send a small fast team, or build a chain of camps up the mountain.",
+        opts: [
+          { id: "a", t: "Build a chain of camps", s: "Stock them slowly, then send pairs for the top", cost: 0, r: "Slow and boring. Exactly what you want." },
+          { id: "b", t: "One fast push", s: "Small team, light kit, go for it", cost: 40, r: "the team burns out halfway up." },
+          { id: "c", t: "Wait for perfect weather", s: "Sit at base camp and watch the sky", cost: 25, r: "perfect never comes. The monsoon does." } ],
+        truth: "The leader built a long chain of camps up the mountain, ferrying supplies up in stages before anyone went for the top." },
+      { when: "Late May · Who goes first", setup: "You can only send one pair at a time. You've got two strong pairs and a new, unreliable closed-circuit oxygen set.",
+        opts: [
+          { id: "a", t: "Send the first pair with the new oxygen", s: "Keep the second pair in reserve", cost: 0, r: "If they don't make it, you've still got a second shot." },
+          { id: "b", t: "Send both pairs together", s: "Four chances at once", cost: 30, r: "you use up every bottle in one go." },
+          { id: "c", t: "Send your strongest pair first", s: "Best chance straight away", cost: 10, r: "if they fail, you've got nobody left fresh." } ],
+        truth: "The first pair went up with the experimental closed-circuit oxygen while the second pair waited lower down." },
+      { when: "26 May · So close", setup: "The first pair are about 100 metres from the top. Their oxygen is playing up and it's getting late in the day.",
+        opts: [
+          { id: "a", t: "Turn back", s: "Get down alive while you can", cost: 0, r: "Gutting. But they live, and the second pair are still waiting." },
+          { id: "b", t: "Keep going", s: "100 metres. Just do it", cost: 50, r: "they reach the top and get caught out in the dark coming down." },
+          { id: "c", t: "Bivouac high and try at dawn", s: "Sleep near the top", cost: 35, r: "a night up there without enough oxygen is brutal." } ],
+        truth: "The first pair reached the South Summit, roughly 100 metres short, then turned back with faulty oxygen and the day running out." },
+      { when: "29 May · The last obstacle", setup: "The second pair are near the top. A steep rock step, about 12 metres high, blocks the ridge. On one side there's a huge drop.",
+        opts: [
+          { id: "a", t: "Wriggle up the crack", s: "Squeeze between the rock and the snow ledge", cost: 0, r: "Ugly climbing, but you're up." },
+          { id: "b", t: "Turn back", s: "It's too risky", cost: 60, r: "the top was half an hour away." },
+          { id: "c", t: "Go round on the snow", s: "Traverse the face", cost: 40, r: "the snow cracks under you." } ],
+        truth: "One of the climbers jammed himself into a crack between the rock and the snow and worked his way up, then brought his partner up after him." },
+      { when: "29 May · On top of the world", setup: "You've made it. You're standing higher than anyone ever has. Your oxygen is limited.",
+        opts: [
+          { id: "a", t: "Stay about 15 minutes", s: "Photos, then straight back down", cost: 0, r: "Quick photos, then down while you still can." },
+          { id: "b", t: "Stay an hour and enjoy it", s: "You'll never be here again", cost: 30, r: "you run out of oxygen on the way down." },
+          { id: "c", t: "Leave straight away", s: "No photos, nothing", cost: 5, r: "nobody believes you made it." } ],
+        truth: "The pair spent about 15 minutes on the summit, taking photographs, before heading back down." }
+    ],
+    identify: { options: ["The first ascent of Everest (1953)", "Mallory and Irvine's climb (1924)", "The 1996 Everest disaster", "The first ascent of K2 (1954)"],
+      clues: ["The news reached Britain on the day of a coronation.", "The two climbers were from New Zealand and Nepal."] },
+    bonus: { pre: "...the first pair, who turned back about 100 metres short, were Charles Evans and Tom", post: ". Over.", answer: "Bourdillon", accept: ["bourdillon", "tom bourdillon"] },
+    ending: "Edmund Hillary and Tenzing Norgay reached the top of Everest on 29 May 1953, the first people known to have done it."
+  },
+  {
+    id: "napoleon1812", codename: "Winter", brief: "Pack a scarf. Pack ten.",
+    stake: { label: "Army still standing", start: 100, unit: "%", headline: "{v}% of the army made it back." },
+    story: "You're an emperor with the biggest army Europe has ever seen, around 600,000 men. A huge neighbouring empire has broken its deal with you. You're on its border, and it's June.",
+    steps: [
+      { when: "June · The border", setup: "Your enemy's land is vast and poor. Feeding this many men there will be very hard.",
+        opts: [
+          { id: "a", t: "Invade", s: "Crush them in one quick campaign", cost: 20, r: "In you go. Supplies are already falling behind." },
+          { id: "b", t: "Don't invade", s: "Squeeze them with trade instead", cost: 0, r: "no glory, but no frozen army either." },
+          { id: "c", t: "Take a small army", s: "Fast and easy to feed", cost: 10, r: "they keep retreating, and you can't catch them." } ],
+        truth: "The real emperor invaded, expecting a short campaign with one big battle." },
+      { when: "August · They won't stand and fight", setup: "The enemy keeps retreating, burning crops as they go. Your men are dying of heat, hunger and disease without a big battle.",
+        opts: [
+          { id: "a", t: "Keep pushing deeper", s: "They'll have to fight for their capital", cost: 20, r: "Further from home. Further from food." },
+          { id: "b", t: "Stop for the winter", s: "Dig in where you are and go again in spring", cost: 5, r: "a long, dull winter, with most of your army still alive." },
+          { id: "c", t: "Turn back now", s: "Cut your losses", cost: 5, r: "embarrassing, but the army survives." } ],
+        truth: "He pushed on deeper and deeper, losing huge numbers of men to hunger, heat and disease before a single major battle." },
+      { when: "September · The capital is empty", setup: "After one enormous, bloody battle, you march into their old capital. It's almost deserted, and then fires break out everywhere.",
+        opts: [
+          { id: "a", t: "Wait for them to surrender", s: "Surely they'll negotiate now", cost: 15, r: "You wait. And wait. Nobody comes." },
+          { id: "b", t: "Leave straight away", s: "Head for winter quarters", cost: 5, r: "you're out before the snow." },
+          { id: "c", t: "March on their other capital", s: "Finish it", cost: 25, r: "it's further away than it looks on the map." } ],
+        truth: "He stayed in the burned city for over a month, waiting for an offer of peace that never came." },
+      { when: "October · The way home", setup: "You finally leave. The fastest road home is the one you came in on, but you've already stripped it of food. A southern route is untouched, but it's guarded.",
+        opts: [
+          { id: "a", t: "The road you came in on", s: "You know it, even if it's bare", cost: 20, r: "No food, and winter has come early." },
+          { id: "b", t: "Fight through to the south", s: "Fresh land, fresh food", cost: 10, r: "a hard fight, but your men eat." },
+          { id: "c", t: "Split up and go separately", s: "Smaller groups find food more easily", cost: 15, r: "the smaller groups get picked off." } ],
+        truth: "After being blocked to the south, the army ended up retreating along the same devastated road it had come in on, as winter set in." },
+      { when: "November · The frozen river", setup: "Your starving army reaches a river. The bridge has been destroyed and enemy armies are closing in.",
+        opts: [
+          { id: "a", t: "Build bridges in the icy water", s: "Your engineers will have to stand in it", cost: 10, r: "The engineers hold the bridges. Thousands still don't get across." },
+          { id: "b", t: "Surrender", s: "It's over", cost: 20, r: "the prisoners don't survive the winter either." },
+          { id: "c", t: "Search for another crossing", s: "Head upstream", cost: 15, r: "the enemy gets there first." } ],
+        truth: "Engineers stood in the freezing river to build two bridges. Much of the army got across, but thousands were left behind when the bridges were burned." }
+    ],
+    identify: { options: ["Napoleon's invasion of Russia (1812)", "Hitler's invasion of the Soviet Union (1941)", "Charles XII's invasion of Russia (1708)", "The Crimean War (1853–56)"],
+      clues: ["The army's leader had conquered most of Europe.", "The capital that burned was Moscow."] },
+    bonus: { pre: "...the river where the engineers built bridges in freezing water was the", post: ". Over.", answer: "Berezina", accept: ["berezina", "beresina", "berezina river"] },
+    ending: "Napoleon invaded Russia in June 1812 with roughly 600,000 men. Fewer than 100,000 are thought to have made it back."
+  },
+  {
+    id: "bligh1789", codename: "Cast Adrift", brief: "Sea air. Lots of it. Not much else.",
+    stake: { label: "Men alive", start: 19, unit: "men", headline: "{v} of 19 men reached land." },
+    story: "Your crew has mutinied. You and 18 loyal men have been forced into a 7-metre open boat in the middle of the Pacific, with a few days' food, a compass and a pocket watch. No charts.",
+    steps: [
+      { when: "Day 1 · Supplies", setup: "There's an island in sight. You need water and food, but you don't know how the people there will treat you.",
+        opts: [
+          { id: "a", t: "Land and trade for food", s: "You need supplies, whatever the risk", cost: 1, r: "Things turn ugly on the beach. One man doesn't make it back to the boat." },
+          { id: "b", t: "Sail straight past", s: "Don't risk it", cost: 3, r: "you're short of water from day one." },
+          { id: "c", t: "Send two men to scout first", s: "Test the water", cost: 2, r: "they don't come back." } ],
+        truth: "They landed to look for food and water. Things turned hostile, and one man was killed covering their escape." },
+      { when: "Day 3 · Where to?", setup: "The nearest islands are close but could be dangerous. The nearest European settlement is about 6,700 km away.",
+        opts: [
+          { id: "a", t: "Sail for the distant settlement", s: "Don't stop at the nearer islands", cost: 0, r: "A very long way. But nobody's waiting on a beach for you." },
+          { id: "b", t: "Island-hop", s: "Stop wherever you can for supplies", cost: 6, r: "the next beach goes worse than the first." },
+          { id: "c", t: "Wait for a passing ship", s: "Stay near the islands", cost: 8, r: "no ship comes for a very long time." } ],
+        truth: "The captain chose to sail for a European settlement thousands of kilometres away rather than risk landing on the nearer islands." },
+      { when: "Week 1 · Rationing", setup: "There's barely any food. Some of the men want to eat more now, while they've still got strength.",
+        opts: [
+          { id: "a", t: "Tiny, strict rations", s: "Weigh every portion with a musket ball", cost: 0, r: "Everyone's starving. Everyone's alive." },
+          { id: "b", t: "Eat properly now", s: "Keep your strength up", cost: 6, r: "the food runs out halfway." },
+          { id: "c", t: "Let each man manage his own", s: "Treat them like adults", cost: 4, r: "fights break out over the last biscuits." } ],
+        truth: "Food was rationed to tiny amounts, weighed out using a musket ball as a weight." },
+      { when: "Week 4 · A reef and land", setup: "You reach a great reef with small, empty islands inside it. The men are desperate to rest, but they're mutinous again.",
+        opts: [
+          { id: "a", t: "Land briefly, then keep going", s: "Rest, gather shellfish, stay firm", cost: 0, r: "A few days of oysters and arguments, then back to sea." },
+          { id: "b", t: "Stay until everyone's recovered", s: "Take as long as it takes", cost: 4, r: "the supplies you gathered run out before you leave." },
+          { id: "c", t: "Don't land at all", s: "Keep everyone in the boat", cost: 3, r: "exhausted men start to collapse." } ],
+        truth: "They stopped on small islands inside the reef to rest and gather shellfish, then sailed on. The captain faced down an argument with a cutlass." },
+      { when: "Week 7 · Nearly there", setup: "You've been at sea for nearly seven weeks. Men are close to death. Land is somewhere ahead, but you're not sure exactly where.",
+        opts: [
+          { id: "a", t: "Hold your course", s: "Trust your navigation", cost: 0, r: "There it is." },
+          { id: "b", t: "Land at the first beach you see", s: "Anywhere will do", cost: 3, r: "it's the wrong side of the island, with no town." },
+          { id: "c", t: "Change course for a bigger island", s: "Easier to hit", cost: 4, r: "it adds days you don't have." } ],
+        truth: "Navigating by eye and memory, he reached the settlement after 47 days at sea, without losing another man on the voyage." }
+    ],
+    identify: { options: ["Captain Bligh's voyage after the Bounty mutiny (1789)", "The wreck of the Essex (1820)", "The Medusa raft (1816)", "Shackleton's James Caird voyage (1916)"],
+      clues: ["It began with a mutiny on a ship carrying breadfruit plants.", "The captain's name was William Bligh."] },
+    bonus: { pre: "...the first island, where they were attacked on the beach, was", post: ". Over.", answer: "Tofua", accept: ["tofua", "tofoa"] },
+    ending: "After the mutiny on HMS Bounty in April 1789, William Bligh sailed 18 men about 6,700 km to Timor in 47 days. Only John Norton, killed on Tofua, was lost on the voyage."
+  },
+  {
+    id: "greatfire1666", codename: "Pudding", brief: "Smells like toast. Lots of toast.",
+    stake: { label: "City still standing", start: 100, unit: "%", headline: "{v}% of the city was left standing." },
+    story: "You're the mayor of a crowded city full of wooden houses, packed tight together. It's been a long, dry summer. In the early hours, someone hammers on your door. A fire has started at a bakery.",
+    steps: [
+      { when: "Sunday, 3 am · The first look", setup: "You arrive to find a few houses burning. The fire-fighters want to pull down the houses around it to stop it spreading. The owners are furious.",
+        opts: [
+          { id: "a", t: "Say it's nothing and go home", s: "It's only a few houses", cost: 30, r: "Back to bed. The wind picks up." },
+          { id: "b", t: "Pull the houses down now", s: "Owners can moan later", cost: 0, r: "a few angry homeowners, and the fire runs out of fuel." },
+          { id: "c", t: "Organise a bucket chain", s: "Water from the river", cost: 15, r: "buckets against wooden houses in a strong wind." } ],
+        truth: "The real mayor reportedly dismissed it, saying a woman could put it out, and went back to bed without ordering houses pulled down." },
+      { when: "Sunday morning · Spreading", setup: "The fire has reached the warehouses by the river, full of oil, tar and coal. A man arrives saying the king wants houses pulled down.",
+        opts: [
+          { id: "a", t: "Try, but it's too slow", s: "People won't let you near their homes", cost: 20, r: "The fire moves faster than your men." },
+          { id: "b", t: "Bring in soldiers to clear the way", s: "Force it", cost: 10, r: "ugly scenes, but proper gaps get cleared." },
+          { id: "c", t: "Focus on saving the warehouses", s: "That's where the money is", cost: 15, r: "the warehouses go up anyway." } ],
+        truth: "Ordered by the king to pull down houses, the mayor complained that people wouldn't obey him and the fire was spreading faster than they could work." },
+      { when: "Monday · Who's in charge?", setup: "The fire is out of control. The king's brother offers to take over fighting it with soldiers.",
+        opts: [
+          { id: "a", t: "Let the royals take over", s: "They've got the men", cost: 5, r: "Order at last, but a day late." },
+          { id: "b", t: "Keep control yourself", s: "It's your city", cost: 15, r: "you're out of your depth, and everyone can see it." },
+          { id: "c", t: "Leave it to the parishes", s: "Each area fights its own fire", cost: 20, r: "nobody works together." } ],
+        truth: "The king's brother took charge of firefighting, setting up posts around the city manned by soldiers and volunteers." },
+      { when: "Tuesday · The cathedral", setup: "The huge cathedral is in the fire's path. People have stuffed it with their belongings, thinking stone walls will protect them.",
+        opts: [
+          { id: "a", t: "Let people keep using it", s: "Stone doesn't burn", cost: 15, r: "The roof catches, and the lead pours off it like rain." },
+          { id: "b", t: "Clear it and make a firebreak", s: "Demolish around it", cost: 5, r: "you lose the houses, but maybe not the cathedral." },
+          { id: "c", t: "Soak it with water", s: "Every bucket you've got", cost: 10, r: "the scaffolding round it catches." } ],
+        truth: "The old cathedral, full of goods people had stored there and covered in wooden scaffolding, burned on Tuesday night." },
+      { when: "Wednesday · Last stand", setup: "The wind is finally dropping. You could blast gaps in the fire's path with gunpowder.",
+        opts: [
+          { id: "a", t: "Blow up houses with gunpowder", s: "Make big gaps fast", cost: 15, r: "Loud, frightening, and it works." },
+          { id: "b", t: "Keep pulling them down by hand", s: "Slower, but safer", cost: 25, r: "the fire jumps the gaps before you finish." },
+          { id: "c", t: "Let it burn out", s: "The wind's dropping anyway", cost: 30, r: "it burns out, a lot later and a lot bigger." } ],
+        truth: "Gunpowder was used to blow up buildings and create firebreaks, and with the wind dropping, the fire was finally brought under control." }
+    ],
+    identify: { options: ["The Great Fire of London (1666)", "The Great Chicago Fire (1871)", "The Great Fire of Rome (64 AD)", "The San Francisco fire (1906)"],
+      clues: ["It started in a baker's shop on Pudding Lane.", "Samuel Pepys wrote about it in his diary."] },
+    bonus: { pre: "...the Lord Mayor who went back to bed was Sir Thomas", post: ". Over.", answer: "Bloodworth", accept: ["bloodworth", "thomas bloodworth", "bludworth"] },
+    ending: "The Great Fire of London, 2–6 September 1666, destroyed about 85% of the City inside the walls, including 13,200 houses, 87 churches and old St Paul's Cathedral."
+  },
+  {
+    id: "mincemeat1943", codename: "The Briefcase", brief: "Bit of a stiff one, this. You'll see.",
+    stake: { label: "Invasion surprise", start: 100, unit: "%", headline: "Invasion surprise held at {v}%." },
+    story: "You work in wartime intelligence. Your side is about to invade an island that's an obvious target. You need the enemy to believe the attack is coming somewhere else.",
+    steps: [
+      { when: "Winter · The idea", setup: "Your team has a strange idea: plant fake secret plans on a dead body and let it wash up where enemy spies will find it.",
+        opts: [
+          { id: "a", t: "Try the dead body plan", s: "Weird enough that it might work", cost: 0, r: "Off you go, looking for a suitable body." },
+          { id: "b", t: "Fake radio messages", s: "The usual way", cost: 25, r: "they've heard fake radio traffic before." },
+          { id: "c", t: "Send a double agent", s: "A live person is more convincing", cost: 20, r: "he's caught and talks." } ],
+        truth: "British intelligence decided to plant fake documents on a dead body and let it wash up on a foreign coast." },
+      { when: "Spring · Making him real", setup: "You've got a body and some fake letters. Spies will check every detail of who this man supposedly was.",
+        opts: [
+          { id: "a", t: "Give him a whole life", s: "Love letters, receipts, theatre tickets", cost: 0, r: "He's got a fiancée, an overdraft and a bad week." },
+          { id: "b", t: "Just the documents", s: "Keep it simple", cost: 30, r: "a man with nothing but secret papers looks planted." },
+          { id: "c", t: "Make him a famous general", s: "Bigger fish, bigger bait", cost: 25, r: "someone notices the real general is alive." } ],
+        truth: "They gave the dead man a full invented life, with love letters, a photo of a fiancée, a bank letter and theatre ticket stubs in his pockets." },
+      { when: "April · Where to drop him", setup: "You need the body found by people who'll pass the papers on to the enemy.",
+        opts: [
+          { id: "a", t: "Off a neutral country's coast", s: "Near a town with a known enemy agent", cost: 0, r: "He washes up exactly where you hoped." },
+          { id: "b", t: "In enemy-held waters", s: "Straight to them", cost: 20, r: "too convenient. They smell a rat." },
+          { id: "c", t: "Drop him from a plane", s: "A crash looks natural", cost: 15, r: "the body is too badly damaged to trust." } ],
+        truth: "A submarine released the body off a neutral country's coast, near a town where an enemy agent was known to be active." },
+      { when: "May · The papers come back", setup: "The neutral country hands the briefcase back, apparently unopened. Did the enemy see the letters?",
+        opts: [
+          { id: "a", t: "Check them, and act worried", s: "Ask anxiously for the papers back", cost: 0, r: "The letters were opened and resealed. They've read them." },
+          { id: "b", t: "Assume it failed", s: "Change the invasion plan", cost: 30, r: "you scrap a plan that was working." },
+          { id: "c", t: "Say nothing at all", s: "Silence is safest", cost: 10, r: "the enemy wonders why nobody seems to care." } ],
+        truth: "Tests showed the letters had been opened and resealed. The British kept up the act, sending messages that suggested they were desperate to get them back." },
+      { when: "Summer · Did it work?", setup: "Intercepted messages show the enemy moving troops and ships away from your real target.",
+        opts: [
+          { id: "a", t: "Go ahead with the real invasion", s: "Strike while they're looking the wrong way", cost: 0, r: "Your troops land against far less than they feared." },
+          { id: "b", t: "Switch to the fake target", s: "Their troops have moved, so maybe go there", cost: 40, r: "you've just invaded the place they're now defending." },
+          { id: "c", t: "Delay to see more", s: "Make sure", cost: 15, r: "they work it out." } ],
+        truth: "Enemy troops and ships were moved away from the real target, and the invasion went ahead that summer against far weaker defences." }
+    ],
+    identify: { options: ["Operation Mincemeat (1943)", "Operation Fortitude (1944)", "The Cambridge Five spy ring", "Operation Overlord (1944)"],
+      clues: ["The real target was Sicily.", "The dead man's body washed up in Spain."] },
+    bonus: { pre: "...the dead man was given a new identity: Major William", post: ", Royal Marines. Over.", answer: "Martin", accept: ["martin", "william martin", "major martin", "major william martin"] },
+    ending: "Operation Mincemeat used the body of Glyndwr Michael, disguised as 'Major William Martin', to fool German intelligence before the Allied invasion of Sicily in July 1943."
+  },
+  {
+    id: "scott1912", codename: "Second", brief: "Cold one again. Sorry. It's not going to go well.",
+    stake: { label: "Pole party alive", start: 5, unit: "men", headline: "{v} of 5 men made it home." },
+    story: "You're leading a team racing to be first to the South Pole. A rival team, using dogs and skis, has set off from a different base. You have the walk of your lives ahead.",
+    steps: [
+      { when: "Planning · How to haul", setup: "You need to drag tonnes of supplies across the ice. You can rely on dogs, ponies, early motor sledges or your own men.",
+        opts: [
+          { id: "a", t: "Ponies and motor sledges", s: "With men hauling the last stretch", cost: 1, r: "The motors break, the ponies die, and men end up pulling everything." },
+          { id: "b", t: "Lots of dogs", s: "Fast, and good on ice", cost: 0, r: "the dogs fly across the ice." },
+          { id: "c", t: "Men only", s: "Nothing to break or die", cost: 1, r: "slow. Very, very slow." } ],
+        truth: "The leader relied mostly on ponies and motor sledges, with dogs as back-up. The motors broke down early, the ponies struggled, and the men ended up hauling the sledges themselves." },
+      { when: "Autumn before · Laying depots", setup: "Before winter, you lay a big food depot on the route. The ponies are struggling. You're still 50 km short of where you planned.",
+        opts: [
+          { id: "a", t: "Leave it here", s: "Save the ponies", cost: 1, r: "The depot sits further from the Pole than planned. That's going to matter." },
+          { id: "b", t: "Push on to the planned spot", s: "Lose a few ponies if you have to", cost: 0, r: "a brutal trip, but the depot's where it should be." },
+          { id: "c", t: "Lay two smaller depots", s: "Split the difference", cost: 0, r: "more work, but better spaced." } ],
+        truth: "The main depot was laid about 50 km short of its planned position, because the ponies were struggling." },
+      { when: "January · The final team", setup: "Near the Pole, you send the last support team back. The tent, food and plans are all set up for four men.",
+        opts: [
+          { id: "a", t: "Take five", s: "One more man for the glory", cost: 1, r: "Five men squeeze into a tent for four, sharing food for four." },
+          { id: "b", t: "Take four, as planned", s: "Stick to the maths", cost: 0, r: "one disappointed man goes home, safely." },
+          { id: "c", t: "Take three", s: "Lighter and faster", cost: 0, r: "fewer to haul, but more for each man to do." } ],
+        truth: "The leader took five men to the Pole instead of four, even though the tent, skis and rations had been planned for four." },
+      { when: "Return · The rocks", setup: "On the way back, you collect rare fossil rocks. They weigh about 15 kg. Everyone is exhausted and starving.",
+        opts: [
+          { id: "a", t: "Keep the rocks", s: "They're scientifically priceless", cost: 1, r: "15 kg of fossils on a sledge you can barely pull." },
+          { id: "b", t: "Leave them", s: "Every kilo counts", cost: 0, r: "science loses out. You don't." },
+          { id: "c", t: "Leave them with a marker", s: "Come back for them later", cost: 0, r: "you can collect them next year, if there is one." } ],
+        truth: "They kept around 15 kg of geological samples on the sledge all the way back." },
+      { when: "March · The blizzard", setup: "Three of you are left, about 18 km from a big food depot. A blizzard has pinned you in your tent. Food and fuel are almost gone.",
+        opts: [
+          { id: "a", t: "Wait for it to pass", s: "You can't see anything out there", cost: 1, r: "It doesn't pass." },
+          { id: "b", t: "Make a dash for the depot", s: "Go now, whatever the weather", cost: 0, r: "a horrific day, but you stumble into the depot." },
+          { id: "c", t: "Send the fittest man alone", s: "He brings food back", cost: 0, r: "he makes it, and comes back with fuel." } ],
+        truth: "Trapped by a blizzard about 18 km from the depot, the last three men died in their tent." }
+    ],
+    identify: { options: ["Scott's Terra Nova expedition (1910–13)", "Amundsen's South Pole expedition (1910–12)", "Shackleton's Nimrod expedition (1907–09)", "The Franklin expedition (1845–48)"],
+      clues: ["They reached the Pole and found the rival team had got there first.", "One man walked out into the blizzard saying he might be some time."] },
+    bonus: { pre: "...the depot they were trying to reach, 18 km away, was called", post: " Depot. Over.", answer: "One Ton", accept: ["one ton", "one ton depot", "1 ton"] },
+    ending: "Robert Falcon Scott's party reached the South Pole on 17 January 1912, a month after Roald Amundsen. All five died on the way back. Scott, Wilson and Bowers were found in their tent about 18 km from One Ton Depot."
+  },
+  {
+    id: "kontiki1947", codename: "Balsa", brief: "Bring sun cream. And a very strong stomach.",
+    stake: { label: "Crew alive", start: 6, unit: "men", headline: "{v} of 6 crew made it across." },
+    story: "Experts say ancient people from South America couldn't have sailed across the Pacific. You think they did. To prove it, you'll try it yourself, with five friends, on a raft built the ancient way.",
+    steps: [
+      { when: "Peru · Building the raft", setup: "You can build with modern materials, or copy ancient rafts using only balsa logs, rope and wood.",
+        opts: [
+          { id: "a", t: "The ancient way", s: "Balsa logs lashed with rope, no nails", cost: 0, r: "Experts say it'll fall apart in a fortnight." },
+          { id: "b", t: "Bolt it together", s: "Modern metal fixings", cost: 2, r: "the bolts rip loose in the first big swell." },
+          { id: "c", t: "Add a modern hull underneath", s: "Belt and braces", cost: 0, r: "it floats fine, but proves nothing." } ],
+        truth: "They built the raft from nine balsa logs lashed together with hemp rope, with no nails or wire, copying ancient designs." },
+      { when: "Week 2 · Waterlogged?", setup: "Experts warned the balsa would soak up water and sink. A crew member cuts a chip off a log. It's wet inside.",
+        opts: [
+          { id: "a", t: "Keep going", s: "Trust the old builders", cost: 0, r: "The sap in the green logs keeps the water out. Just." },
+          { id: "b", t: "Turn back", s: "Don't risk it", cost: 0, r: "you prove nothing and the experts were right, apparently." },
+          { id: "c", t: "Lighten the raft", s: "Throw supplies over", cost: 2, r: "you run short of water mid-Pacific." } ],
+        truth: "They kept going. The fresh balsa held enough sap to stay afloat for the whole voyage." },
+      { when: "Week 6 · Man overboard", setup: "A crew member falls overboard. The raft can't turn round against the wind. He's falling behind fast.",
+        opts: [
+          { id: "a", t: "A strong swimmer goes after him", s: "With a lifebelt on a line", cost: 0, r: "Two men in the water, one rope, and they both come back." },
+          { id: "b", t: "Throw everything that floats", s: "And hope he grabs something", cost: 1, r: "he can't reach any of it." },
+          { id: "c", t: "Launch the little dinghy", s: "Row after him", cost: 1, r: "the dinghy flips in the swell." } ],
+        truth: "One of the crew swam out with a lifebelt on a line, reached him, and the rest of the crew hauled them both back." },
+      { when: "Week 13 · Reef ahead", setup: "After more than three months at sea, you're being pushed towards a coral reef. The waves are smashing over it.",
+        opts: [
+          { id: "a", t: "Brace and hold on", s: "Ride the raft onto the reef", cost: 0, r: "Smashed, soaked, battered, alive." },
+          { id: "b", t: "Jump and swim for it", s: "Get off the raft", cost: 3, r: "the coral cuts you to pieces." },
+          { id: "c", t: "Try to sail round it", s: "Find a gap", cost: 1, r: "the raft can't steer well enough." } ],
+        truth: "They tied down their kit, held onto the raft as it was thrown onto the reef, and all six survived." },
+      { when: "After · Proof", setup: "You've crossed. People will argue about what it proves. How do you tell the story?",
+        opts: [
+          { id: "a", t: "Write a book and make a film", s: "Let everyone see it", cost: 0, r: "The book sells in the millions." },
+          { id: "b", t: "Only publish a science paper", s: "Keep it serious", cost: 0, r: "about twelve people read it." },
+          { id: "c", t: "Keep quiet", s: "You know what you did", cost: 0, r: "nobody ever finds out." } ],
+        truth: "The leader wrote a bestselling book about the voyage, and his documentary film about it won an Oscar." }
+    ],
+    identify: { options: ["The Kon-Tiki expedition (1947)", "The Ra II expedition (1970)", "The voyage of the Hōkūleʻa (1976)", "The Brendan voyage (1976)"],
+      clues: ["The leader was a Norwegian adventurer.", "The raft was named after an Inca sun god."] },
+    bonus: { pre: "...after 101 days at sea, the raft was wrecked on the reef of an atoll called", post: ". Over.", answer: "Raroia", accept: ["raroia"] },
+    ending: "Thor Heyerdahl and five crew sailed the balsa raft Kon-Tiki about 6,900 km from Peru to the Raroia atoll in 1947. All six survived."
+  },
+  {
+    id: "hastings1066", codename: "The Ridge", brief: "Wear something with a visor.",
+    stake: { label: "Chance of keeping the crown", start: 100, unit: "%", headline: "Your chance of keeping the crown ended at {v}%." },
+    story: "You've been king for nine months. Two different rivals want your throne. One has just landed in the north with a huge army. The other is waiting across the sea in the south for the wind to change.",
+    steps: [
+      { when: "September · The north", setup: "The northern invaders have beaten your local earls. You're in the south, watching for the other invasion.",
+        opts: [
+          { id: "a", t: "March north fast", s: "Deal with them first", cost: 10, r: "A brilliant win. And now you're at the wrong end of the country." },
+          { id: "b", t: "Stay in the south", s: "The southern threat is bigger", cost: 10, r: "the north falls to the invaders." },
+          { id: "c", t: "Send half the army north", s: "Cover both", cost: 20, r: "both halves are too small." } ],
+        truth: "The king marched his army north at astonishing speed and crushed the northern invaders in a surprise attack." },
+      { when: "Days later · They've landed", setup: "Just after your victory, news arrives: the second rival has landed on the south coast and is burning villages.",
+        opts: [
+          { id: "a", t: "Rush south straight away", s: "Defend your people", cost: 25, r: "Exhausted men, marching hundreds of kilometres again." },
+          { id: "b", t: "Rest and gather more men", s: "Make them come to you", cost: 5, r: "slower, but your army doubles." },
+          { id: "c", t: "Offer to negotiate", s: "Buy time", cost: 10, r: "he isn't interested, but you get time." } ],
+        truth: "The king raced south within days, gathering what men he could on the way, instead of waiting for his full army." },
+      { when: "October · The battlefield", setup: "You find a good ridge to defend. Your men can form a wall of shields along the top.",
+        opts: [
+          { id: "a", t: "Hold the ridge", s: "Make them attack uphill", cost: 0, r: "Your shield wall holds, hour after hour." },
+          { id: "b", t: "Attack their camp at night", s: "Surprise them", cost: 15, r: "your tired men get lost in the dark." },
+          { id: "c", t: "Wait for them to run out of food", s: "Starve them out", cost: 5, r: "they just raid more villages." } ],
+        truth: "The king's army formed a shield wall along the top of a ridge, and for hours it held against attack after attack." },
+      { when: "Afternoon · They're running", setup: "Part of the enemy army turns and runs downhill. Some of your men want to chase them.",
+        opts: [
+          { id: "a", t: "Let your men chase them", s: "Finish them off", cost: 35, r: "The running stops. They turn round. Your men are cut off in the open." },
+          { id: "b", t: "Hold the line", s: "Nobody leaves the wall", cost: 0, r: "they try to lure you again. You don't bite." },
+          { id: "c", t: "Advance slowly together", s: "Push forward as one", cost: 10, r: "the wall stays together but gets thinner." } ],
+        truth: "Groups of the king's men broke ranks to chase retreating enemies, possibly faked retreats, and were surrounded and cut down." },
+      { when: "Late afternoon · The end", setup: "Your wall is getting thin. Arrows are falling. Your brothers have been killed.",
+        opts: [
+          { id: "a", t: "Stand and fight under your banner", s: "Kings don't run", cost: 30, r: "The banner falls with you under it." },
+          { id: "b", t: "Retreat into the woods", s: "Live to fight another day", cost: 10, r: "you're alive, and still king, just about." },
+          { id: "c", t: "Surrender", s: "Make a deal", cost: 25, r: "the deal involves a monastery for the rest of your life." } ],
+        truth: "The king stood with his housecarls under his banner and was killed late in the day. His army collapsed soon after." }
+    ],
+    identify: { options: ["The Battle of Hastings (1066)", "The Battle of Bosworth (1485)", "The Battle of Stamford Bridge (1066)", "The Battle of Agincourt (1415)"],
+      clues: ["The winner became known as 'the Conqueror'.", "The king who died was Harold."] },
+    bonus: { pre: "...the invaders from Normandy first landed in the south at", post: ". Over.", answer: "Pevensey", accept: ["pevensey", "pevensey bay"] },
+    ending: "Harold II beat Harald Hardrada at Stamford Bridge on 25 September 1066, then lost to William of Normandy at Hastings on 14 October, where he was killed."
+  },
+  {
+    id: "entebbe1976", codename: "4,000 km", brief: "Long way to go, this one. Hope you like airports.",
+    stake: { label: "Hostages home", start: 106, unit: "hostages", headline: "{v} of 106 hostages got home." },
+    story: "Hijackers have taken a passenger plane to an airport 4,000 km away. A dictator who seems to be helping them controls the country. Over a hundred hostages are being held in the old terminal building.",
+    steps: [
+      { when: "Day 2 · Talk or act", setup: "The hijackers want prisoners released, or they'll start killing hostages. Your government is split.",
+        opts: [
+          { id: "a", t: "Pretend to negotiate", s: "While secretly planning a rescue", cost: 0, r: "The talks buy you days." },
+          { id: "b", t: "Give them what they want", s: "Lives first", cost: 0, r: "the hostages come home, and every hijacker in the world takes note." },
+          { id: "c", t: "Refuse to talk at all", s: "No deals with hijackers", cost: 10, r: "the deadline comes early." } ],
+        truth: "The government agreed in public to negotiate, buying time while the military secretly planned a rescue." },
+      { when: "Day 5 · Getting there", setup: "The airport is 4,000 km away, past hostile countries. Your planes need to land without being spotted.",
+        opts: [
+          { id: "a", t: "Fly low at night", s: "Land in the dark behind a cargo flight", cost: 0, r: "Nobody notices four big planes in the dark." },
+          { id: "b", t: "Fly high and fast", s: "Get there quickly", cost: 20, r: "radar picks you up an hour out." },
+          { id: "c", t: "Parachute in", s: "Less noise than landing", cost: 15, r: "you land scattered across the airfield." } ],
+        truth: "Four transport planes flew low through the night and landed in the dark, the first one right behind a scheduled cargo flight." },
+      { when: "Landing · Getting close", setup: "Your troops need to drive up to the terminal without the guards opening fire.",
+        opts: [
+          { id: "a", t: "Disguise as the dictator's convoy", s: "A black car, just like his", cost: 3, r: "It almost works. A guard isn't fooled, and shots are fired." },
+          { id: "b", t: "Sneak up on foot", s: "Quiet and slow", cost: 10, r: "too slow. The alarm goes up first." },
+          { id: "c", t: "Drive straight at it", s: "Speed is everything", cost: 15, r: "the guards have time to react." } ],
+        truth: "Commandos drove up in a black car made to look like the dictator's, with escort vehicles. Guards challenged them, shots were fired, and three hostages died in the crossfire." },
+      { when: "The raid · Ninety minutes", setup: "You're in the terminal. Hijackers are down. The country's soldiers are firing from the control tower.",
+        opts: [
+          { id: "a", t: "Destroy their fighter jets on the ground", s: "So they can't chase you", cost: 0, r: "No jets come after you." },
+          { id: "b", t: "Just get everyone on the planes", s: "Leave now", cost: 10, r: "fighter jets catch you over the lake." },
+          { id: "c", t: "Hold the airport longer", s: "Search for more hijackers", cost: 10, r: "reinforcements arrive." } ],
+        truth: "As the hostages were loaded, troops destroyed the fighter jets parked at the airport so they couldn't follow." },
+      { when: "Leaving · One missing", setup: "One elderly hostage was taken to a hospital in the city before the raid. Getting her would mean a fight in the capital.",
+        opts: [
+          { id: "a", t: "Leave without her", s: "You can't reach her", cost: 1, r: "You leave. She doesn't survive." },
+          { id: "b", t: "Send a team into the city", s: "Bring everyone home", cost: 15, r: "the team gets caught in the city." },
+          { id: "c", t: "Ask the dictator to release her", s: "Through diplomats", cost: 1, r: "he refuses." } ],
+        truth: "One hostage, who had been taken to hospital, was left behind. She was later killed." }
+    ],
+    identify: { options: ["The Entebbe raid (1976)", "The Iranian Embassy siege (1980)", "The Mogadishu rescue (1977)", "Operation Eagle Claw (1980)"],
+      clues: ["It happened in Uganda.", "The country's leader at the time was Idi Amin."] },
+    bonus: { pre: "...the rescue was given the code name Operation", post: ". Over.", answer: "Thunderbolt", accept: ["thunderbolt", "operation thunderbolt", "jonathan", "operation jonathan"] },
+    ending: "Israeli commandos raided Entebbe airport on 4 July 1976. 102 hostages were rescued. Three died during the raid and one, Dora Bloch, was killed afterwards. The unit's commander, Yonatan Netanyahu, was also killed."
+  },
+  {
+    id: "armada1588", codename: "The Wind", brief: "Bit choppy out there. Hold onto your hat.",
+    stake: { label: "Ships afloat", start: 130, unit: "ships", headline: "{v} of 130 ships made it home." },
+    story: "You command the greatest fleet ever put to sea: 130 ships. Your job is to sail up the Channel, meet your army on the coast, and carry it across to invade an island kingdom.",
+    steps: [
+      { when: "July · Sighted", setup: "The enemy fleet is smaller but faster, with longer-range guns. They're hanging back and firing at a distance.",
+        opts: [
+          { id: "a", t: "Keep a tight defensive formation", s: "Stick to the plan and head for the army", cost: 0, r: "The formation holds. Barely a scratch." },
+          { id: "b", t: "Attack their ports", s: "Destroy them where they're anchored", cost: 15, r: "you're not allowed to, and the king finds out." },
+          { id: "c", t: "Chase them down", s: "Make them fight up close", cost: 10, r: "they're faster. You can't catch them." } ],
+        truth: "The fleet kept a tight crescent formation and sailed on up the Channel, as the king had ordered." },
+      { when: "August · Waiting at anchor", setup: "You anchor off a port to wait for your army. But they aren't ready, and there's no deep harbour for your big ships.",
+        opts: [
+          { id: "a", t: "Anchor in the open and wait", s: "The army must be close", cost: 10, r: "You sit there, in the open, waiting." },
+          { id: "b", t: "Sail on to find shelter", s: "Somewhere safer", cost: 5, r: "you miss the army, but keep your fleet together." },
+          { id: "c", t: "Go home", s: "The plan's falling apart", cost: 0, r: "humiliating. But you get every ship home." } ],
+        truth: "The fleet anchored off a port in an exposed spot to wait for an army that wasn't ready." },
+      { when: "Midnight · Fire ships", setup: "Eight ships packed with burning tar and gunpowder are drifting towards you in the dark.",
+        opts: [
+          { id: "a", t: "Cut the anchor cables and scatter", s: "Get out of their way", cost: 15, r: "Chaos in the dark. Your formation is gone and your anchors are on the seabed." },
+          { id: "b", t: "Tow them away with small boats", s: "Hold your positions", cost: 5, r: "risky work, but the fleet holds together." },
+          { id: "c", t: "Sink them with gunfire", s: "Before they get close", cost: 10, r: "hard to hit in the dark." } ],
+        truth: "Ships cut their anchor cables to escape. None burned, but the fleet scattered and lost its formation." },
+      { when: "Next day · The battle", setup: "Your scattered ships are attacked at close range. The wind is pushing you north, away from your army.",
+        opts: [
+          { id: "a", t: "Go north round the islands", s: "The long way home", cost: 15, r: "Round the top, into the worst weather you've ever seen." },
+          { id: "b", t: "Turn and fight your way back south", s: "Through the enemy fleet", cost: 20, r: "you lose ships in the narrow Channel." },
+          { id: "c", t: "Shelter in a friendly port", s: "Repair and wait", cost: 5, r: "you're stuck, but afloat." } ],
+        truth: "With the wind against them, the fleet sailed north to go home the long way, round the top of the islands." },
+      { when: "Autumn · The storms", setup: "Off the coasts you've never charted, huge storms hit. Ships are short of water, and many lost their anchors in the fire-ship panic.",
+        opts: [
+          { id: "a", t: "Keep going, whatever the cost", s: "Get home", cost: 25, r: "Ship after ship is smashed on the rocks." },
+          { id: "b", t: "Head far out to sea, away from the coast", s: "Stay off the rocks", cost: 10, r: "a longer trip, with fewer wrecks." },
+          { id: "c", t: "Land and ask for help", s: "Shelter on shore", cost: 20, r: "the locals aren't friendly." } ],
+        truth: "Storms drove many ships onto rocky, unfamiliar coasts. Without anchors, many couldn't hold off the rocks." }
+    ],
+    identify: { options: ["The Spanish Armada (1588)", "The Battle of Trafalgar (1805)", "The Battle of Lepanto (1571)", "The Dutch raid on the Medway (1667)"],
+      clues: ["The fleet was sent to invade England.", "The queen on the throne of England was Elizabeth I."] },
+    bonus: { pre: "...the battle the day after the fire ships, off the Flemish coast, is known as the Battle of", post: ". Over.", answer: "Gravelines", accept: ["gravelines", "gravelinas"] },
+    ending: "The Spanish Armada of about 130 ships was broken up by English fire ships off Calais in August 1588. Around half the fleet never made it back to Spain."
+  },
+  {
+    id: "yeager1947", codename: "Mach One", brief: "Bit of a sore one. Mind your ribs.",
+    stake: { label: "Mission chance", start: 100, unit: "%", headline: "Mission chance held at {v}%." },
+    story: "You're a test pilot. Your job: fly a rocket plane faster than the speed of sound. Some engineers think planes will shake apart if they try. Nobody has done it and lived.",
+    steps: [
+      { when: "Two days before · The injury", setup: "You fall off a horse and break two ribs. If the doctors find out, someone else gets your flight.",
+        opts: [
+          { id: "a", t: "Tell nobody official", s: "Get a civilian doctor to tape you up", cost: 0, r: "Your secret's safe. Your ribs are not." },
+          { id: "b", t: "Tell your bosses", s: "Do it properly", cost: 30, r: "someone else flies, and gets the record." },
+          { id: "c", t: "Delay the flight", s: "Say the weather's bad", cost: 15, r: "the brass get impatient." } ],
+        truth: "The pilot had two ribs taped up by a local civilian doctor and kept the injury from the military." },
+      { when: "Launch day · The door", setup: "To get into the rocket plane, you climb down from a bomber in mid-air. With broken ribs, you can't pull the cockpit door shut.",
+        opts: [
+          { id: "a", t: "Tell your engineer friend", s: "Ask him to rig something up", cost: 0, r: "He saws off a broom handle. It's just long enough." },
+          { id: "b", t: "Grit your teeth and try", s: "Pain is temporary", cost: 20, r: "you can't do it. The flight's off." },
+          { id: "c", t: "Fly with it loosely shut", s: "It'll probably hold", cost: 40, r: "it doesn't." } ],
+        truth: "He told an engineer friend, who cut a short piece off a broom handle so he could lever the door shut." },
+      { when: "The drop", setup: "The bomber releases you at high altitude. You light the rocket engine.",
+        opts: [
+          { id: "a", t: "Fire the chambers one at a time", s: "Build up speed carefully", cost: 0, r: "Smooth, steady, climbing." },
+          { id: "b", t: "Fire everything at once", s: "Full power, now", cost: 25, r: "the plane lurches and you lose control." },
+          { id: "c", t: "Glide first and check everything", s: "Make sure all is well", cost: 10, r: "you lose too much height." } ],
+        truth: "He fired the rocket chambers in sequence and climbed steadily." },
+      { when: "Shaking", setup: "As you get close to the speed of sound, the plane starts to buffet. Your controls go strange. Earlier test flights were stopped here.",
+        opts: [
+          { id: "a", t: "Use the moving tail to steer", s: "A trick you tested on earlier flights", cost: 0, r: "The nose answers. You're back in control." },
+          { id: "b", t: "Back off the power", s: "Wait for it to settle", cost: 20, r: "no record today." },
+          { id: "c", t: "Push through on the normal controls", s: "Just hold on", cost: 35, r: "the controls stop working completely." } ],
+        truth: "The plane had an adjustable tail, and moving it gave the pilot control back when the normal controls got heavy near the speed of sound." },
+      { when: "The needle jumps", setup: "The speed needle jumps off the scale. The shaking suddenly goes smooth. The people on the ground hear a boom.",
+        opts: [
+          { id: "a", t: "Keep it quiet for now", s: "It's top secret", cost: 0, r: "The world doesn't find out for months." },
+          { id: "b", t: "Do it again, faster", s: "Push your luck", cost: 15, r: "you run out of fuel before you land." },
+          { id: "c", t: "Radio it in for everyone", s: "Shout about it", cost: 5, r: "the secret's out, and your bosses aren't happy." } ],
+        truth: "He became the first pilot confirmed to fly faster than sound in level flight. The military kept it secret for months." }
+    ],
+    identify: { options: ["Chuck Yeager breaking the sound barrier (1947)", "The first flight of Concorde (1969)", "Yuri Gagarin's first spaceflight (1961)", "The first jet flight (1939)"],
+      clues: ["It happened over a desert in California.", "The plane was the Bell X-1."] },
+    bonus: { pre: "...the pilot named his rocket plane after his wife:", post: ". Over.", answer: "Glamorous Glennis", accept: ["glamorous glennis", "glamorous glenis"] },
+    ending: "Chuck Yeager flew the Bell X-1 'Glamorous Glennis' faster than the speed of sound on 14 October 1947, with two broken ribs."
+  },
+  {
+    id: "greatescape1944", codename: "Three Tunnels", brief: "Bring a spoon. You'll be digging.",
+    stake: { label: "Escapers home free", start: 76, unit: "men", headline: "{v} of 76 escapers made it home." },
+    story: "You're an officer in a prisoner-of-war camp built on sandy soil, with microphones buried in the ground to hear tunnelling. You're planning the biggest escape ever attempted.",
+    steps: [
+      { when: "Spring · The plan", setup: "One tunnel can be found and lost. You could dig several at once.",
+        opts: [
+          { id: "a", t: "Dig three tunnels at once", s: "If one's found, there's still two", cost: 0, r: "Three tunnels, three nicknames, a lot of missing bed boards." },
+          { id: "b", t: "Dig one, fast", s: "All effort in one place", cost: 20, r: "the guards find it, and that's that." },
+          { id: "c", t: "Escape over the wire instead", s: "Quicker than digging", cost: 30, r: "the searchlights get you first." } ],
+        truth: "The prisoners dug three tunnels at the same time, each with its own nickname." },
+      { when: "Hiding the sand", setup: "Every metre dug means bright yellow sand that looks nothing like the grey topsoil. The guards are looking for it.",
+        opts: [
+          { id: "a", t: "Hide it in trouser bags", s: "Scatter it as you walk around", cost: 0, r: "Hundreds of men shuffling about, leaking sand." },
+          { id: "b", t: "Fill the empty tunnel", s: "Pack one tunnel with sand from another", cost: 5, r: "less sand to hide, but one less tunnel." },
+          { id: "c", t: "Bury it under the huts", s: "Out of sight", cost: 15, r: "the guards check under the huts." } ],
+        truth: "Men carried sand in bags hidden inside their trousers and scattered it as they walked around the camp. Later, they also packed sand into one of the unused tunnels." },
+      { when: "March · Going early", setup: "The tunnel is ready. Spring is weeks away. It's freezing and there's snow on the ground, but there are no moonlit nights coming soon.",
+        opts: [
+          { id: "a", t: "Go now", s: "The next dark night is a month away", cost: 25, r: "Out into the snow, in the dark." },
+          { id: "b", t: "Wait for summer", s: "Better weather on the run", cost: 0, r: "a long wait, but warm nights to walk in." },
+          { id: "c", t: "Send only a few", s: "The best German speakers", cost: 10, r: "fewer chances, better odds each." } ],
+        truth: "They went on a moonless night in late March, with snow on the ground and freezing weather." },
+      { when: "Night · The tunnel's short", setup: "The first man pops his head up. The tunnel ends short of the trees, in the open, close to a guard tower.",
+        opts: [
+          { id: "a", t: "Carry on anyway", s: "Use a rope signal to time each man", cost: 25, r: "Slow, nervy, and it goes on for hours." },
+          { id: "b", t: "Stop and dig further", s: "Come back another night", cost: 5, r: "you lose the dark night, but the tunnel stays secret." },
+          { id: "c", t: "Send everyone at once", s: "A mass breakout", cost: 30, r: "the guard tower sees everyone." } ],
+        truth: "The tunnel came up short of the woods. They carried on, using a rope to signal each man when it was safe to go, which slowed the escape badly." },
+      { when: "Out · On the run", setup: "You're out, in the snow, in enemy country. Trains are watched. Roads are watched.",
+        opts: [
+          { id: "a", t: "Spread out in all directions", s: "Trains, roads, on foot", cost: 23, r: "Most are caught within days." },
+          { id: "b", t: "Stay hidden in the woods for a week", s: "Let the search die down", cost: 15, r: "the cold gets you first." },
+          { id: "c", t: "Head for the nearest neutral border", s: "All of you, same route", cost: 25, r: "they just watch that one route." } ],
+        truth: "76 men got out. 73 were recaptured, and 50 of them were executed on Hitler's orders. Only three made it home." }
+    ],
+    identify: { options: ["The Great Escape from Stalag Luft III (1944)", "The Colditz glider plan (1945)", "The Wooden Horse escape (1943)", "The Libby Prison escape (1864)"],
+      clues: ["It was later made into a famous film with a motorbike chase.", "The camp was called Stalag Luft III."] },
+    bonus: { pre: "...the three tunnels were nicknamed Tom, Dick and", post: ". Over.", answer: "Harry", accept: ["harry"] },
+    ending: "76 men escaped from Stalag Luft III through the tunnel 'Harry' on 24–25 March 1944. 73 were recaptured and 50 were executed. Only three reached freedom."
+  }
 );
