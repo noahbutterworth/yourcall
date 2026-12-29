@@ -552,8 +552,8 @@ const SUPABASE_KEY = "sb_publishable_vjhzrkaOFQixD0knH5RNhg_vcUKjk7b"; // public
 const START_DATE = "2026-12-28"; // Day 1
 // Switchboard Pass (Polar). Paste the checkout link and organisation ID from your Polar dashboard. Both are public values.
 // In Polar, set the product's success URL to: <your site>/?checkout_id={CHECKOUT_ID}
-const POLAR_CHECKOUT_URL = "";
-const POLAR_ORG_ID = "";
+const POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_XR2oW70DMRgFcnA4E4BOMJVqrORPgfyclyH8S2Oc0z7";
+const POLAR_ORG_ID = "215c427a-c221-4668-97e7-bbc95f1f81bb";
 const PASS_PRICE = "£2.99";
 const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
@@ -1295,7 +1295,7 @@ async function restoreKey(e) {
   try {
     const r = await fetch("https://api.polar.sh/v1/customer-portal/license-keys/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, organization_id: POLAR_ORG_ID }) });
     const data = await r.json().catch(() => ({}));
-    if (r.ok && data && (data.status === "granted" || data.id)) {
+    if (r.ok && data && data.status === "granted") {
       store.set("yc-pass", { via: "key", key, at: Date.now() }); Sound.hit(); toast("Pass restored. Welcome back."); showArchive();
     } else { Sound.miss(); note.textContent = "That key didn't work. Check it against your email and try again."; }
   } catch (err) { note.textContent = "Couldn't reach the switchboard. Check your connection and try again."; }
