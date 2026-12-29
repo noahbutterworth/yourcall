@@ -281,8 +281,18 @@
   .statgrid b { display:block; font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); }
   .statgrid span { font-size:12px; color:var(--muted); }
   .archtag { display:inline-block; margin-bottom:6px; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--amber); padding:2px 7px; border-radius:3px; }
+  .switchboard { width:100%; max-width:300px; margin:0 auto; border:1px solid #2B3550; border-radius:14px; background:linear-gradient(180deg, #121A2B, #0D1322); padding:6px 14px; box-shadow:0 14px 40px rgba(0,0,0,.4); }
+  .sbrow { display:flex; align-items:center; gap:12px; padding:11px 0; font-family:'Share Tech Mono', monospace; font-size:15px; letter-spacing:1.5px; color:var(--muted); }
+  .sbrow + .sbrow { border-top:1px solid var(--line); }
+  .sbstat { margin-left:auto; }
+  .lamp { width:12px; height:12px; border-radius:6px; background:#3A1714; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); }
+  .lamp.on { background:#FF4A3D; box-shadow:0 0 12px #FF4A3D, 0 0 28px rgba(255,74,61,.6); animation:blinkLamp .6s steps(2) infinite; }
+  .sbrow:first-child { color:var(--text); }
+  .sbrow:first-child .sbstat { color:#FF6A5F; text-shadow:0 0 10px rgba(255,74,61,.6); }
+  @keyframes blinkLamp { 50% { opacity:.25; } }
+  #connect { cursor:pointer; }
   [hidden] { display:none !important; }
-  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
 </head>
 <body>
@@ -295,6 +305,19 @@
       <button type="button" class="pill icon" id="snd" aria-label="Turn sound off"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 7h3l4-3v12l-4-3H3z" fill="currentColor"/><path class="waves" d="M13 7c1.2 1.6 1.2 4.4 0 6M15.5 5c2.4 3 2.4 7 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
     </div>
   </div>
+
+  <!-- Tap to connect: browsers only allow sound after a tap, so this gets the ring heard -->
+  <section id="connect" class="sec ringsec" hidden>
+    <div class="switchboard">
+      <div class="sbrow"><span class="lamp on"></span><span>LINE 1</span><span class="sbstat">INCOMING</span></div>
+      <div class="sbrow"><span class="lamp"></span><span>LINE 2</span><span class="sbstat">—</span></div>
+      <div class="sbrow"><span class="lamp"></span><span>LINE 3</span><span class="sbstat">—</span></div>
+    </div>
+    <div class="caller" style="margin-top:18px">You've got a call.</div>
+    <div class="muted" id="connectSub">Case file No. 001</div>
+    <button type="button" class="btn" id="connectBtn" style="margin-top:22px">Put it through</button>
+    <div class="muted" style="margin-top:4px">Sound on. It's a phone call.</div>
+  </section>
 
   <!-- Incoming call -->
   <section id="ring" class="sec ringsec" hidden>
@@ -732,7 +755,7 @@ let P = store.get(SAVE_KEY, null);
 if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
 function save() { store.set(SAVE_KEY, P); }
 
-function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
 function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : v.toLocaleString() + " / " + C.stake.start.toLocaleString(); }
 const HIST_STAKE = C.stake.start - C.steps.reduce((s, st) => s + st.opts[0].cost, 0);
 function lc(t) { return t && t.length > 1 && t[1] === t[1].toLowerCase() && t[0] !== "I" ? t[0].toLowerCase() + t.slice(1) : t; }
@@ -757,6 +780,11 @@ function updatePill() {
 }
 
 // ===== SCREENS =====
+function showConnect() {
+  $("connectSub").textContent = "Case file No. " + String(number).padStart(3, "0");
+  show("connect");
+}
+function connect() { Sound.unlock(); Sound.click(); showRing(); }
 function showRing() {
   $("ringSub").textContent = "Case file No. " + String(number).padStart(3, "0") + " · Caller withheld";
   setMood("ringBell", "ringing"); $("ringBell").querySelector("img").classList.add("ringing");
@@ -1291,8 +1319,8 @@ function showStats() {
   show("statsPanel");
 }
 let backTo = null;
-function openPanel(fn) { const cur = ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final"].find((id) => !$(id).hidden); if (cur) backTo = cur; if (cur === "decide") return; fn(); }
-function goBack() { Sound.click(); if (backTo === "ring") { showRing(); } else if (backTo && $(backTo)) { show(backTo); } else showRing(); }
+function openPanel(fn) { const cur = ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final"].find((id) => !$(id).hidden); if (cur) backTo = cur; if (cur === "decide") return; fn(); }
+function goBack() { Sound.click(); if (backTo === "ring" || backTo === "connect") { showConnect(); } else if (backTo && $(backTo)) { show(backTo); } else showRing(); }
 
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 2400); }
 
@@ -1308,6 +1336,7 @@ $("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL) { Sound.cl
 $("keyForm").addEventListener("submit", restoreKey);
 $("toArchive").addEventListener("click", () => { Sound.click(); if (ARCH) location.href = location.pathname; else showArchive(); });
 $("answer").addEventListener("click", answer);
+$("connect").addEventListener("click", connect);
 $("skipRing").addEventListener("click", () => { Sound.ringStop(); Sound.click(); showIntro(); });
 $("decline").addEventListener("click", decline);
 $("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(briefTimer); if (talkJob) talkJob.finish(true); showIntro(); });
@@ -1343,7 +1372,7 @@ else if (n >= 5) showIdentify();
 else if (P.started[n]) showDecision(n);
 else if (n > 0) showAfter(n - 1, false);
 else if (ARCH) showIntro();
-else showRing();
+else showConnect();
 if (QS.has("play") && !ARCH) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
 if (ARCH && !hasPass()) { setTimeout(showUnlock, 50); }
 
