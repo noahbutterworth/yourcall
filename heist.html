@@ -460,6 +460,29 @@
   #decide .choice { min-height:58px; padding:8px 14px; gap:12px; }
   @media (max-height:640px) { #decide .story { font-size:15px; } #decide .choice { min-height:52px; } #decide .file .tag { display:none; } }
   @media (prefers-reduced-motion: reduce) { #flash.go, .plus.on, #intro.sealed .wax { animation:none; } .plus.on { opacity:1; } #flash { display:none; } }
+
+  /* feedback round 2: final screen */
+  #final .sq { color:#fff; font-family:'Courier Prime', monospace; font-weight:700; font-size:17px; height:44px; }
+  #final .sq.hit { background:linear-gradient(180deg,#3FB566,#2C8F4D); box-shadow:0 0 10px rgba(80,210,120,.35); }
+  #final .sq.miss { background:linear-gradient(180deg,#D2493B,#A8342A); box-shadow:0 0 10px rgba(230,80,60,.3); }
+  #final .sq.out { font-size:20px; }
+  .btn.ghost { background:transparent; border:1px solid var(--line, #4A3125); color:var(--text); box-shadow:none; }
+  .rv { padding:12px 0; border-top:1px dashed rgba(60,40,20,.3); }
+  .rv:first-child { border-top:0; padding-top:4px; }
+  .rvhead { font-family:'Courier Prime', monospace; font-weight:700; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#8A2A1E; }
+  .rv.hit .rvhead { color:#2C7A45; }
+  .rvq { margin:6px 0 8px; font-size:15px; line-height:1.45; }
+  .rvline { font-size:14px; font-weight:600; margin:2px 0; }
+  .rvline.you { color:#8A2A1E; } .rvline.real { color:#2C7A45; }
+  .rvtruth { margin:6px 0 0; font-size:13.5px; line-height:1.45; opacity:.8; }
+  .ladder { display:flex; flex-direction:column; gap:4px; margin-top:14px; }
+  .rung { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:10px; padding:7px 10px; border-radius:6px; border:1px solid transparent; font-size:14px; }
+  .rung .ricon { font-size:18px; text-align:center; }
+  .rung .rpts { font-family:'Courier Prime', monospace; font-size:12px; color:var(--muted); }
+  .rung.locked { opacity:.45; }
+  .rung.done .rname { color:var(--muted); } .rung.done .rpts { color:var(--green, #7BD389); }
+  .rung.now { border-color:var(--amber); background:rgba(255,186,70,.08); box-shadow:0 0 12px rgba(255,186,70,.18); }
+  .rung.now .rname { color:var(--amber); font-weight:700; } .rung.now .rpts { color:var(--amber); }
 </style>
 </head>
 <body class="heist">
@@ -533,7 +556,7 @@
       <p>Guess what the real crew did. That's the game.</p>
       <div class="tally">
         <div><span>Each call you match</span><b>100</b></div>
-        <div><span>Answering quickly</span><b>up to 30</b></div>
+        <div><span>Answering quickly</span><b>up to 40</b></div>
         <div><span>What you keep at the end</span><b>up to 200</b></div>
         <div><span>Keeping more than the crew did</span><b>150</b></div>
         <div><span>Naming the job</span><b>150</b></div>
@@ -678,7 +701,7 @@
     <div>
       <div class="label" id="finalLabel"></div>
       <h1 class="big" id="headline"></h1>
-      <div class="muted" id="subline" style="margin-top:6px;font-size:15px"></div>
+      <div class="muted" id="subline" hidden></div>
     </div>
     <div class="say"><div class="sbell" data-bell="neutral" id="finalBell"></div><div class="bubble" id="finalSay"></div></div>
     <div class="grid5" id="grid5"></div>
@@ -699,16 +722,13 @@
       <h2 id="reveal"></h2>
       <p id="ending"></p>
     </div>
-    <div class="card">
-      <div class="label" style="margin-bottom:10px">Your calls</div>
-      <div class="recap" id="recap"></div>
-    </div>
+    <button type="button" class="btn ghost" id="reviewBtn">Review your answers</button>
     <div class="card">
       <div class="label">Your rank</div>
       <div class="rankrow" style="margin-top:6px"><span class="rankname" id="rank"></span><span class="muted" id="career"></span></div>
       <div class="mtrack" style="margin-top:10px"><div class="mfill" id="rankFill" style="background:var(--amber)"></div></div>
       <div class="muted" id="rankNext" style="margin-top:8px"></div>
-      <div class="seals" id="seals"></div>
+      <div class="ladder" id="ladder"></div>
       <div class="muted" id="sealNote" style="margin-top:10px"></div>
     </div>
     <div>
@@ -733,6 +753,14 @@
     <button type="button" class="btn" id="howtoOk">Got it</button>
   </div>
 </div>
+<div class="howto" id="review" hidden role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+  <div class="memo howtocard">
+    <button type="button" class="howtox" id="reviewX" aria-label="Close">&times;</button>
+    <div class="memohead" id="reviewTitle">Your answers</div>
+    <div id="reviewBody"></div>
+    <button type="button" class="btn" id="reviewOk">Done</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -754,9 +782,9 @@ const POLAR_ORG_ID = "215c427a-c221-4668-97e7-bbc95f1f81bb";
 const PASS_PRICE = "£2.99";
 const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
-const RANKS = SPY ? [[0, "Asset"], [800, "Courier"], [2000, "Field Agent"], [4000, "Case Officer"], [7500, "Station Chief"], [12000, "Spymaster"], [20000, "Legend"]]
-  : HEIST ? [[0, "Lookout"], [800, "Driver"], [2000, "Inside Man"], [4000, "Safecracker"], [7500, "Fixer"], [12000, "Mastermind"], [20000, "Legend"]]
-  : [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
+const RANKS = SPY ? [[0, "Asset", "📎"], [800, "Courier", "✉️"], [2000, "Field Agent", "🕶️"], [4000, "Case Officer", "🗂️"], [7500, "Station Chief", "📡"], [12000, "Spymaster", "♟️"], [20000, "Legend", "🎩"]]
+  : HEIST ? [[0, "Lookout", "🔦"], [800, "Driver", "🚗"], [2000, "Inside Man", "🪪"], [4000, "Safecracker", "🔐"], [7500, "Fixer", "📞"], [12000, "Mastermind", "🧠"], [20000, "Legend", "💎"]]
+  : [[0, "Bystander", "👀"], [800, "Witness", "📜"], [2000, "Adviser", "🗺️"], [4000, "Strategist", "♟️"], [7500, "Commander", "⚔️"], [12000, "Statesman", "🏛️"], [20000, "History Maker", "👑"]];
 // Words that change between History and Heists
 const W = SPY ? { real: "the real spies", Real: "The real spies", tag: "REAL SPIES", matched: "MATCHED THE SPIES", beat: "OUTSPIED THEM", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real spies: ",
     beatBy: "You beat the real spies by ", exact: "Exactly what the real spies managed.", worse: "Worse than the real spies, but not by much.", much: "The real spies did better. Thank God you weren't in the field.", none: "Blown. Every last bit of it.",
@@ -1274,6 +1302,21 @@ async function showAfter(i, fresh) {
   }
 }
 
+function buildReview() {
+  const box = $("reviewBody"); box.textContent = "";
+  C.steps.forEach((st, i) => {
+    const p = P.picks[i], hit = p === "a", item = el("div", "rv " + (hit ? "hit" : "miss"));
+    item.appendChild(el("div", "rvhead", "Call " + (i + 1) + (st.when ? " · " + st.when : "") + (hit ? "  ✓ Matched" : p === "t" ? "  ⏱ Ran out of time" : "  ✗ Missed")));
+    item.appendChild(el("p", "rvq", st.setup));
+    if (!hit) item.appendChild(el("div", "rvline you", "You: " + (p === "t" ? "no answer" : optById(st, p).t)));
+    item.appendChild(el("div", "rvline real", W.Real + ": " + optById(st, "a").t));
+    item.appendChild(el("p", "rvtruth", st.truth));
+    box.appendChild(item);
+  });
+}
+function showReview() { Sound.click(); $("review").hidden = false; $("reviewX").focus(); }
+function hideReview() { $("review").hidden = true; }
+
 function flash(kind) {
   const f = $("flash"); f.className = ""; void f.offsetWidth; f.className = kind + " go";
 }
@@ -1406,12 +1449,12 @@ function submitBonus(e) {
 function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
 
 // The most a single case can score before the streak multiplier: 5 matches, full speed, everything kept, beat history, named with no clues, crossed line first try.
-const MAX_BASE = 500 + 150 + 200 + 150 + 150 + 300;
+const MAX_BASE = 500 + 200 + 200 + 150 + 150 + 300;
 const GRADES = [[0.85, "Legendary call"], [0.65, "Sharp call"], [0.45, "Solid call"], [0.25, "Shaky call"], [0, "Rough day"]];
 function scoreBreakdown(prevStreak) {
   const matched = P.picks.filter((x) => x === "a").length;
   // Matching what really happened is the main score. Beating history is a bonus that only pays when they got it wrong.
-  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(30 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
+  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(40 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
   const survive = Math.round(200 * P.stake / C.stake.start);
   const beat = P.stake > HIST_STAKE ? 150 : 0;
   const idOK = P.guess === C.identify.options[0];
@@ -1444,11 +1487,11 @@ async function showFinal(fresh) {
   $("finalLabel").textContent = (ARCH ? "Archive, " : "") + "Case file #" + number + ": " + C.codename;
   $("headline").textContent = "You matched " + S.matched + " of 5 calls.";
   const vsHist = P.stake - HIST_STAKE;
-  $("subline").textContent = C.stake.headline.replace("{v}", C.stake.unit === "money" ? money(P.stake) : P.stake.toLocaleString()) + " " +
-    (vsHist > 0 ? W.beatBy + fmtAmt(vsHist) + ". They could've done with you." : vsHist === 0 ? W.exact : f >= 0.75 ? W.worse : f > 0 ? W.much : W.none);
+  const quip = vsHist > 0 ? W.beatBy.trim() + ". They could've done with you." : vsHist === 0 ? W.exact : f >= 0.75 ? W.worse : f > 0 ? W.much : W.none;
+  $("subline").textContent = "";
 
   const g = $("grid5"); g.textContent = "";
-  P.picks.forEach((p, i) => g.appendChild(el("div", "sq" + (p === "a" ? " hit" : ""), p === "t" ? "!" : String(i + 1))));
+  P.picks.forEach((p, i) => { const s = el("div", "sq " + (p === "a" ? "hit" : p === "t" ? "miss out" : "miss"), p === "t" ? "⏱" : String(i + 1)); s.title = p === "a" ? "Matched" : p === "t" ? "Ran out of time" : "Missed"; g.appendChild(s); });
 
   const stats = $("stats"); stats.textContent = "";
   const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
@@ -1472,25 +1515,26 @@ async function showFinal(fresh) {
   if (fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(count); else tot.textContent = S.total.toLocaleString();
   const tier = P.stake >= HIST_STAKE ? (S.matched === 5 ? 4 : 3) : f >= 0.75 ? 3 : f >= 0.4 ? 2 : f > 0 ? 1 : 0;
   const verdict = LINES.final[tier], idLine = P.guess ? (S.idOK ? line(LINES.idRight, C.id) : line(LINES.idWrong, C.id)) : "";
-  const finalText = (idLine ? idLine + " " : "") + verdict[0];
+  const finalText = quip;
   if (fresh) { setTimeout(() => Sound.finale(tier >= 3 ? 2 : tier >= 2 ? 1 : 0), 250); setTimeout(() => { say("finalBell", "finalSay", finalText, verdict[1]); hop("finalBell"); }, 700); $("finalSay").textContent = ""; setMood("finalBell", verdict[1]); }
   else { $("finalSay").textContent = finalText; setMood("finalBell", verdict[1]); }
 
   $("reveal").textContent = C.identify.options[0];
   $("ending").textContent = C.ending;
 
-  const r = $("recap"); r.textContent = "";
-  C.steps.forEach((st, i) => {
-    const p = P.picks[i], hit = p === "a", line = el("div");
-    line.appendChild(el("b", null, (i + 1) + ". " + (hit ? "Matched: " : p === "t" ? "Froze: " : "Missed: ")));
-    const real = optById(st, "a").t;
-    line.appendChild(document.createTextNode(hit ? real : p === "t" ? "ran out of time (" + W.recap + real + ")" : optById(st, p).t + " (" + W.recap + real + ")"));
-    r.appendChild(line);
-  });
+  buildReview();
 
   // rank
   const ri = rankFor(career.points), nextR = RANKS[ri + 1];
-  $("rank").textContent = RANKS[ri][1];
+  $("rank").textContent = RANKS[ri][2] + " " + RANKS[ri][1];
+  const lad = $("ladder"); lad.textContent = "";
+  RANKS.slice().reverse().forEach((r) => {
+    const k = RANKS.indexOf(r), row = el("div", "rung" + (k < ri ? " done" : k === ri ? " now" : " locked"));
+    row.appendChild(el("span", "ricon", r[2]));
+    row.appendChild(el("span", "rname", r[1]));
+    row.appendChild(el("span", "rpts", k === ri ? "You're here" : k < ri ? "✓" : r[0].toLocaleString() + " pts"));
+    lad.appendChild(row);
+  });
   $("career").textContent = career.points.toLocaleString() + " pts";
   if (nextR) {
     const lo = RANKS[ri][0];
@@ -1501,15 +1545,8 @@ async function showFinal(fresh) {
 
   // seals
   const playedIds = {}; Object.keys(hist).forEach((k) => { playedIds[hist[k].case] = true; });
-  const seals = $("seals"); seals.textContent = "";
-  let gold = 0;
-  CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).forEach((cs, k) => {
-    const has = career.seals[cs.id]; if (has) gold++;
-    const s = el("div", "s2" + (has ? " gold" : playedIds[cs.id] ? " played" : ""), has ? "★" : playedIds[cs.id] ? "#" + (k + 1) : "?");
-    s.title = playedIds[cs.id] ? cs.codename : "Not opened yet";
-    seals.appendChild(s);
-  });
-  $("sealNote").textContent = "Gold seals: " + gold + " of " + Math.min(CASES.length, dayIndex + 1) + ". " + W.sealHow;
+  const gold = CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).filter((cs) => career.seals[cs.id]).length;
+  $("sealNote").textContent = "★ Gold seals: " + gold + ". " + W.sealHow;
 
   renderWeek(hist);
   startCountdown();
@@ -1644,7 +1681,11 @@ $("howtoHome").addEventListener("click", () => { Sound.click(); showHowTo(); });
 $("howtoX").addEventListener("click", () => { Sound.click(); hideHowTo(); });
 $("howtoOk").addEventListener("click", () => { Sound.click(); hideHowTo(); });
 $("howto").addEventListener("click", (e) => { if (e.target === $("howto")) hideHowTo(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("howto").hidden) hideHowTo(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("howto").hidden) hideHowTo(); if (e.key === "Escape" && !$("review").hidden) hideReview(); });
+$("reviewBtn").addEventListener("click", showReview);
+$("reviewX").addEventListener("click", hideReview);
+$("reviewOk").addEventListener("click", hideReview);
+$("review").addEventListener("click", (e) => { if (e.target === $("review")) hideReview(); });
 $("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").classList.toggle("off", !on); $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
 $("archBtn").addEventListener("click", () => { Sound.click(); openPanel(showArchive); });
 $("statsBtn").addEventListener("click", () => { Sound.click(); openPanel(showStats); });
@@ -1683,7 +1724,7 @@ function showShareBox(full) {
 $("share").addEventListener("click", async () => {
   Sound.click();
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
-  const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
+  const squares = P.picks.map((p) => (p === "a" ? "🟩" : p === "t" ? "⏱️" : "🟥")).join("");
   const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched + (P.stake > HIST_STAKE ? ". " + W.shareBeat + "." : ""),
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + (S.mult > 1 ? " (×" + S.mult + " streak = " + S.total.toLocaleString() + ")" : "") + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
