@@ -399,6 +399,7 @@
   body.spies .meter, body.spies .card, body.spies .bars, body.spies .callbar, body.spies .radio, body.spies .switchboard, body.spies .statgrid, body.spies .rule, body.spies .toast { border-color:#22384D; background:linear-gradient(180deg, #11202E, #0C1824); box-shadow:inset 0 1px 0 rgba(200,230,255,.05), 0 3px 0 #04080C, 0 10px 24px rgba(0,0,0,.4); }
   body.heist .meter, body.heist .card, body.heist .bars, body.heist .callbar, body.heist .radio, body.heist .switchboard, body.heist .statgrid, body.heist .rule, body.heist .toast { border-color:#3A2333; background:linear-gradient(180deg, #1E1219, #170E14); box-shadow:inset 0 1px 0 rgba(255,200,230,.05), 0 3px 0 #070407, 0 10px 24px rgba(0,0,0,.4); }
   .spytag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#5CC8FF; text-shadow:0 0 6px rgba(92,200,255,.9), 0 0 14px rgba(92,200,255,.5); }
+  .sharebox { margin-top:12px; text-align:left; } .sharebox textarea { width:100%; margin:8px 0 6px; padding:10px; font:14px/1.45 'Courier Prime', monospace; color:inherit; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:6px; resize:none; }
   [hidden] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .pop, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
@@ -1539,6 +1540,17 @@ $("bonusDone").addEventListener("click", () => { Sound.click(); showFinal(true);
 document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) { Sound.ringStop(); Sound.ringStart(ringBeat); } }, { once: true });
 $("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else incoming(i, () => showDecision(i)); });
 $("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
+function showShareBox(full) {
+  let box = $("shareBox");
+  if (!box) {
+    box = el("div", "card sharebox"); box.id = "shareBox";
+    box.appendChild(el("div", "label", "Copy your result"));
+    const ta = document.createElement("textarea"); ta.id = "shareText"; ta.readOnly = true; ta.rows = 6; box.appendChild(ta);
+    box.appendChild(el("div", "muted", "Press and hold the text, then choose Copy."));
+    $("share").insertAdjacentElement("afterend", box);
+  }
+  const ta = $("shareText"); ta.value = full; box.hidden = false; ta.focus(); ta.select();
+}
 $("share").addEventListener("click", async () => {
   Sound.click();
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
@@ -1547,8 +1559,22 @@ $("share").addEventListener("click", async () => {
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.total.toLocaleString() + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = W.url;
-  try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { return; }
-  try { await navigator.clipboard.writeText(text + "\n" + url); toast("Copied. Paste it anywhere."); } catch (e) { toast("Couldn't copy on this browser."); }
+  const full = text + "\n" + url;
+  // 1. The phone's share sheet. If the player just closes it, stop. Any other failure falls through.
+  if (navigator.share) {
+    try { await navigator.share({ text: full }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  // 2. Copy to the clipboard, the modern way then the old way.
+  try { await navigator.clipboard.writeText(full); toast("Copied. Paste it anywhere."); return; } catch (e) {}
+  try {
+    const ta = document.createElement("textarea"); ta.value = full; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, full.length);
+    const ok = document.execCommand("copy"); ta.remove();
+    if (ok) { toast("Copied. Paste it anywhere."); return; }
+  } catch (e) {}
+  // 3. Nothing else worked: show the result so it can be copied by hand.
+  showShareBox(full);
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("decide").hidden && P.started[P.picks.length]) runTimer(P.picks.length); });
 
