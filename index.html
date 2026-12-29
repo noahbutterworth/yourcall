@@ -7,7 +7,7 @@
 <meta name="description" content="A classified moment from history every day. Five calls, twenty seconds each. Keep everyone alive, match what really happened, then name the event.">
 <meta property="og:title" content="Your Call: would you have survived?">
 <meta property="og:description" content="Five real decisions from history. Twenty seconds each. How rare is your path?">
-<meta name="theme-color" content="#0B0F1A">
+<meta name="theme-color" content="#1A0F0B">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playyourcall.com/">
 <link rel="canonical" href="https://playyourcall.com/">
@@ -18,38 +18,38 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
           --paper:#EFE6D2; --ink:#2A2418; --inkSoft:#5A4E3A; --stamp:#B5401F; --green:#7BD389; }
   * { box-sizing:border-box; }
-  body { margin:0; color:var(--text); font-family:'IBM Plex Sans', system-ui, sans-serif; background-color:var(--bg);
+  body { margin:0; color:var(--text); font-family:'Libre Franklin', system-ui, sans-serif; background-color:var(--bg);
          background-image: radial-gradient(ellipse at 50% -10%, rgba(255,178,63,.16), transparent 55%),
            linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
          background-size:100% 100%, 28px 28px, 28px 28px; min-height:100vh; }
   .wrap { max-width:430px; margin:0 auto; min-height:100vh; padding:22px 18px 28px; display:flex; flex-direction:column; gap:18px; }
   .sec { display:flex; flex-direction:column; flex:1; gap:16px; }
   .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .brand { display:flex; align-items:center; gap:9px; font-family:'Archivo', sans-serif; font-weight:700; font-size:20px; }
+  .brand { display:flex; align-items:center; gap:9px; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:20px; }
   .q { width:32px; height:32px; border-radius:16px; background:var(--card); color:var(--amber); display:flex; align-items:center; justify-content:center; box-shadow:0 0 18px rgba(255,178,63,.35); font-size:18px; }
   .pills { display:flex; gap:6px; }
-  .pill { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; background:transparent; }
+  .pill { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; background:transparent; }
   button.pill { cursor:pointer; color:var(--muted); border-color:var(--line); }
   .muted { color:var(--muted); font-size:13px; }
   .file { position:relative; background:var(--paper); color:var(--ink); border-radius:6px 6px 14px 14px; padding:22px 20px 20px; box-shadow:0 14px 40px rgba(0,0,0,.45); transform:rotate(-.6deg); margin-top:12px; }
   .file::before { content:""; position:absolute; top:-12px; left:22px; width:190px; height:16px; background:var(--paper); border-radius:6px 6px 0 0; }
-  .file .tab { position:absolute; top:-10px; left:30px; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; color:var(--inkSoft); letter-spacing:1px; }
-  .tag { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--stamp); text-transform:uppercase; }
-  .file h1 { margin:6px 0 12px; font-family:'Archivo', sans-serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
+  .file .tab { position:absolute; top:-10px; left:30px; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; color:var(--inkSoft); letter-spacing:1px; }
+  .tag { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--stamp); text-transform:uppercase; }
+  .file h1 { margin:6px 0 12px; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
   .story { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:15px; line-height:1.6; color:var(--ink); }
   .redact { background:var(--ink); color:var(--ink); border-radius:2px; padding:0 4px; user-select:none; }
-  .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:58px; height:58px; border-radius:29px; border:2px solid var(--stamp); color:var(--stamp); font-family:'IBM Plex Mono', monospace; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.85; }
-  .ask { margin:2px 0 0; font-family:'Archivo', sans-serif; font-size:20px; font-weight:700; }
+  .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:58px; height:58px; border-radius:29px; border:2px solid var(--stamp); color:var(--stamp); font-family:'Courier Prime', monospace; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.85; }
+  .ask { margin:2px 0 0; font-family:'Alfa Slab One', Georgia, serif; font-size:20px; font-weight:700; }
   .rules { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .rule { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--soft); }
-  .rule b { display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:3px; }
+  .rule b { display:block; font-family:'Courier Prime', monospace; font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:3px; }
   .meter { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
-  .meter .row { display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+  .meter .row { display:flex; justify-content:space-between; font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
   .meter .row span:last-child { color:var(--text); }
   .mtrack { height:8px; border-radius:4px; background:var(--chip); overflow:hidden; }
   .mfill { height:8px; background:var(--green); transition:width .7s ease, background .4s; }
@@ -57,59 +57,59 @@
   .timer { display:flex; align-items:center; gap:10px; }
   .ttrack { flex:1; height:6px; border-radius:3px; background:var(--chip); overflow:hidden; }
   .tfill { height:6px; background:var(--amber); width:100%; transition:width .1s linear; }
-  .tnum { font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:14px; width:34px; text-align:right; color:var(--amber); }
+  .tnum { font-family:'Courier Prime', monospace; font-weight:600; font-size:14px; width:34px; text-align:right; color:var(--amber); }
   .timer.low .tfill { background:var(--red); } .timer.low .tnum { color:var(--red); animation:pulse .5s ease infinite alternate; }
   @keyframes pulse { to { opacity:.4; } }
   .choices { display:flex; flex-direction:column; gap:10px; }
   .choice { display:flex; gap:14px; align-items:center; text-align:left; min-height:74px; padding:12px 16px; border-radius:16px; border:2px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; font:inherit; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
   .choice:hover, .choice:focus-visible { border-color:var(--amber); outline:none; transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,178,63,.15); }
   .choice.slim { min-height:56px; }
-  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'Archivo', sans-serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
   .ctitle { display:block; font-weight:600; font-size:16px; }
   .csub { display:block; font-size:13px; color:var(--muted); margin-top:3px; line-height:1.4; }
-  .label { font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--amber); text-transform:uppercase; }
-  h1.big { margin:6px 0 0; font-family:'Archivo', sans-serif; font-weight:700; font-size:28px; line-height:1.12; }
-  .stamp { display:inline-block; margin-top:12px; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
+  .label { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--amber); text-transform:uppercase; }
+  h1.big { margin:6px 0 0; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:28px; line-height:1.12; }
+  .stamp { display:inline-block; margin-top:12px; font-family:'Courier Prime', monospace; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
   .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); }
   @keyframes stamp { from { transform:rotate(-6deg) scale(2.2); opacity:0; } to { transform:rotate(-6deg) scale(1); opacity:1; } }
   .loss { font-size:15px; line-height:1.5; color:var(--soft); }
-  .loss b { color:var(--red); font-family:'IBM Plex Mono', monospace; }
+  .loss b { color:var(--red); font-family:'Courier Prime', monospace; }
   .loss b.ok { color:var(--green); }
   .bars { display:flex; flex-direction:column; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
   .barrow { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; gap:10px; }
-  .barrow span:last-child { font-family:'IBM Plex Mono', monospace; font-weight:600; }
+  .barrow span:last-child { font-family:'Courier Prime', monospace; font-weight:600; }
   .track { height:10px; border-radius:5px; background:var(--chip); overflow:hidden; }
   .fill { height:10px; border-radius:5px; background:var(--bar); width:0; transition:width .8s ease; }
   .mine .barrow { color:var(--amber); font-weight:600; } .mine .fill { background:var(--amber); }
-  .hist { font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:1px; color:var(--green); margin-left:6px; }
+  .hist { font-family:'Courier Prime', monospace; font-size:10px; letter-spacing:1px; color:var(--green); margin-left:6px; }
   .truth { position:relative; background:var(--paper); color:var(--ink); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.35); transform:rotate(.4deg); }
   .truth .tag { margin-bottom:8px; }
   .truth p { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:14.5px; line-height:1.6; color:var(--ink); }
-  .truth h2 { margin:0 0 8px; font-family:'Archivo', sans-serif; font-size:21px; color:var(--ink); }
+  .truth h2 { margin:0 0 8px; font-family:'Alfa Slab One', Georgia, serif; font-size:21px; color:var(--ink); }
   .clues { display:flex; flex-direction:column; gap:8px; }
   .clue { background:var(--chip); border-left:3px solid var(--amber); border-radius:8px; padding:10px 12px; font-family:'Special Elite', monospace; font-size:14px; color:var(--soft); }
   .dots { display:flex; gap:6px; }
   .dot { flex:1; height:6px; border-radius:3px; background:var(--line); }
   .dot.hit { background:var(--amber); } .dot.miss { background:var(--bar); } .dot.now { background:var(--text); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
-  .pts { font-family:'Archivo', sans-serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
+  .pts { font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
   .stats { display:flex; flex-direction:column; gap:9px; }
   .stat { display:flex; justify-content:space-between; font-size:14px; color:var(--soft); gap:10px; }
-  .stat span:last-child { font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--text); white-space:nowrap; }
+  .stat span:last-child { font-family:'Courier Prime', monospace; font-weight:600; color:var(--text); white-space:nowrap; }
   .stat.total { border-top:1px solid var(--line); padding-top:10px; font-weight:600; color:var(--text); }
   .stat.total span:last-child { color:var(--amber); }
   .rare { text-align:center; padding:18px 16px; border:2px dashed rgba(255,178,63,.45); border-radius:16px; }
-  .rare .n { font-family:'Archivo', sans-serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
+  .rare .n { font-family:'Alfa Slab One', Georgia, serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
   .grid5 { display:flex; gap:8px; }
-  .sq { flex:1; height:40px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--bg); }
+  .sq { flex:1; height:40px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime', monospace; font-weight:600; color:var(--bg); }
   .sq.hit { background:var(--amber); }
   .recap { display:flex; flex-direction:column; gap:9px; }
   .recap div { font-size:14px; line-height:1.45; color:var(--soft); }
   .recap b { color:var(--text); }
   .rankrow { display:flex; justify-content:space-between; align-items:baseline; }
-  .rankname { font-family:'Archivo', sans-serif; font-size:24px; font-weight:700; }
+  .rankname { font-family:'Alfa Slab One', Georgia, serif; font-size:24px; font-weight:700; }
   .seals { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
-  .s2 { width:48px; height:48px; border-radius:24px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:var(--muted); }
+  .s2 { width:48px; height:48px; border-radius:24px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; color:var(--muted); }
   .s2.played { border-style:solid; border-color:var(--bar); color:var(--soft); }
   .s2.gold { border:2px solid var(--amber); background:radial-gradient(circle, rgba(255,178,63,.35), rgba(255,178,63,.08)); color:var(--amber); font-size:20px; box-shadow:0 0 16px rgba(255,178,63,.3); }
   .week { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; }
@@ -141,9 +141,9 @@
   .bell.hop { animation:hop .5s cubic-bezier(.3,1.6,.5,1); }
   @keyframes hop { 40% { transform:translateY(-10px) rotate(-4deg); } }
   .ringsec { align-items:center; text-align:center; justify-content:center; gap:14px; }
-  .incoming { font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
+  .incoming { font-family:'Courier Prime', monospace; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
   .bigbell { width:240px; margin:18px auto 6px; filter:drop-shadow(0 20px 40px rgba(216,52,44,.25)); }
-  .caller { font-family:'Archivo', sans-serif; font-size:26px; font-weight:700; }
+  .caller { font-family:'Alfa Slab One', Georgia, serif; font-size:26px; font-weight:700; }
   .tagline { font-family:'Special Elite', monospace; color:var(--soft); font-size:15px; }
   .callbtns { display:flex; gap:14px; width:100%; margin-top:18px; }
   .callbtns .btn { flex:2; }
@@ -161,7 +161,7 @@
   .wrap { position:relative; }
   #ring .skip, #brief .skip { position:absolute; top:74px; right:18px; font-size:13px; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:7px 12px; }
   #brief .foot { margin-top:18px; }
-  .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
+  .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'Courier Prime', monospace; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
   .fwrap { position:relative; perspective:1400px; margin-top:12px; }
   .fwrap .file { margin-top:0; }
   .cover { position:absolute; inset:-2px; z-index:3; border:none; border-radius:6px 6px 14px 14px; cursor:pointer; overflow:hidden;
@@ -169,22 +169,22 @@
            transform:rotate(-.6deg); transform-origin:left center; transition:transform 1s cubic-bezier(.65,0,.35,1), opacity .35s ease .75s;
            display:flex; align-items:center; justify-content:center; font:inherit; }
   .cover.open { transform:rotate(-.6deg) rotateY(-125deg); opacity:0; pointer-events:none; }
-  .ctab { position:absolute; top:12px; left:16px; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:1px; color:#5A4220; }
-  .tape { position:absolute; left:-15%; right:-15%; top:calc(50% - 15px); background:var(--stamp); color:var(--paper); transform:rotate(-7deg); font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:12px; letter-spacing:4px; padding:8px 0; white-space:nowrap; overflow:hidden; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.25); }
-  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'Archivo', sans-serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
+  .ctab { position:absolute; top:12px; left:16px; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; letter-spacing:1px; color:#5A4220; }
+  .tape { position:absolute; left:-15%; right:-15%; top:calc(50% - 15px); background:var(--stamp); color:var(--paper); transform:rotate(-7deg); font-family:'Courier Prime', monospace; font-weight:600; font-size:12px; letter-spacing:4px; padding:8px 0; white-space:nowrap; overflow:hidden; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
   .wax.crack { animation:crack .45s forwards; }
   @keyframes crack { 30% { transform:scale(1.18) rotate(-10deg); } 100% { transform:scale(.4) rotate(25deg); opacity:0; } }
-  .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
+  .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
   .ghost { color:transparent; }
   .later { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
   .later.shown { opacity:1; transform:none; pointer-events:auto; }
 
   /* ===== readability + glow pass ===== */
   body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:50; background:repeating-linear-gradient(rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
-  .story, .truth p, .clue { font-family:'IBM Plex Sans', system-ui, sans-serif; font-weight:500; font-size:17px; line-height:1.55; color:#1E1910; letter-spacing:0; }
+  .story, .truth p, .clue { font-family:'Libre Franklin', system-ui, sans-serif; font-weight:500; font-size:17px; line-height:1.55; color:#1E1910; letter-spacing:0; }
   .truth p { font-size:16px; }
   .clue { color:var(--soft); font-size:15.5px; }
-  .bubble { font-family:'IBM Plex Sans', system-ui, sans-serif; font-weight:600; font-size:17px; line-height:1.45; color:#1E1910; }
+  .bubble { font-family:'Libre Franklin', system-ui, sans-serif; font-weight:600; font-size:17px; line-height:1.45; color:#1E1910; }
   .say .bubble { font-size:15.5px; }
   #decide .file, #after .truth, #final .truth { transform:none; }
   .file .tag, .truth .tag { font-size:12.5px; }
@@ -192,7 +192,7 @@
   .csub { font-size:14.5px; color:#C9CFDB; }
   .loss { font-size:16px; }
   .label, .incoming, .tag.glow { text-shadow:0 0 12px rgba(255,178,63,.55); }
-  .digital { font-family:'Share Tech Mono', 'IBM Plex Mono', monospace; letter-spacing:1px; }
+  .digital { font-family:'Share Tech Mono', 'Courier Prime', monospace; letter-spacing:1px; }
   .meter .row span:last-child { font-family:'Share Tech Mono', monospace; font-size:15px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.6); }
   .pts { text-shadow:0 0 24px rgba(255,178,63,.55); }
   .stamp.hit { text-shadow:0 0 14px rgba(255,178,63,.6); box-shadow:0 0 18px rgba(255,178,63,.25), inset 0 0 12px rgba(255,178,63,.15); }
@@ -215,7 +215,7 @@
   #line { align-items:center; justify-content:center; text-align:center; gap:10px; cursor:pointer; }
   .linebell { width:190px; margin:8px auto; filter:drop-shadow(0 18px 40px rgba(216,52,44,.3)); }
   .lineno { font-family:'Share Tech Mono', monospace; font-size:44px; color:var(--amber); text-shadow:0 0 22px rgba(255,178,63,.7); }
-  .linewhen { font-family:'Archivo', sans-serif; font-size:20px; font-weight:700; }
+  .linewhen { font-family:'Alfa Slab One', Georgia, serif; font-size:20px; font-weight:700; }
   /* Bellamy movement */
   .bell.idle:not(.ringing):not(.talk):not(.hop):not(.pop):not(.panic) { animation:idle 2.8s ease-in-out infinite; }
   @keyframes idle { 0%, 100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-4px) rotate(-1.6deg); } }
@@ -255,11 +255,11 @@
   .pill.icon { display:flex; align-items:center; padding:5px 8px; }
   .pill.icon.off .waves { opacity:.15; }
   .daypill { margin-left:8px; vertical-align:middle; font-size:10px; padding:3px 7px; border:1px solid rgba(255,178,63,.4); }
-  .brand { font-family:'Archivo', sans-serif; font-weight:900; letter-spacing:-.2px; text-transform:uppercase; font-size:17px; white-space:nowrap; }
+  .brand { font-family:'Alfa Slab One', Georgia, serif; font-weight:900; letter-spacing:-.2px; text-transform:uppercase; font-size:17px; white-space:nowrap; }
   .pills { gap:5px; }
   .pills .pill { font-size:11px; padding:5px 8px; }
   .daypill { display:none; }
-  h1.big, .file h1, .caller, .ask { font-family:'Archivo', sans-serif; font-weight:800; letter-spacing:-.3px; }
+  h1.big, .file h1, .caller, .ask { font-family:'Alfa Slab One', Georgia, serif; font-weight:800; letter-spacing:-.3px; }
   .briefing { margin:0; padding:0; list-style:none; counter-reset:b; display:flex; flex-direction:column; border-top:1px solid var(--line); }
   .briefing li { counter-increment:b; display:flex; gap:12px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:15px; color:var(--soft); line-height:1.45; }
   .briefing li::before { content:"0" counter(b); font-family:'Share Tech Mono', monospace; color:var(--amber); font-size:15px; padding-top:1px; }
@@ -273,16 +273,16 @@
   .arow .no { font-family:'Share Tech Mono', monospace; color:var(--amber); width:46px; flex:none; }
   .arow .nm { flex:1; font-weight:600; }
   .arow .rt { font-family:'Share Tech Mono', monospace; font-size:13px; color:var(--muted); }
-  .arow .lock { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
+  .arow .lock { font-family:'Courier Prime', monospace; font-size:11px; letter-spacing:1px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
   .pass { border-color:rgba(255,178,63,.45); background:linear-gradient(180deg, #19202F, #121827); }
   .passprice { display:flex; align-items:baseline; gap:10px; margin:6px 0 10px; }
-  .passprice span:first-child { font-family:'Archivo', sans-serif; font-weight:900; font-size:40px; color:var(--amber); }
+  .passprice span:first-child { font-family:'Alfa Slab One', Georgia, serif; font-weight:900; font-size:40px; color:var(--amber); }
   .perks { margin:0 0 14px; padding-left:18px; color:var(--soft); font-size:15px; line-height:1.6; }
   .statgrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
   .statgrid div { background:var(--card); padding:14px 10px; text-align:center; }
   .statgrid b { display:block; font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); }
   .statgrid span { font-size:12px; color:var(--muted); }
-  .archtag { display:inline-block; margin-bottom:6px; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--amber); padding:2px 7px; border-radius:3px; }
+  .archtag { display:inline-block; margin-bottom:6px; font-family:'Courier Prime', monospace; font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--amber); padding:2px 7px; border-radius:3px; }
   .switchboard { width:100%; max-width:300px; margin:0 auto; border:1px solid #2B3550; border-radius:14px; background:linear-gradient(180deg, #121A2B, #0D1322); padding:6px 14px; box-shadow:0 14px 40px rgba(0,0,0,.4); }
   .sbrow { display:flex; align-items:center; gap:12px; padding:11px 0; font-family:'Share Tech Mono', monospace; font-size:15px; letter-spacing:1.5px; color:var(--muted); }
   .sbrow + .sbrow { border-top:1px solid var(--line); }
@@ -293,6 +293,67 @@
   .sbrow:first-child .sbstat { color:#FF6A5F; text-shadow:0 0 10px rgba(255,74,61,.6); }
   @keyframes blinkLamp { 50% { opacity:.25; } }
   #connect { cursor:pointer; }
+
+  /* ===== exchange theme: walnut, bakelite, brass ===== */
+  :root { --bg:#1A0F0B; --card:#261712; --line:#40291F; --chip:#311F18; --text:#F4EADB; --soft:#E6D8C3; --muted:#BBA88F; --amber:#E9B44C; --red:#E8664F; --bar:#5E4637; --green:#93C47D;
+          --paper:#F1E6CF; --ink:#261C12; --inkSoft:#5C4A35; --stamp:#B23A20; --brass:#C9A15A; --bake:#9E2A1A; }
+  body { font-family:'Libre Franklin', system-ui, sans-serif;
+         background-color:var(--bg);
+         background-image: radial-gradient(ellipse at 50% 0%, rgba(233,180,76,.10), transparent 60%),
+           radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.55), transparent 60%),
+           repeating-linear-gradient(90deg, rgba(255,235,210,.018) 0 2px, transparent 2px 9px, rgba(0,0,0,.05) 9px 11px, transparent 11px 23px);
+         background-size:auto; }
+  body::after { background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  h1.big, .file h1, .caller, .ask, .brand, .pts, .rankname, .linewhen, .passprice span:first-child, .letter, .rare .n, .truth h2, .wax { font-family:'Alfa Slab One', Georgia, serif; font-weight:400; letter-spacing:0; }
+  .brand { font-size:19px; text-transform:none; letter-spacing:.2px; }
+  .file h1 { font-size:29px; }
+  /* panels: enamel, not glass */
+  .meter, .card, .bars, .callbar, .radio, .switchboard, .statgrid, .rule, .toast { border-radius:6px; border:1px solid #4A3125; background:linear-gradient(180deg, #2A1913, #22140F); box-shadow:inset 0 1px 0 rgba(255,230,200,.05), 0 3px 0 #0E0806, 0 10px 24px rgba(0,0,0,.35); }
+  .callbar { padding:8px 14px 8px 8px; }
+  .file, .truth, .bubble { border-radius:3px; }
+  .file { border-radius:3px 3px 3px 3px; }
+  .cover { border-radius:3px; }
+  /* labels: typed, not glowing */
+  .label, .tag, .incoming, .meter .row, .skip, .hint, .ctab, .file .tab, .archtag, .arow .lock, .hist { font-family:'Courier Prime', 'Courier New', monospace; font-weight:700; }
+  .label, .incoming, .tag.glow { text-shadow:none; }
+  .label { color:var(--brass); letter-spacing:1.5px; }
+  /* nav: engraved brass plates */
+  .pill, button.pill { font-family:'Courier Prime', monospace; font-weight:700; border-radius:3px; border:1px solid #6B5026; color:var(--brass); background:linear-gradient(180deg, #2E1D15, #23150F); box-shadow:inset 0 1px 0 rgba(255,220,160,.08); }
+  /* buttons: red bakelite push buttons */
+  .btn { border-radius:8px; background:linear-gradient(180deg, #C2402A, var(--bake)); color:#FBEBD3; font-family:'Alfa Slab One', Georgia, serif; font-weight:400; font-size:17px; letter-spacing:.3px; box-shadow:inset 0 1px 0 rgba(255,210,180,.35), 0 5px 0 #5E160C, 0 12px 22px rgba(0,0,0,.4); transition:transform .08s ease, box-shadow .08s ease; }
+  .btn:active { transform:translateY(4px); box-shadow:inset 0 1px 0 rgba(255,210,180,.3), 0 1px 0 #5E160C, 0 4px 10px rgba(0,0,0,.4); }
+  .btn:disabled { filter:grayscale(.7); opacity:.6; }
+  .btn2, .decline { border-radius:8px; border:2px solid #4A3125; }
+  .answer { background:linear-gradient(180deg, #5E8E4C, #436B35) !important; box-shadow:inset 0 1px 0 rgba(220,255,200,.3), 0 5px 0 #233A1B, 0 0 26px rgba(147,196,125,.25) !important; }
+  /* choices: switchboard jacks */
+  .choice { border-radius:6px; border:1px solid #4A3125; background:linear-gradient(180deg, #2B1A14, #21130E); box-shadow:inset 0 1px 0 rgba(255,230,200,.05), 0 3px 0 #0E0806; }
+  .choice:hover, .choice:focus-visible { border-color:var(--brass); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,230,200,.06), 0 4px 0 #0E0806, 0 0 0 1px rgba(201,161,90,.35); }
+  .choice:active { transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,230,200,.05), 0 1px 0 #0E0806; }
+  .letter { width:44px; height:44px; border-radius:50%; color:#F4EADB; font-size:18px; background:radial-gradient(circle, #0D0705 0 46%, #E2C07A 49%, #B48D45 58%, #6B5026 66%, #3B2A15 72%, #2A1A12 74%); box-shadow:0 2px 3px rgba(0,0,0,.5); }
+  .csub { color:#CDBCA4; }
+  .ctitle { font-weight:700; }
+  /* stamps */
+  .stamp { font-family:'Courier Prime', monospace; font-weight:700; border-radius:3px; border-width:3px; text-shadow:none !important; box-shadow:none !important; }
+  .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); } .stamp.beat { color:var(--green); }
+  /* glow only on the instruments */
+  .pts { text-shadow:0 0 18px rgba(233,180,76,.35); }
+  .letter { text-shadow:none; }
+  /* rank seals, week squares */
+  .sq, .day, .s2 { border-radius:4px; }
+  .s2 { border-radius:50%; }
+  .rare { border-radius:6px; border-color:rgba(201,161,90,.45); }
+  .link { border-radius:6px; border:1px solid #4A3125; background:#22140F; }
+  .clue { border-radius:3px; background:#2A1913; border-left-color:var(--brass); font-family:'Special Elite', 'Courier New', monospace; font-size:15px; }
+  /* Bellamy's note */
+  .memo { position:relative; background:var(--paper); color:var(--ink); padding:22px 20px 16px; border-radius:2px; transform:rotate(.8deg); box-shadow:0 12px 28px rgba(0,0,0,.45); font-family:'Special Elite', 'Courier New', monospace; font-size:15.5px; line-height:1.5;
+          background-image:repeating-linear-gradient(transparent 0 25px, rgba(60,90,140,.13) 25px 26px); background-position:0 12px; }
+  .memo::before { content:""; position:absolute; top:-9px; left:50%; width:86px; height:22px; margin-left:-43px; background:rgba(233,214,170,.75); transform:rotate(-3deg); box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .memohead { font-family:'Courier Prime', monospace; font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--stamp); margin-bottom:8px; }
+  .memo p { margin:0 0 8px; }
+  .memo .sig { margin:4px 0 0; text-align:right; font-size:22px; transform:rotate(-4deg); color:#2C3E6B; }
+  /* keep the file's inside hidden until the seal breaks */
+  .fwrap:has(.cover:not(.open)) .seal, .fwrap:has(.cover:not(.open)) .file .tab, .fwrap:has(.cover:not(.open)) .file::before { visibility:hidden; }
+  .tape { letter-spacing:3px; }
   [hidden] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
@@ -327,7 +388,7 @@
     <div class="incoming">INCOMING CALL</div>
     <div class="bigbell" data-bell="neutral" id="ringBell"></div>
     <div class="caller">History</div>
-    <div class="muted" id="ringSub">Case file No. 001 · Caller withheld</div>
+    <div class="muted" id="ringSub">File 001. Number withheld.</div>
     <div class="callbtns">
       <button type="button" class="decline" id="decline">Decline</button>
       <button type="button" class="btn answer" id="answer">Answer</button>
@@ -347,7 +408,7 @@
   <section id="intro" class="sec" hidden>
     <div class="fwrap">
       <div class="file">
-        <span class="tab">CASE FILE · CLASSIFIED</span>
+        <span class="tab">CLASSIFIED</span>
         <div class="seal" aria-hidden="true">TRUE<br>STORY</div>
         <div class="tag" id="tag"></div>
         <h1 id="title"></h1>
@@ -355,18 +416,20 @@
       </div>
       <button type="button" class="cover" id="cover" aria-label="Break the seal and open the file">
         <span class="ctab" id="coverTab">CASE FILE No. 001</span>
-        <span class="tape" aria-hidden="true">CLASSIFIED · CLASSIFIED · CLASSIFIED · CLASSIFIED</span>
+        <span class="tape" aria-hidden="true">DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN</span>
         <span class="wax" id="wax" aria-hidden="true">YC</span>
         <span class="hint">TAP TO BREAK THE SEAL</span>
       </button>
     </div>
     <div class="meter later" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
-    <ol class="briefing later">
-      <li><b>Five calls.</b> Each one is a real decision someone had to make.</li>
-      <li><b>Twenty seconds.</b> Answer fast for bonus points. Let it ring out and it costs you.</li>
-      <li><b>Keep them alive.</b> Wrong calls have consequences. Sometimes history's call did too.</li>
-      <li><b>Name it.</b> The event is hidden until the end. Then there's a crossed line.</li>
-    </ol>
+    <div class="memo later">
+      <div class="memohead">From the desk of Bellamy</div>
+      <p>Five calls are coming through. All real.</p>
+      <p>You get twenty seconds a call. Let one ring out and I'll pick for you, and you won't like what I pick.</p>
+      <p>Keep as many alive as you can. History didn't always.</p>
+      <p>Then tell me who it was.</p>
+      <p class="sig">B.</p>
+    </div>
     <div class="foot later">
       <button type="button" class="btn" id="start">Take the first call</button>
     </div>
@@ -377,7 +440,7 @@
     <div class="dots" id="dots1"></div>
     <div class="callbar" id="timer">
       <div class="cb-bell" data-bell="neutral" id="callBell"></div>
-      <div class="cb-mid"><div class="cb-line"><span class="live">●</span> <span id="lineLabel">LINE 1 · LIVE</span></div><div class="ttrack"><div class="tfill" id="tFill"></div></div></div>
+      <div class="cb-mid"><div class="cb-line"><span class="live">●</span> <span id="lineLabel">LINE 1 LIVE</span></div><div class="ttrack"><div class="tfill" id="tFill"></div></div></div>
       <div class="tnum" id="tNum">0:20</div>
     </div>
     <div class="meter"><div class="row"><span id="m1Label"></span><span id="m1Val"></span></div><div class="mtrack"><div class="mfill" id="m1Fill"></div></div></div>
@@ -433,7 +496,7 @@
 
   <!-- Crossed Line bonus -->
   <section id="bonus" class="sec" hidden>
-    <div class="incoming">CROSSED LINE · BONUS ROUND</div>
+    <div class="incoming">CROSSED LINE: BONUS ROUND</div>
     <div class="say"><div class="sbell" data-bell="shocked" id="bonusBell"></div><div class="bubble" id="bonusSay"></div></div>
     <div class="radio">
       <div class="label">Intercepted transmission</div>
@@ -538,7 +601,7 @@
       <button type="button" class="btn" id="share">Share your result</button>
       <div class="nextcall" id="nextCall"></div>
       <button type="button" class="btn2" id="toArchive">Play past calls</button>
-      <a class="small center" href="about.html">How it works · Privacy · Contact</a>
+      <a class="small center" href="about.html">How it works / Privacy / Contact</a>
     </div>
   </section>
 </main>
@@ -788,7 +851,7 @@ function showConnect() {
 }
 function connect() { Sound.unlock(); Sound.click(); showRing(); }
 function showRing() {
-  $("ringSub").textContent = "Case file No. " + String(number).padStart(3, "0") + " · Caller withheld";
+  $("ringSub").textContent = "File " + String(number).padStart(3, "0") + ". Number withheld.";
   setMood("ringBell", "ringing"); $("ringBell").querySelector("img").classList.add("ringing");
   buzz([400, 200, 400]);
   show("ring");
@@ -848,7 +911,7 @@ function textBrief() {
 }
 
 function showIntro() {
-  $("tag").textContent = "No. " + String(number).padStart(3, "0") + " · Identity classified";
+  $("tag").textContent = "File " + String(number).padStart(3, "0") + ", identity classified";
   $("coverTab").textContent = "CASE FILE No. " + String(number).padStart(3, "0");
   $("title").textContent = C.codename;
   $("storyTyped").textContent = ""; $("storyGhost").textContent = C.story;
@@ -889,7 +952,7 @@ function runTimer(i) {
     $("tFill").style.width = (left / TIME_LIMIT * 100) + "%";
     $("tNum").textContent = "0:" + String(s).padStart(2, "0");
     const low = left <= 5; bar.classList.toggle("low", low);
-    if (low && $("callBell").dataset.mood !== "shocked") { setMood("callBell", "shocked"); setTimeout(() => bimg.classList.add("panic"), 400); $("lineLabel").textContent = "LINE " + (i + 1) + " · HURRY!"; }
+    if (low && $("callBell").dataset.mood !== "shocked") { setMood("callBell", "shocked"); setTimeout(() => bimg.classList.add("panic"), 400); $("lineLabel").textContent = "LINE " + (i + 1) + " HURRY!"; }
     if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) { Sound.tick(s % 2); buzz(25); } lastSec = s; }
     if (left <= 0) { stopTimer(); bimg.classList.remove("panic"); pick("t"); return false; }
     return true;
@@ -912,7 +975,7 @@ function showDecision(i) {
   const st = C.steps[i];
   drawDots("dots1", i); drawMeter("m1");
   $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5";
-  $("lineLabel").textContent = "LINE " + (i + 1) + " · LIVE";
+  $("lineLabel").textContent = "LINE " + (i + 1) + " LIVE";
   $("stepWhen").textContent = st.when;
   $("stepSetup").textContent = st.setup;
   const box = $("choices"); box.textContent = "";
@@ -954,11 +1017,12 @@ async function showAfter(i, fresh) {
   const st = C.steps[i], id = P.picks[i], hit = id === "a", froze = id === "t";
   const cost = id === "t" ? Math.max.apply(null, st.opts.map((o) => o.cost)) : optById(st, id).cost;
   drawDots("dots2", -1); drawMeter("m2");
-  $("afterLabel").textContent = "Decision " + (i + 1) + " of 5" + (hit && P.times[i] != null ? " · " + P.times[i] + "s" : "");
+  $("afterLabel").textContent = "Decision " + (i + 1) + " of 5" + (hit && P.times[i] != null ? ", in " + P.times[i] + "s" : "");
   const stamp = $("stamp");
   stamp.className = ""; void stamp.offsetWidth;
-  stamp.className = "stamp " + (hit ? "hit" : "miss");
-  stamp.textContent = hit ? "MATCHED HISTORY" : froze ? "CALL DROPPED" : "HISTORY DISAGREED";
+  const beatH = !hit && !froze && (id === "t" ? 0 : optById(st, id).cost) < optById(st, "a").cost;
+  stamp.className = "stamp " + (hit ? "hit" : beatH ? "beat" : "miss");
+  stamp.textContent = hit ? "MATCHED HISTORY" : froze ? "CALL DROPPED" : beatH ? "BEAT HISTORY" : "HISTORY DISAGREED";
   if (fresh && !hit) buzz(froze ? [120, 80, 120, 80, 120] : 90);
   const loss = $("loss"); loss.textContent = "";
   const realCost = optById(st, "a").cost;
@@ -976,7 +1040,7 @@ async function showAfter(i, fresh) {
   const rows = {};
   shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
     const row = el("div", o.id === id ? "mine" : "");
-    const top = el("div", "barrow"), name = el("span", null, "ABC"[k] + " · " + o.t);
+    const top = el("div", "barrow"), name = el("span", null, "ABC"[k] + ". " + o.t);
     if (o.id === "a") name.appendChild(el("span", "hist", "HISTORY"));
     const pct = el("span"); top.appendChild(name); top.appendChild(pct); row.appendChild(top);
     const tr = el("div", "track"), fill = el("div", "fill"); tr.appendChild(fill); row.appendChild(tr);
@@ -1153,7 +1217,7 @@ async function showFinal(fresh) {
   updatePill();
   const f = P.stake / C.stake.start;
 
-  $("finalLabel").textContent = (ARCH ? "Archive · " : "") + "Case file #" + number + " · " + C.codename;
+  $("finalLabel").textContent = (ARCH ? "Archive, " : "") + "Case file #" + number + ": " + C.codename;
   $("headline").textContent = C.stake.headline.replace("{v}", P.stake.toLocaleString());
   const vsHist = P.stake - HIST_STAKE;
   $("subline").textContent = vsHist > 0 ? "You beat history by " + (C.stake.unit === "%" ? vsHist + "%" : vsHist.toLocaleString() + " " + C.stake.unit) + ". They could've done with you."
@@ -1312,7 +1376,7 @@ function showStats() {
   const cur = streakBefore(hist) + (hist[today] ? 1 : 0);
   const ri = rankFor(career.points);
   $("statRank").textContent = RANKS[ri][1];
-  $("statPts").textContent = career.points.toLocaleString() + " career points" + (RANKS[ri + 1] ? " · " + (RANKS[ri + 1][0] - career.points).toLocaleString() + " to " + RANKS[ri + 1][1] : "");
+  $("statPts").textContent = career.points.toLocaleString() + " career points" + (RANKS[ri + 1] ? ", " + (RANKS[ri + 1][0] - career.points).toLocaleString() + " to " + RANKS[ri + 1][1] : "");
   const g = $("statGrid"); g.textContent = "";
   [["Played", days.length], ["Streak", cur], ["Best streak", best], ["Best score", pts.length ? Math.max.apply(null, pts) : 0], ["Average", pts.length ? Math.round(pts.reduce((a, b) => a + b, 0) / pts.length) : 0], ["Perfect 5/5", perfect]]
     .forEach(([l, v]) => { const c = el("div"); c.appendChild(el("b", null, String(v))); c.appendChild(el("span", null, l)); g.appendChild(c); });
@@ -1357,7 +1421,7 @@ $("share").addEventListener("click", async () => {
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
   const lines = [(ARCH ? "Your Call archive #" : "Your Call #") + number + ": " + C.codename, squares + " " + S.matched + "/5 matched history",
-    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? " · Event named" : "") + (P.bonus && P.bonus.solved ? " · 📞 Line decoded" : ""), S.total.toLocaleString() + " pts · " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.total.toLocaleString() + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = "https://playyourcall.com";
   try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { return; }
