@@ -593,6 +593,7 @@
         <button type="submit" class="btn">Restore</button>
       </form>
       <div class="muted" id="keyNote" style="margin-top:8px"></div>
+      <div class="muted" style="margin-top:6px">Lost your key? <a href="https://polar.sh/your-call/portal" target="_blank" rel="noopener">Find it on Polar</a> with the email you paid with.</div>
     </div>
     <div class="foot"><button type="button" class="btn2" id="unlockBack">Not now</button></div>
   </section>
@@ -656,8 +657,8 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="spy-cases.js"></script>
 <script>
+window.YC_BOOT = function () {
 // ===== SETTINGS =====
 // Paste your two Supabase values here (Project URL and the publishable/anon key). Never the service_role or secret key.
 const SUPABASE_URL = "https://oasregznjgksbgzkrieo.supabase.co";
@@ -665,7 +666,7 @@ const SUPABASE_KEY = "sb_publishable_vjhzrkaOFQixD0knH5RNhg_vcUKjk7b"; // public
 const MODE = window.YC_MODE || "history"; // heist.html and spies.html set this before the game loads
 const HEIST = MODE === "heist", SPY = MODE === "spies";
 const PFX = HEIST ? "yh-" : SPY ? "ys-" : "yc-"; // saved progress is kept separate per mode
-const BELL = HEIST ? "bellamy-heist-" : SPY ? "bellamy-" : "bellamy-"; // Spies uses plain Bellamy until his spy art is added
+const BELL = HEIST ? "bellamy-heist-" : SPY ? "bellamy-spy-" : "bellamy-";
 const START_DATE = HEIST ? "2026-12-14" : SPY ? "2026-12-14" : "2026-12-13"; // Day 1 for each mode (backdated so the archive starts with 15 days)
 // Switchboard Pass (Polar). Paste the checkout link and organisation ID from your Polar dashboard. Both are public values.
 // In Polar, set the product's success URL to: <your site>/?checkout_id={CHECKOUT_ID}
@@ -827,7 +828,7 @@ document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.be
 // Bellamy talks: the whole line lands in his bubble at once, his mouth moves and he blips a few times
 let talkJob = null;
 function popIn(node) { if (!node) return; node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); }
-function say(hostId, textId, text, mood, done) {
+function say(hostId, textId, text, mood, done, typed) {
   if (talkJob) talkJob.finish(true);
   const host = $(hostId), box = $(textId), img = host.querySelector("img");
   setMood(host, mood || "neutral");
@@ -835,12 +836,17 @@ function say(hostId, textId, text, mood, done) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const job = {
     finish(silent) {
-      if (!alive) return; alive = false; timers.forEach(clearTimeout);
+      if (!alive) return; alive = false; timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); box.textContent = text;
       if (img) img.classList.remove("talk");
       if (talkJob === job) talkJob = null;
       if (!silent && done) done();
     }
   };
+  if (typed && !reduced) { // the phone call types out as he speaks
+    talkJob = job; box.textContent = ""; if (img) img.classList.add("talk");
+    let i = 0; const iv = setInterval(() => { if (!alive) { clearInterval(iv); return; } i++; box.textContent = text.slice(0, i); const ch = text[i - 1]; if (i % 3 === 1 && ch && ch !== " ") Sound.blip(); if (i >= text.length) { clearInterval(iv); box.textContent = text; job.finish(); } }, 32);
+    timers.push(iv); return job;
+  }
   talkJob = job; box.textContent = text; popIn(box.closest(".bubble") || box);
   if (reduced) { job.finish(); return job; }
   if (img) img.classList.add("talk");
@@ -889,13 +895,10 @@ if (QS.has("reset")) {
 }
 const today = dayKey();
 const dayIndex = Math.max(0, Math.round((new Date(today + "T00:00:00") - new Date(START_DATE + "T00:00:00")) / 86400000));
-// Switchboard Pass: unlocked after a Polar checkout redirect, or by restoring a key
-function hasPass() { return !!store.get("yc-pass", null); }
-if (QS.has("checkout_id")) {
-  store.set("yc-pass", { via: "checkout", id: String(QS.get("checkout_id")).slice(0, 80), at: Date.now() });
-  QS.delete("checkout_id"); window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
-  setTimeout(() => toast("Switchboard Pass unlocked. Spies and every past call are yours."), 600);
-}
+// Switchboard Pass: the case server checks the saved key with Polar on every load (see loader.js).
+// This flag only changes what the page shows; the server decides what it sends.
+function hasPass() { return window.YC_PASS === true; }
+const LOCKED = window.YC_LOCKED === true;
 // Testing only: ?case=N&qa=bellamy loads any case
 const forced = QS.get("qa") === "bellamy" ? parseInt(QS.get("case"), 10) : NaN;
 // Archive: ?play=N replays a past day for pass holders
@@ -973,7 +976,8 @@ function answer() {
 }
 let briefTimer = null, briefAdvance = null;
 const CALL = new Audio(HEIST ? "call-heist.mp3" : SPY ? "call-spies.mp3" : "call.mp3"); CALL.preload = "auto";
-const CAPTIONS = SPY ? [] // filled in once the handler's recording is added; until then Bellamy types the call out
+const CAPTIONS = SPY ? [[0.4, 1.19, "Are you alone?"], [1.95, 2.23, "Good."], [2.85, 4.15, "No names on this line."], [5.26, 6.35, "We have a situation,"],
+  [6.61, 8.17, "and London needs a decision."], [8.76, 10.23, "I'm sending the file through now."], [10.61, 11.76, "Twenty seconds a call."], [12.55, 13.34, "It's your call."]]
   : HEIST ? [[0.4, 0.89, "Boss."], [1.2, 1.63, "It's me."], [2.19, 3.59, "Don't say nothing, just listen."],
   [4.29, 4.92, "The job's on."], [5.22, 5.6, "Tonight."], [6.06, 7.69, "And the lads need you making the calls."],
   [8.1, 9.29, "I'm sending the plan through now."], [9.68, 10.95, "Twenty seconds a call, yeah?"], [11.45, 12.01, "It's your call."]]
@@ -997,7 +1001,7 @@ function playCall() {
     callTick = setInterval(() => {
       const t = CALL.currentTime; let cap = null;
       for (const c of CAPTIONS) if (t >= c[0]) cap = c;
-      if (cap && box.textContent !== cap[2]) { box.textContent = cap[2]; popIn(box); }
+      if (cap) { const k = Math.min(1, (t - cap[0]) / Math.max(0.3, cap[1] - cap[0])); box.textContent = cap[2].slice(0, Math.max(1, Math.ceil(cap[2].length * k))); }
       if (CALL.ended) afterCall();
     }, 50);
   }).catch(() => { if (!started) textBrief(); });
@@ -1005,11 +1009,11 @@ function playCall() {
 function textBrief() {
   // fallback when audio can't play (muted, blocked or missing): Bellamy reads it out instead
   $("briefTag").textContent = "ON THE LINE";
-  const lines = SPY ? ["Are you alone? Good. No names on this line.", "We have a situation, and London needs a decision.", "Twenty seconds a call. It's your call."]
+  const lines = SPY ? ["Are you alone? Good. No names on this line.", "We have a situation, and London needs a decision. I'm sending the file through now.", "Twenty seconds a call. It's your call."]
     : HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a call, yeah? It's your call."]
     : ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
   let k = 0;
-  const nextLine = () => { if (k >= lines.length) { afterCall(); return; } const idx = k++; say("briefBell", "briefText", lines[idx], "neutral", () => { briefTimer = setTimeout(nextLine, 700); }); };
+  const nextLine = () => { if (k >= lines.length) { afterCall(); return; } const idx = k++; say("briefBell", "briefText", lines[idx], "neutral", () => { briefTimer = setTimeout(nextLine, 700); }, true); };
   nextLine();
 }
 
@@ -1459,6 +1463,12 @@ function showArchive() {
   }
   show("archive");
 }
+// After a checkout: tell the buyer whether their pass is live, or where to find their key
+function claimNote() {
+  const c = window.YC_CLAIM; if (!c) return;
+  if (c === "ok") { setTimeout(() => toast("Switchboard Pass unlocked. Spies and every past call are yours."), 600); return; }
+  setTimeout(() => { showUnlock(); $("keyNote").textContent = c === "notpaid" ? "That payment hasn't gone through yet. If you've paid, your pass key is in the email from Polar. Paste it above." : "Thanks for buying. Your pass key is in the email from Polar. Paste it above to unlock everything."; }, 80);
+}
 function showUnlock() {
   $("passPrice").textContent = PASS_PRICE;
   $("buyBtn").disabled = !POLAR_CHECKOUT_URL;
@@ -1477,7 +1487,7 @@ async function restoreKey(e) {
     const r = await fetch("https://api.polar.sh/v1/customer-portal/license-keys/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, organization_id: POLAR_ORG_ID }) });
     const data = await r.json().catch(() => ({}));
     if (r.ok && data && data.status === "granted") {
-      store.set("yc-pass", { via: "key", key, at: Date.now() }); Sound.hit(); toast("Pass restored. Welcome back."); if (SPY) setTimeout(() => location.reload(), 900); else showArchive();
+      store.set("yc-pass", { key, at: Date.now() }); Sound.hit(); toast("Pass unlocked. Welcome to the switchboard."); setTimeout(() => location.reload(), 900);
     } else { Sound.miss(); note.textContent = "That key didn't work. Check it against your email and try again."; }
   } catch (err) { note.textContent = "Couldn't reach the switchboard. Check your connection and try again."; }
 }
@@ -1547,18 +1557,81 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 // ===== RESUME WHERE THEY LEFT OFF =====
 updatePill();
 const n = P.picks.length;
-if (n >= 5 && P.guess && P.bonus && P.bonus.done && savedHistory()[today]) showFinal(false);
+if (LOCKED) setTimeout(() => { showUnlock(); claimNote(); }, 50);
+else if (n >= 5 && P.guess && P.bonus && P.bonus.done && savedHistory()[today]) showFinal(false);
 else if (n >= 5 && P.guess) showBonus();
 else if (n >= 5) showIdentify();
 else if (P.started[n]) showDecision(n);
 else if (n > 0) showAfter(n - 1, false);
 else if (ARCH) showIntro();
 else showConnect();
-if (QS.has("play") && !ARCH) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
-if (ARCH && !hasPass()) { setTimeout(showUnlock, 50); }
-// Spies is for pass holders only: everyone else gets the pass screen, and "Not now" takes them back to the free game
-if (SPY && !hasPass() && !(forced >= 1)) { setTimeout(showUnlock, 50); }
+if (QS.has("play") && !ARCH && !LOCKED) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
+if (!LOCKED) claimNote();
 if (hasPass()) document.querySelectorAll(".modejump .lk").forEach((e) => e.remove());
+
+};
+</script>
+<script>
+// Fetches the one case this page needs from the case server, then starts the game.
+// The server only hands out past days and Spies to a valid Switchboard Pass key, so nothing here can be faked.
+(function () {
+  var MODE = window.YC_MODE || "history";
+  var FN = "https://oasregznjgksbgzkrieo.supabase.co/functions/v1/cases";
+  var START = { history: "2026-12-13", heist: "2026-12-14", spies: "2026-12-14" }[MODE];
+  var qs = new URLSearchParams(location.search);
+  function dk(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  var dayIndex = Math.max(0, Math.round((new Date(dk(new Date()) + "T00:00:00") - new Date(START + "T00:00:00")) / 86400000));
+  var forced = qs.get("qa") === "bellamy" ? parseInt(qs.get("case"), 10) : NaN;
+  var play = parseInt(qs.get("play"), 10);
+  var day = forced >= 1 ? forced : (play >= 1 && play <= dayIndex ? play : dayIndex + 1);
+  function readPass() { try { var v = JSON.parse(localStorage.getItem("yc-pass") || "null"); return v && v.key ? v : null; } catch (e) { return null; } }
+  function writePass(v) { try { if (v) localStorage.setItem("yc-pass", JSON.stringify(v)); else localStorage.removeItem("yc-pass"); } catch (e) {} }
+  function get(url, tries) {
+    return fetch(url, { cache: "no-store" }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+      .catch(function (e) { if ((tries || 0) < 2) return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return get(url, (tries || 0) + 1); }); throw e; });
+  }
+  function lineDown() {
+    document.body.classList.remove("playing");
+    var m = document.querySelector("main") || document.body;
+    m.innerHTML = '<section class="sec" style="text-align:center;padding-top:80px"><h1 class="big">The line\'s gone dead.</h1><p class="muted" style="margin:12px 0 24px">Couldn\'t reach the switchboard. Check your connection.</p><button type="button" class="btn" onclick="location.reload()">Try again</button></section>';
+  }
+  // 1. Just paid? Swap the checkout for a pass key (tries a few times while Polar issues it).
+  var claim = Promise.resolve();
+  var checkout = qs.get("checkout_id");
+  if (checkout) {
+    qs.delete("checkout_id"); history.replaceState(null, "", location.pathname + (qs.toString() ? "?" + qs : ""));
+    var attempt = function (n) {
+      return get(FN + "?action=claim&checkout_id=" + encodeURIComponent(checkout)).then(function (res) {
+        if (res.status === 200 && res.body && res.body.key) { writePass({ key: res.body.key, at: Date.now() }); window.YC_CLAIM = "ok"; return; }
+        var err = (res.body && res.body.error) || "error";
+        if ((err === "pending" || err === "notpaid") && n < 5) return new Promise(function (ok) { setTimeout(ok, 2500); }).then(function () { return attempt(n + 1); });
+        window.YC_CLAIM = err;
+      }).catch(function () { window.YC_CLAIM = "error"; });
+    };
+    claim = attempt(0);
+  }
+  // 2. Fetch today's case (or the archive day asked for).
+  claim.then(function () {
+    var pass = readPass();
+    var url = FN + "?mode=" + MODE + "&day=" + day + (pass ? "&key=" + encodeURIComponent(pass.key) : "");
+    return get(url);
+  }).then(function (res) {
+    var b = res.body || {};
+    if (res.status !== 200 || !b.index) { lineDown(); return; }
+    var cases = b.index.map(function (c) { return { id: c.id, codename: c.codename, stub: true }; });
+    if (b.case) cases[day - 1] = b.case;
+    else { // locked: a blank file so the page can draw, while the pass screen is shown
+      var o = function (id) { return { id: id, t: "", s: "", cost: 0, r: "" }; };
+      var st = function () { return { when: "", setup: "", opts: [o("a"), o("b"), o("c")], truth: "" }; };
+      cases[day - 1] = { id: "locked", codename: "Classified", brief: "", story: "", stake: { label: "Classified", start: 1, unit: "%", headline: "{v}" },
+        steps: [st(), st(), st(), st(), st()], identify: { options: ["", "", "", ""], clues: ["", ""] }, bonus: { pre: "", post: "", answer: "-", accept: ["-"] }, ending: "", stub: true };
+    }
+    window.YC_CASES = cases;
+    window.YC_PASS = !!b.pass;
+    window.YC_LOCKED = !b.case;
+    if (typeof window.YC_BOOT === "function") window.YC_BOOT();
+  }).catch(lineDown);
+})();
 
 </script>
 </body>
