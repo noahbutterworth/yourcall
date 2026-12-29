@@ -178,6 +178,10 @@
   @keyframes crack { 30% { transform:scale(1.18) rotate(-10deg); } 100% { transform:scale(.4) rotate(25deg); opacity:0; } }
   .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
   .ghost { color:transparent; }
+  .pop { animation:pop .22s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes pop { from { opacity:0; transform:translateY(5px) scale(.97); } to { opacity:1; transform:none; } }
+  .sent { opacity:0; transition:opacity .25s ease; }
+  .sent.on { opacity:1; }
   .later { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
   .later.shown { opacity:1; transform:none; pointer-events:auto; }
 
@@ -378,8 +382,27 @@
   body.heist .mfill { background:var(--green); }
   body.heist .meter .row span:last-child { color:var(--green); text-shadow:0 0 10px rgba(91,227,154,.6); }
   .heisttag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#FF4FA0; text-shadow:0 0 6px rgba(255,79,160,.9), 0 0 14px rgba(255,79,160,.5); }
+  .modes { position:fixed; right:16px; bottom:16px; z-index:40; display:flex; gap:10px; align-items:flex-end; transition:opacity .3s ease; }
+  .modes .modejump { position:static; }
+  body.playing .modes { opacity:0; pointer-events:none; }
+  .modejump .lk { width:8px; height:9px; margin-left:4px; vertical-align:-1px; filter:none; animation:none; }
+  .modejump.spyjump { color:#5CC8FF; border-color:rgba(92,200,255,.28); box-shadow:0 0 18px rgba(92,200,255,.12), inset 0 0 12px rgba(92,200,255,.06); }
+  .modejump.spyjump svg:not(.lk) { filter:drop-shadow(0 0 2px #5CC8FF) drop-shadow(0 0 8px rgba(92,200,255,.8)); animation:neon 9s 2s infinite; }
+  .modejump.spyjump span { text-shadow:0 0 6px rgba(92,200,255,.9); }
+  /* ===== spies: same exchange, cold-war blue ===== */
+  body.spies { --bg:#070C12; --card:#0F1822; --line:#1D2E3F; --chip:#122130; --brass:#5CC8FF; --green:#9BE7C4;
+         background-color:var(--bg);
+         background-image: radial-gradient(ellipse at 85% -5%, rgba(92,200,255,.15), transparent 45%), radial-gradient(ellipse at 0% 110%, rgba(200,230,255,.06), transparent 50%),
+           repeating-linear-gradient(0deg, rgba(220,240,255,.014) 0 1px, transparent 1px 4px); }
+  body.spies .label { color:#7AD3FF; text-shadow:0 0 10px rgba(92,200,255,.45); }
+  body.spies .pill, body.spies button.pill { color:#9ADCFF; border-color:rgba(92,200,255,.4); }
+  body.spies .mfill { background:var(--green); }
+  body.spies .meter .row span:last-child { color:var(--green); text-shadow:0 0 10px rgba(155,231,196,.6); }
+  body.spies .meter, body.spies .card, body.spies .bars, body.spies .callbar, body.spies .radio, body.spies .switchboard, body.spies .statgrid, body.spies .rule, body.spies .toast { border-color:#22384D; background:linear-gradient(180deg, #11202E, #0C1824); box-shadow:inset 0 1px 0 rgba(200,230,255,.05), 0 3px 0 #04080C, 0 10px 24px rgba(0,0,0,.4); }
+  body.heist .meter, body.heist .card, body.heist .bars, body.heist .callbar, body.heist .radio, body.heist .switchboard, body.heist .statgrid, body.heist .rule, body.heist .toast { border-color:#3A2333; background:linear-gradient(180deg, #1E1219, #170E14); box-shadow:inset 0 1px 0 rgba(255,200,230,.05), 0 3px 0 #070407, 0 10px 24px rgba(0,0,0,.4); }
+  .spytag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#5CC8FF; text-shadow:0 0 6px rgba(92,200,255,.9), 0 0 14px rgba(92,200,255,.5); }
   [hidden] { display:none !important; }
-  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .pop, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
 </style>
 </head>
 <body class="heist">
@@ -550,14 +573,14 @@
 
   <!-- Unlock -->
   <section id="unlock" class="sec" hidden>
-    <div class="say"><div class="sbell" data-bell="smug" id="unlockBell"></div><div class="bubble">Missed a few calls? I kept them all. For a small fee, obviously.</div></div>
+    <div class="say"><div class="sbell" data-bell="smug" id="unlockBell"></div><div class="bubble">Missed a few calls? I kept them all. And there's a private line. For a small fee, obviously.</div></div>
     <div class="card pass">
       <div class="label">Switchboard Pass</div>
       <div class="passprice"><span id="passPrice">£2.99</span><span class="muted">one-off, yours forever</span></div>
       <ul class="perks">
-        <li>Every past case file, any time you like</li>
-        <li>New ones added to it every single day</li>
-        <li>Replay the ones you got wrong</li>
+        <li>Spies: a real spy operation every day, pass holders only</li>
+        <li>Every past case file in History, Heists and Spies</li>
+        <li>New ones added every single day. Replay the ones you got wrong</li>
         <li>Helps keep the daily game free for everyone</li>
       </ul>
       <button type="button" class="btn" id="buyBtn">Get the pass</button>
@@ -628,7 +651,7 @@
       <a class="small center" href="about.html">How it works / Privacy / Contact</a>
     </div>
   </section>
-<a class="modejump back" id="modeJump" href="/" aria-label="Back to Your Call: History"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M22 4h20M22 36h20M24 4c0 9 16 11 16 16s-16 7-16 16M40 4c0 9-16 11-16 16s16 7 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HISTORY</span></a>
+<nav class="modes" id="modes"><a class="modejump back" href="/" aria-label="Back to Your Call: History"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M22 4h20M22 36h20M24 4c0 9 16 11 16 16s-16 7-16 16M40 4c0 9-16 11-16 16s16 7 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HISTORY</span></a><a class="modejump spyjump" href="/spies" aria-label="Play Your Call: Spies, Switchboard Pass"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M5 22c8 3 46 3 54 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M15 21c1-9 5-15 17-15s16 6 17 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 15c10 2 22 2 32 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 29h13v2c0 3-3 5-6.5 5S15 34 15 31zM36 29h13v2c0 3-3 5-6.5 5S36 34 36 31zM28 30h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>SPIES<svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="currentColor"/></svg></span></a></nav>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -639,9 +662,11 @@
 // Paste your two Supabase values here (Project URL and the publishable/anon key). Never the service_role or secret key.
 const SUPABASE_URL = "https://oasregznjgksbgzkrieo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vjhzrkaOFQixD0knH5RNhg_vcUKjk7b"; // public key, safe in the page
-const HEIST = window.YC_MODE === "heist"; // /heist/ sets this before the game loads
-const BELL = HEIST ? "bellamy-heist-" : "bellamy-";
-const START_DATE = HEIST ? "2026-12-29" : "2026-12-28"; // Day 1 for each mode
+const MODE = window.YC_MODE || "history"; // heist.html and spies.html set this before the game loads
+const HEIST = MODE === "heist", SPY = MODE === "spies";
+const PFX = HEIST ? "yh-" : SPY ? "ys-" : "yc-"; // saved progress is kept separate per mode
+const BELL = HEIST ? "bellamy-heist-" : SPY ? "bellamy-" : "bellamy-"; // Spies uses plain Bellamy until his spy art is added
+const START_DATE = HEIST ? "2026-12-14" : SPY ? "2026-12-14" : "2026-12-13"; // Day 1 for each mode (backdated so the archive starts with 15 days)
 // Switchboard Pass (Polar). Paste the checkout link and organisation ID from your Polar dashboard. Both are public values.
 // In Polar, set the product's success URL to: <your site>/?checkout_id={CHECKOUT_ID}
 const POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_XR2oW70DMRgFcnA4E4BOMJVqrORPgfyclyH8S2Oc0z7";
@@ -649,10 +674,15 @@ const POLAR_ORG_ID = "215c427a-c221-4668-97e7-bbc95f1f81bb";
 const PASS_PRICE = "£2.99";
 const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
-const RANKS = HEIST ? [[0, "Lookout"], [800, "Driver"], [2000, "Inside Man"], [4000, "Safecracker"], [7500, "Fixer"], [12000, "Mastermind"], [20000, "Legend"]]
+const RANKS = SPY ? [[0, "Asset"], [800, "Courier"], [2000, "Field Agent"], [4000, "Case Officer"], [7500, "Station Chief"], [12000, "Spymaster"], [20000, "Legend"]]
+  : HEIST ? [[0, "Lookout"], [800, "Driver"], [2000, "Inside Man"], [4000, "Safecracker"], [7500, "Fixer"], [12000, "Mastermind"], [20000, "Legend"]]
   : [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
 // Words that change between History and Heists
-const W = HEIST ? { real: "the real crew", Real: "The real crew", tag: "REAL CREW", matched: "MATCHED THE CREW", beat: "BEAT THE CREW", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real crew: ",
+const W = SPY ? { real: "the real spies", Real: "The real spies", tag: "REAL SPIES", matched: "MATCHED THE SPIES", beat: "OUTSPIED THEM", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real spies: ",
+    beatBy: "You beat the real spies by ", exact: "Exactly what the real spies managed.", worse: "Worse than the real spies, but not by much.", much: "The real spies did better. Thank God you weren't in the field.", none: "Blown. Every last bit of it.",
+    matchedRow: "Matched the spies: ", recap: "real spies: ", top: "Top rank. Every agency wants you.", shareMatched: "/5 matched the spies", shareTitle: "Your Call Spies #", shareArch: "Your Call Spies archive #",
+    decline: ["This line doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com/spies" }
+  : HEIST ? { real: "the real crew", Real: "The real crew", tag: "REAL CREW", matched: "MATCHED THE CREW", beat: "BEAT THE CREW", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real crew: ",
     beatBy: "You beat the real crew by ", exact: "Exactly what the real crew got away with.", worse: "Worse than the real crew, but not by much.", much: "The real crew did better. Thank God you weren't on it.", none: "Not a penny left.",
     matchedRow: "Matched the crew: ", recap: "real crew: ", top: "Top rank. Every crew wants you.", shareMatched: "/5 matched the crew", shareTitle: "Your Call Heists #", shareArch: "Your Call Heists archive #",
     decline: ["The job's on whether you like it or not.", "Nice try. It's still ringing."], url: "https://playyourcall.com/heist" }
@@ -669,7 +699,7 @@ var setupJob = null; // set while a decision is typing out
 
 // ===== HELPERS =====
 const $ = (id) => document.getElementById(id);
-const skey = (k) => (window.YC_MODE === "heist" && k.indexOf("yc-") === 0 && k !== "yc-sound" && k !== "yc-pass" ? "yh-" + k.slice(3) : k);
+const skey = (k) => (PFX !== "yc-" && k.indexOf("yc-") === 0 && k !== "yc-sound" && k !== "yc-pass" ? PFX + k.slice(3) : k);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(skey(k)); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(skey(k), JSON.stringify(v)); } catch (e) {} }
@@ -794,35 +824,42 @@ document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.be
   document.head.appendChild(st);
 })();
 
-// Bellamy talks: types the line with little voice blips and flaps his mouth
+// Bellamy talks: the whole line lands in his bubble at once, his mouth moves and he blips a few times
 let talkJob = null;
+function popIn(node) { if (!node) return; node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); }
 function say(hostId, textId, text, mood, done) {
   if (talkJob) talkJob.finish(true);
   const host = $(hostId), box = $(textId), img = host.querySelector("img");
   setMood(host, mood || "neutral");
-  let i = 0, alive = true, iv = null;
+  let alive = true; const timers = [];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const job = {
     finish(silent) {
-      if (!alive) return; alive = false; clearInterval(iv); box.textContent = text;
+      if (!alive) return; alive = false; timers.forEach(clearTimeout);
       if (img) img.classList.remove("talk");
       if (talkJob === job) talkJob = null;
       if (!silent && done) done();
     }
   };
-  talkJob = job; box.textContent = "";
+  talkJob = job; box.textContent = text; popIn(box.closest(".bubble") || box);
   if (reduced) { job.finish(); return job; }
   if (img) img.classList.add("talk");
-  iv = setInterval(() => {
-    i++; box.textContent = text.slice(0, i);
-    const ch = text[i - 1];
-    if (i % 3 === 1 && ch && ch !== " ") Sound.blip();
-    if (i >= text.length) job.finish();
-  }, 32);
+  const words = text.split(/\s+/).length, dur = Math.min(2600, 450 + words * 140);
+  for (let k = 0; k < Math.min(6, Math.ceil(words / 2)); k++) timers.push(setTimeout(() => alive && Sound.blip(), 40 + k * 150 + (k % 2) * 40));
+  timers.push(setTimeout(() => job.finish(), dur));
   return job;
 }
 function line(list, key) { return list[hash(key) % list.length]; }
-const LINES = HEIST ? {
+const LINES = SPY ? {
+  hit: ["Correct. That's exactly what they did.", "Textbook tradecraft. Were you trained?", "Right call. I won't ask how you knew.", "That's what they did. Nicely done.", "Cool head. London will be pleased."],
+  miss: ["Bold. Wrong, but bold.", "That's not how they played it.", "I'll keep that out of the report.", "Thank God you weren't in the field.", "Interesting. Very, very wrong. But interesting."],
+  hitBad: ["Yes, that's what they did. It cost them.", "Correct. It didn't end well, but correct.", "Right. Spying's not always clean."],
+  beat: ["Wrong answer. Honestly? They could have used you.", "Not what they did. Better than what they did, mind.", "The real spies fumbled that one. You didn't."],
+  froze: ["Hello? Are you still on the line?", "You let it ring out. Never let it ring out.", "Dead air. Somebody's listening, you know."],
+  idRight: ["Got it in one. I'm impressed.", "That's the one. You know your files."],
+  idWrong: ["Not quite. Close, but not quite.", "No. I'll keep that between us."],
+  final: [["...I'll hang up now.", "sad"], ["I'm going to need a minute.", "sad"], ["A few burnt. I've had worse agents.", "smug"], ["Not bad at all. They'd have kept you on.", "happy"], ["Flawless. Your file goes in the safe.", "happy"]]
+} : HEIST ? {
   hit: ["Spot on. That's exactly what the crew did.", "Textbook. You've done this before, haven't you?", "Correct. I won't ask how you knew.", "That's what they did. Nicely done.", "Cool head. I like it."],
   miss: ["Bold. Wrong, but bold.", "That's not how they did it.", "I'll pretend I didn't hear that.", "Thank God you weren't on this crew.", "Interesting. Very, very wrong. But interesting."],
   hitBad: ["Yep, that's what they did. Cost them, too.", "Spot on. Didn't end well, but spot on.", "Correct. Crime doesn't always pay."],
@@ -846,7 +883,7 @@ const LINES = HEIST ? {
 // Testing only: add ?reset to the address to wipe saved progress, and ?case=1..4 to load a specific case file.
 const QS = new URLSearchParams(location.search);
 if (QS.has("reset")) {
-  try { Object.keys(localStorage).filter((k) => k.startsWith(HEIST ? "yh-" : "yc-") && k !== "yc-sound" && k !== "yc-pass").forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { Object.keys(localStorage).filter((k) => k.startsWith(PFX) && k !== "yc-sound" && k !== "yc-pass").forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   QS.delete("reset");
   window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
 }
@@ -857,7 +894,7 @@ function hasPass() { return !!store.get("yc-pass", null); }
 if (QS.has("checkout_id")) {
   store.set("yc-pass", { via: "checkout", id: String(QS.get("checkout_id")).slice(0, 80), at: Date.now() });
   QS.delete("checkout_id"); window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
-  setTimeout(() => toast("Switchboard Pass unlocked. Every past call is yours."), 600);
+  setTimeout(() => toast("Switchboard Pass unlocked. Spies and every past call are yours."), 600);
 }
 // Testing only: ?case=N&qa=bellamy loads any case
 const forced = QS.get("qa") === "bellamy" ? parseInt(QS.get("case"), 10) : NaN;
@@ -935,8 +972,9 @@ function answer() {
   setTimeout(playCall, 250);
 }
 let briefTimer = null, briefAdvance = null;
-const CALL = new Audio(HEIST ? "call-heist.mp3" : "call.mp3"); CALL.preload = "auto";
-const CAPTIONS = HEIST ? [[0.4, 0.89, "Boss."], [1.2, 1.63, "It's me."], [2.19, 3.59, "Don't say nothing, just listen."],
+const CALL = new Audio(HEIST ? "call-heist.mp3" : SPY ? "call-spies.mp3" : "call.mp3"); CALL.preload = "auto";
+const CAPTIONS = SPY ? [] // filled in once the handler's recording is added; until then Bellamy types the call out
+  : HEIST ? [[0.4, 0.89, "Boss."], [1.2, 1.63, "It's me."], [2.19, 3.59, "Don't say nothing, just listen."],
   [4.29, 4.92, "The job's on."], [5.22, 5.6, "Tonight."], [6.06, 7.69, "And the lads need you making the calls."],
   [8.1, 9.29, "I'm sending the plan through now."], [9.68, 10.95, "Twenty seconds a call, yeah?"], [11.45, 12.01, "It's your call."]]
   : [[0.52, 0.95, "Hello?"], [1.38, 2.16, "Yeah, it's me."], [2.8, 5.81, "Listen, something's happened and I need you to decide what we do."],
@@ -959,7 +997,7 @@ function playCall() {
     callTick = setInterval(() => {
       const t = CALL.currentTime; let cap = null;
       for (const c of CAPTIONS) if (t >= c[0]) cap = c;
-      if (cap) { const k = Math.min(1, (t - cap[0]) / Math.max(0.3, cap[1] - cap[0])); box.textContent = cap[2].slice(0, Math.max(1, Math.ceil(cap[2].length * k))); }
+      if (cap && box.textContent !== cap[2]) { box.textContent = cap[2]; popIn(box); }
       if (CALL.ended) afterCall();
     }, 50);
   }).catch(() => { if (!started) textBrief(); });
@@ -967,7 +1005,8 @@ function playCall() {
 function textBrief() {
   // fallback when audio can't play (muted, blocked or missing): Bellamy reads it out instead
   $("briefTag").textContent = "ON THE LINE";
-  const lines = HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a call, yeah? It's your call."]
+  const lines = SPY ? ["Are you alone? Good. No names on this line.", "We have a situation, and London needs a decision.", "Twenty seconds a call. It's your call."]
+    : HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a call, yeah? It's your call."]
     : ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
   let k = 0;
   const nextLine = () => { if (k >= lines.length) { afterCall(); return; } const idx = k++; say("briefBell", "briefText", lines[idx], "neutral", () => { briefTimer = setTimeout(nextLine, 700); }); };
@@ -975,7 +1014,7 @@ function textBrief() {
 }
 
 function showIntro() {
-  $("tag").textContent = "File " + String(number).padStart(3, "0") + (HEIST ? ", job unnamed" : ", identity classified");
+  $("tag").textContent = "File " + String(number).padStart(3, "0") + (HEIST ? ", job unnamed" : SPY ? ", operation classified" : ", identity classified");
   $("coverTab").textContent = "CASE FILE No. " + String(number).padStart(3, "0");
   $("title").textContent = C.codename;
   $("storyTyped").textContent = ""; $("storyGhost").textContent = C.story;
@@ -994,15 +1033,13 @@ function breakSeal() {
   const reveal = () => document.querySelectorAll("#intro .later").forEach((e, k) => setTimeout(() => e.classList.add("shown"), k * 160));
   if (reduced) { $("storyTyped").textContent = text; $("storyGhost").textContent = ""; reveal(); return; }
   setTimeout(() => {
-    let i = 0;
-    const iv = setInterval(() => {
-      i = Math.min(text.length, i + 1);
-      $("storyTyped").textContent = text.slice(0, i); $("storyGhost").textContent = text.slice(i);
-      if (i % 2 === 0 && text[i - 1] !== " ") Sound.key();
-      if (i >= text.length) { clearInterval(iv); storyJob = null; reveal(); }
-    }, 22);
-    storyJob = () => { clearInterval(iv); storyJob = null; $("storyTyped").textContent = text; $("storyGhost").textContent = ""; reveal(); };
-  }, 1000);
+    const out = $("storyTyped"), parts = text.match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g) || [text];
+    $("storyGhost").textContent = ""; out.textContent = "";
+    const spans = parts.map((t) => { const sp = el("span", "sent", t); out.appendChild(sp); return sp; });
+    const timers = [];
+    spans.forEach((sp, k) => timers.push(setTimeout(() => { sp.classList.add("on"); Sound.key(); if (k === spans.length - 1) { storyJob = null; reveal(); } }, k * 520)));
+    storyJob = () => { timers.forEach(clearTimeout); storyJob = null; spans.forEach((sp) => sp.classList.add("on")); reveal(); };
+  }, 900);
 }
 
 let timerId = null, lastSec = null;
@@ -1061,14 +1098,9 @@ function typeSetup(text, instant, done) {
   $("stopTimerHint") && ($("stopTimerHint").textContent = "");
   $("tFill").style.width = "100%"; $("tNum").textContent = "0:" + TIME_LIMIT; $("timer").classList.remove("low");
   if (instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { typed.textContent = text; ghost.textContent = ""; done(); return; }
-  let i = 0; const step = Math.max(1, Math.round(text.length / 70)); // whole line in roughly a second
-  const iv = setInterval(() => {
-    i = Math.min(text.length, i + step);
-    typed.textContent = text.slice(0, i); ghost.textContent = text.slice(i);
-    if (text[i - 1] !== " ") Sound.key();
-    if (i >= text.length) finish();
-  }, 16);
-  const finish = (silent) => { clearInterval(iv); setupJob = null; out.onclick = null; typed.textContent = text; ghost.textContent = ""; if (!silent) done(); };
+  typed.textContent = text; ghost.textContent = ""; popIn(out); Sound.key();
+  const t = setTimeout(() => finish(), 650); // a beat to start reading before the choices land
+  const finish = (silent) => { clearTimeout(t); setupJob = null; out.onclick = null; if (!silent) done(); };
   setupJob = finish;
   out.onclick = () => finish();
 }
@@ -1432,6 +1464,7 @@ function showUnlock() {
   $("buyBtn").disabled = !POLAR_CHECKOUT_URL;
   $("buyBtn").textContent = POLAR_CHECKOUT_URL ? "Get the pass" : "Coming very soon";
   $("keyNote").textContent = "";
+  if (SPY) { const bub = document.querySelector("#unlock .bubble"); if (bub) bub.textContent = hasPass() ? "Missed a few? I kept every file." : "This line's private. Pass holders only, I'm afraid."; $("unlockBack").textContent = hasPass() ? "Not now" : "Back to the free game"; }
   show("unlock");
 }
 async function restoreKey(e) {
@@ -1444,7 +1477,7 @@ async function restoreKey(e) {
     const r = await fetch("https://api.polar.sh/v1/customer-portal/license-keys/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, organization_id: POLAR_ORG_ID }) });
     const data = await r.json().catch(() => ({}));
     if (r.ok && data && data.status === "granted") {
-      store.set("yc-pass", { via: "key", key, at: Date.now() }); Sound.hit(); toast("Pass restored. Welcome back."); showArchive();
+      store.set("yc-pass", { via: "key", key, at: Date.now() }); Sound.hit(); toast("Pass restored. Welcome back."); if (SPY) setTimeout(() => location.reload(), 900); else showArchive();
     } else { Sound.miss(); note.textContent = "That key didn't work. Check it against your email and try again."; }
   } catch (err) { note.textContent = "Couldn't reach the switchboard. Check your connection and try again."; }
 }
@@ -1479,7 +1512,7 @@ $("archBtn").addEventListener("click", () => { Sound.click(); openPanel(showArch
 $("statsBtn").addEventListener("click", () => { Sound.click(); openPanel(showStats); });
 $("archBack").addEventListener("click", () => { if (ARCH) { location.href = location.pathname; return; } goBack(); });
 $("statsBack").addEventListener("click", goBack);
-$("unlockBack").addEventListener("click", () => { Sound.click(); showArchive(); });
+$("unlockBack").addEventListener("click", () => { Sound.click(); if (SPY && !hasPass()) location.href = "/"; else showArchive(); });
 $("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL) { Sound.click(); location.href = POLAR_CHECKOUT_URL; } });
 $("keyForm").addEventListener("submit", restoreKey);
 $("toArchive").addEventListener("click", () => { Sound.click(); if (ARCH) location.href = location.pathname; else showArchive(); });
@@ -1523,6 +1556,9 @@ else if (ARCH) showIntro();
 else showConnect();
 if (QS.has("play") && !ARCH) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
 if (ARCH && !hasPass()) { setTimeout(showUnlock, 50); }
+// Spies is for pass holders only: everyone else gets the pass screen, and "Not now" takes them back to the free game
+if (SPY && !hasPass() && !(forced >= 1)) { setTimeout(showUnlock, 50); }
+if (hasPass()) document.querySelectorAll(".modejump .lk").forEach((e) => e.remove());
 
 </script>
 </body>

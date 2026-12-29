@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/">
+<script>window.YC_MODE = "spies";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Call: Spies. One real operation a day</title>
+<meta name="description" content="A real spy operation every day. Five calls, twenty seconds each. Keep your cover, match what the real spies did, then name the operation.">
+<meta property="og:title" content="Your Call: Spies. Would your cover have held?">
+<meta property="og:description" content="Five real decisions from real spy operations. Twenty seconds each. Would you have stayed hidden?">
+<meta name="theme-color" content="#1A0F0B">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playyourcall.com/spies">
+<link rel="canonical" href="https://playyourcall.com/spies">
+<meta property="og:image" content="https://playyourcall.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://playyourcall.com/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
+          --paper:#EFE6D2; --ink:#2A2418; --inkSoft:#5A4E3A; --stamp:#B5401F; --green:#7BD389; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--text); font-family:'Libre Franklin', system-ui, sans-serif; background-color:var(--bg);
+         background-image: radial-gradient(ellipse at 50% -10%, rgba(255,178,63,.16), transparent 55%),
+           linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+         background-size:100% 100%, 28px 28px, 28px 28px; min-height:100vh; }
+  .wrap { max-width:430px; margin:0 auto; min-height:100vh; padding:22px 18px 28px; display:flex; flex-direction:column; gap:18px; }
+  .sec { display:flex; flex-direction:column; flex:1; gap:16px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .brand { display:flex; align-items:center; gap:9px; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:20px; }
+  .q { width:32px; height:32px; border-radius:16px; background:var(--card); color:var(--amber); display:flex; align-items:center; justify-content:center; box-shadow:0 0 18px rgba(255,178,63,.35); font-size:18px; }
+  .pills { display:flex; gap:6px; }
+  .pill { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; background:transparent; }
+  button.pill { cursor:pointer; color:var(--muted); border-color:var(--line); }
+  .muted { color:var(--muted); font-size:13px; }
+  .file { position:relative; background:var(--paper); color:var(--ink); border-radius:6px 6px 14px 14px; padding:22px 20px 20px; box-shadow:0 14px 40px rgba(0,0,0,.45); transform:rotate(-.6deg); margin-top:12px; }
+  .file::before { content:""; position:absolute; top:-12px; left:22px; width:190px; height:16px; background:var(--paper); border-radius:6px 6px 0 0; }
+  .file .tab { position:absolute; top:-10px; left:30px; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; color:var(--inkSoft); letter-spacing:1px; }
+  .tag { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--stamp); text-transform:uppercase; }
+  .file h1 { margin:6px 0 12px; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
+  .story { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:15px; line-height:1.6; color:var(--ink); }
+  .redact { background:var(--ink); color:var(--ink); border-radius:2px; padding:0 4px; user-select:none; }
+  .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:58px; height:58px; border-radius:29px; border:2px solid var(--stamp); color:var(--stamp); font-family:'Courier Prime', monospace; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.85; }
+  .ask { margin:2px 0 0; font-family:'Alfa Slab One', Georgia, serif; font-size:20px; font-weight:700; }
+  .rules { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .rule { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--soft); }
+  .rule b { display:block; font-family:'Courier Prime', monospace; font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:3px; }
+  .meter { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .meter .row { display:flex; justify-content:space-between; font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+  .meter .row span:last-child { color:var(--text); }
+  .mtrack { height:8px; border-radius:4px; background:var(--chip); overflow:hidden; }
+  .mfill { height:8px; background:var(--green); transition:width .7s ease, background .4s; }
+  .mfill.warn { background:var(--amber); } .mfill.bad { background:var(--red); }
+  .timer { display:flex; align-items:center; gap:10px; }
+  .ttrack { flex:1; height:6px; border-radius:3px; background:var(--chip); overflow:hidden; }
+  .tfill { height:6px; background:var(--amber); width:100%; transition:width .1s linear; }
+  .tnum { font-family:'Courier Prime', monospace; font-weight:600; font-size:14px; width:34px; text-align:right; color:var(--amber); }
+  .timer.low .tfill { background:var(--red); } .timer.low .tnum { color:var(--red); animation:pulse .5s ease infinite alternate; }
+  @keyframes pulse { to { opacity:.4; } }
+  .choices { display:flex; flex-direction:column; gap:10px; }
+  .choice { display:flex; gap:14px; align-items:center; text-align:left; min-height:74px; padding:12px 16px; border-radius:16px; border:2px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; font:inherit; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .choice:hover, .choice:focus-visible { border-color:var(--amber); outline:none; transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,178,63,.15); }
+  .choice.slim { min-height:56px; }
+  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .ctitle { display:block; font-weight:600; font-size:16px; }
+  .csub { display:block; font-size:13px; color:var(--muted); margin-top:3px; line-height:1.4; }
+  .label { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--amber); text-transform:uppercase; }
+  h1.big { margin:6px 0 0; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:28px; line-height:1.12; }
+  .stamp { display:inline-block; margin-top:12px; font-family:'Courier Prime', monospace; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
+  .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); }
+  @keyframes stamp { from { transform:rotate(-6deg) scale(2.2); opacity:0; } to { transform:rotate(-6deg) scale(1); opacity:1; } }
+  .loss { font-size:15px; line-height:1.5; color:var(--soft); }
+  .loss b { color:var(--red); font-family:'Courier Prime', monospace; }
+  .loss b.ok { color:var(--green); }
+  .bars { display:flex; flex-direction:column; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .barrow { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; gap:10px; }
+  .barrow span:last-child { font-family:'Courier Prime', monospace; font-weight:600; }
+  .track { height:10px; border-radius:5px; background:var(--chip); overflow:hidden; }
+  .fill { height:10px; border-radius:5px; background:var(--bar); width:0; transition:width .8s ease; }
+  .mine .barrow { color:var(--amber); font-weight:600; } .mine .fill { background:var(--amber); }
+  .hist { font-family:'Courier Prime', monospace; font-size:10px; letter-spacing:1px; color:var(--green); margin-left:6px; }
+  .truth { position:relative; background:var(--paper); color:var(--ink); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.35); transform:rotate(.4deg); }
+  .truth .tag { margin-bottom:8px; }
+  .truth p { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:14.5px; line-height:1.6; color:var(--ink); }
+  .truth h2 { margin:0 0 8px; font-family:'Alfa Slab One', Georgia, serif; font-size:21px; color:var(--ink); }
+  .clues { display:flex; flex-direction:column; gap:8px; }
+  .clue { background:var(--chip); border-left:3px solid var(--amber); border-radius:8px; padding:10px 12px; font-family:'Special Elite', monospace; font-size:14px; color:var(--soft); }
+  .dots { display:flex; gap:6px; }
+  .dot { flex:1; height:6px; border-radius:3px; background:var(--line); }
+  .dot.hit { background:var(--amber); } .dot.miss { background:var(--bar); } .dot.now { background:var(--text); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .pts { font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
+  .stats { display:flex; flex-direction:column; gap:9px; }
+  .stat { display:flex; justify-content:space-between; font-size:14px; color:var(--soft); gap:10px; }
+  .stat span:last-child { font-family:'Courier Prime', monospace; font-weight:600; color:var(--text); white-space:nowrap; }
+  .stat.total { border-top:1px solid var(--line); padding-top:10px; font-weight:600; color:var(--text); }
+  .stat.total span:last-child { color:var(--amber); }
+  .rare { text-align:center; padding:18px 16px; border:2px dashed rgba(255,178,63,.45); border-radius:16px; }
+  .rare .n { font-family:'Alfa Slab One', Georgia, serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
+  .grid5 { display:flex; gap:8px; }
+  .sq { flex:1; height:40px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime', monospace; font-weight:600; color:var(--bg); }
+  .sq.hit { background:var(--amber); }
+  .recap { display:flex; flex-direction:column; gap:9px; }
+  .recap div { font-size:14px; line-height:1.45; color:var(--soft); }
+  .recap b { color:var(--text); }
+  .rankrow { display:flex; justify-content:space-between; align-items:baseline; }
+  .rankname { font-family:'Alfa Slab One', Georgia, serif; font-size:24px; font-weight:700; }
+  .seals { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .s2 { width:48px; height:48px; border-radius:24px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; color:var(--muted); }
+  .s2.played { border-style:solid; border-color:var(--bar); color:var(--soft); }
+  .s2.gold { border:2px solid var(--amber); background:radial-gradient(circle, rgba(255,178,63,.35), rgba(255,178,63,.08)); color:var(--amber); font-size:20px; box-shadow:0 0 16px rgba(255,178,63,.3); }
+  .week { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; }
+  .day { height:28px; border-radius:7px; background:var(--line); }
+  .day.hit { background:var(--amber); } .day.miss { background:var(--bar); }
+  .btn { height:56px; border:none; border-radius:14px; background:var(--amber); color:var(--bg); font-weight:700; font-size:16px; cursor:pointer; font-family:inherit; width:100%; box-shadow:0 8px 24px rgba(255,178,63,.25); }
+  .btn2 { height:46px; border:2px solid var(--line); border-radius:12px; background:transparent; color:var(--text); font-weight:600; font-size:14px; cursor:pointer; font-family:inherit; width:100%; }
+  .btn2:disabled { opacity:.4; cursor:default; }
+  .link { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-radius:14px; border:2px solid var(--line); text-decoration:none; color:var(--text); background:rgba(20,26,40,.6); }
+  .link b { color:var(--amber); }
+  .foot { margin-top:auto; display:flex; flex-direction:column; gap:10px; }
+  .center { text-align:center; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--card); border:1px solid var(--line); padding:10px 16px; border-radius:10px; font-size:14px; display:none; }
+
+  .mini { width:34px; height:34px; display:inline-block; }
+  .bell { display:block; overflow:visible; width:100%; height:auto; user-select:none; -webkit-user-drag:none; transform-origin:50% 95%; }
+  .bell.talk { animation:talk .26s ease-in-out infinite alternate; }
+  @keyframes talk { to { transform:translateY(-3px) scale(1.025, .975); } }
+  .mini .bell { width:34px; }
+  .bell .eyes { transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform:scaleY(1); } 95% { transform:scaleY(.1); } }
+  .bell .rings { opacity:0; }
+  .bell .dial { transform-origin:100px 116px; }
+  .bell.dialing .dial { animation:spin 1s cubic-bezier(.3,.8,.3,1); }
+  @keyframes spin { 0% { transform:rotate(0); } 45% { transform:rotate(220deg); } 100% { transform:rotate(0); } }
+  .bell.ringing { transform-origin:50% 90%; animation:ringshake 3s infinite; }
+  .bell.ringing .handset { animation:ringlift 3s infinite; }
+  .bell.ringing .rings { animation:ringwaves 3s infinite; }
+  .bell.hop { animation:hop .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes hop { 40% { transform:translateY(-10px) rotate(-4deg); } }
+  .ringsec { align-items:center; text-align:center; justify-content:center; gap:14px; }
+  .incoming { font-family:'Courier Prime', monospace; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
+  .bigbell { width:240px; margin:18px auto 6px; filter:drop-shadow(0 20px 40px rgba(216,52,44,.25)); }
+  .caller { font-family:'Alfa Slab One', Georgia, serif; font-size:26px; font-weight:700; }
+  .tagline { font-family:'Special Elite', monospace; color:var(--soft); font-size:15px; }
+  .callbtns { display:flex; gap:14px; width:100%; margin-top:18px; }
+  .callbtns .btn { flex:2; }
+  .decline { flex:1; height:56px; border-radius:14px; border:2px solid var(--line); background:transparent; color:var(--muted); font-weight:600; font-size:15px; cursor:pointer; font-family:inherit; }
+  .answer { background:var(--green) !important; box-shadow:0 8px 28px rgba(123,211,137,.3) !important; animation:glow 1.2s ease infinite alternate; }
+  @keyframes glow { to { box-shadow:0 8px 40px rgba(123,211,137,.6); } }
+  .bubble { position:relative; background:var(--paper); color:var(--ink); border-radius:16px; padding:14px 16px; font-family:'Special Elite', 'Courier New', monospace; font-size:16px; line-height:1.5; min-height:54px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .bubble.up::before { content:""; position:absolute; top:-10px; left:50%; margin-left:-10px; border:10px solid transparent; border-top:0; border-bottom-color:var(--paper); }
+  .say { display:flex; gap:12px; align-items:center; }
+  .say .sbell { width:62px; flex:none; }
+  .say .bubble { flex:1; font-size:14.5px; padding:12px 14px; min-height:0; }
+  .say .bubble::before { content:""; position:absolute; left:-9px; top:50%; margin-top:-9px; border:9px solid transparent; border-left:0; border-right-color:var(--paper); }
+  .briefbell { width:190px; margin:0 auto 8px; }
+  #brief { justify-content:center; }
+  .wrap { position:relative; }
+  #ring .skip, #brief .skip { position:absolute; top:74px; right:18px; font-size:13px; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:7px 12px; }
+  #brief .foot { margin-top:18px; }
+  .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'Courier Prime', monospace; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
+  .fwrap { position:relative; perspective:1400px; margin-top:12px; }
+  .fwrap .file { margin-top:0; }
+  .cover { position:absolute; inset:-2px; z-index:3; border:none; border-radius:6px 6px 14px 14px; cursor:pointer; overflow:hidden;
+           background:linear-gradient(165deg, #DDBB82, #C49A5C); box-shadow:inset 0 0 0 2px rgba(0,0,0,.08), 0 14px 40px rgba(0,0,0,.45);
+           transform:rotate(-.6deg); transform-origin:left center; transition:transform 1s cubic-bezier(.65,0,.35,1), opacity .35s ease .75s;
+           display:flex; align-items:center; justify-content:center; font:inherit; }
+  .cover.open { transform:rotate(-.6deg) rotateY(-125deg); opacity:0; pointer-events:none; }
+  .ctab { position:absolute; top:12px; left:16px; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; letter-spacing:1px; color:#5A4220; }
+  .tape { position:absolute; left:-15%; right:-15%; top:calc(50% - 15px); background:var(--stamp); color:var(--paper); transform:rotate(-7deg); font-family:'Courier Prime', monospace; font-weight:600; font-size:12px; letter-spacing:4px; padding:8px 0; white-space:nowrap; overflow:hidden; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
+  .wax.crack { animation:crack .45s forwards; }
+  @keyframes crack { 30% { transform:scale(1.18) rotate(-10deg); } 100% { transform:scale(.4) rotate(25deg); opacity:0; } }
+  .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
+  .ghost { color:transparent; }
+  .pop { animation:pop .22s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes pop { from { opacity:0; transform:translateY(5px) scale(.97); } to { opacity:1; transform:none; } }
+  .sent { opacity:0; transition:opacity .25s ease; }
+  .sent.on { opacity:1; }
+  .later { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
+  .later.shown { opacity:1; transform:none; pointer-events:auto; }
+
+  /* ===== readability + glow pass ===== */
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:50; background:repeating-linear-gradient(rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+  .story, .truth p, .clue { font-family:'Libre Franklin', system-ui, sans-serif; font-weight:500; font-size:17px; line-height:1.55; color:#1E1910; letter-spacing:0; }
+  .truth p { font-size:16px; }
+  .clue { color:var(--soft); font-size:15.5px; }
+  .bubble { font-family:'Libre Franklin', system-ui, sans-serif; font-weight:600; font-size:17px; line-height:1.45; color:#1E1910; }
+  .say .bubble { font-size:15.5px; }
+  #decide .file, #after .truth, #final .truth { transform:none; }
+  .file .tag, .truth .tag { font-size:12.5px; }
+  .ctitle { font-size:17.5px; font-weight:700; }
+  .csub { font-size:14.5px; color:#C9CFDB; }
+  .loss { font-size:16px; }
+  .label, .incoming, .tag.glow { text-shadow:0 0 12px rgba(255,178,63,.55); }
+  .digital { font-family:'Share Tech Mono', 'Courier Prime', monospace; letter-spacing:1px; }
+  .meter .row span:last-child { font-family:'Share Tech Mono', monospace; font-size:15px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.6); }
+  .pts { text-shadow:0 0 24px rgba(255,178,63,.55); }
+  .stamp.hit { text-shadow:0 0 14px rgba(255,178,63,.6); box-shadow:0 0 18px rgba(255,178,63,.25), inset 0 0 12px rgba(255,178,63,.15); }
+  .stamp.miss { text-shadow:0 0 14px rgba(255,138,122,.6); box-shadow:0 0 18px rgba(255,138,122,.22), inset 0 0 12px rgba(255,138,122,.12); }
+  .choice { background:linear-gradient(180deg, #182033, #131A29); }
+  .choice:hover, .choice:focus-visible { box-shadow:0 0 0 1px rgba(255,178,63,.35), 0 8px 28px rgba(255,178,63,.2); }
+  .letter { box-shadow:0 0 14px rgba(255,178,63,.45); }
+  /* call bar */
+  .callbar { display:flex; align-items:center; gap:12px; background:linear-gradient(180deg, #121A2B, #0F1524); border:1px solid #2B3550; border-radius:16px; padding:8px 14px 8px 8px; box-shadow:0 0 0 1px rgba(123,211,137,.08), 0 10px 30px rgba(0,0,0,.35); }
+  .cb-bell { width:54px; flex:none; }
+  .cb-mid { flex:1; display:flex; flex-direction:column; gap:7px; }
+  .cb-line { font-family:'Share Tech Mono', monospace; font-size:14px; color:var(--green); letter-spacing:1.5px; text-shadow:0 0 10px rgba(123,211,137,.6); }
+  .live { display:inline-block; animation:pulse .7s ease infinite alternate; }
+  .callbar .tnum { width:auto; min-width:64px; font-family:'Share Tech Mono', monospace; font-size:30px; color:var(--amber); text-shadow:0 0 14px rgba(255,178,63,.7); }
+  .callbar.low { border-color:rgba(255,138,122,.6); box-shadow:0 0 22px rgba(255,138,122,.25); }
+  .callbar.low .tnum { color:var(--red); text-shadow:0 0 16px rgba(255,138,122,.8); animation:pulse .5s ease infinite alternate; }
+  .callbar.low .cb-line { color:var(--red); text-shadow:0 0 10px rgba(255,138,122,.6); }
+  .callbar.low .tfill { background:var(--red); }
+  /* incoming line between decisions */
+  #line { align-items:center; justify-content:center; text-align:center; gap:10px; cursor:pointer; }
+  .linebell { width:190px; margin:8px auto; filter:drop-shadow(0 18px 40px rgba(216,52,44,.3)); }
+  .lineno { font-family:'Share Tech Mono', monospace; font-size:44px; color:var(--amber); text-shadow:0 0 22px rgba(255,178,63,.7); }
+  .linewhen { font-family:'Alfa Slab One', Georgia, serif; font-size:20px; font-weight:700; }
+  /* Bellamy movement */
+  .bell.idle:not(.ringing):not(.talk):not(.hop):not(.pop):not(.panic) { animation:idle 2.8s ease-in-out infinite; }
+  @keyframes idle { 0%, 100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-4px) rotate(-1.6deg); } }
+  .bell.pop { animation:pop .38s cubic-bezier(.3,1.7,.5,1); }
+  @keyframes pop { 0% { transform:scale(.86, 1.1); } 60% { transform:scale(1.08, .94); } 100% { transform:scale(1); } }
+  .bell.panic { animation:panic .11s linear infinite alternate; }
+  @keyframes panic { from { transform:rotate(-5deg) translateY(-1px); } to { transform:rotate(5deg) translateY(1px); } }
+  /* Crossed Line bonus */
+  .radio { background:radial-gradient(ellipse at 50% 0%, rgba(123,211,137,.1), transparent 70%), #0E1422; border:1px solid #2B3550; border-radius:16px; padding:16px; }
+  .intercept { margin:10px 0 14px; font-family:'Share Tech Mono', monospace; font-size:17px; line-height:1.55; color:#CFF5D6; text-shadow:0 0 8px rgba(123,211,137,.45); }
+  .slots { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+  .slot { width:min(27px, 7vw); height:38px; border-radius:7px; border:1.5px solid #34405E; background:#0A0F1A; display:flex; align-items:center; justify-content:center; font-family:'Share Tech Mono', monospace; font-size:20px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.8); }
+  .slot.static { color:transparent; text-shadow:none; background:repeating-linear-gradient(90deg, #1A2236 0 2px, #0A0F1A 2px 4px); animation:fuzz .25s steps(2) infinite; }
+  @keyframes fuzz { 50% { background-position:2px 0; opacity:.8; } }
+  .slot.gap { border:none; background:none; width:10px; }
+  .slot.won { border-color:var(--green); box-shadow:0 0 14px rgba(123,211,137,.5); animation:flip .5s ease both; }
+  .slot.lost { color:var(--red); border-color:rgba(255,138,122,.6); text-shadow:0 0 10px rgba(255,138,122,.8); }
+  @keyframes flip { from { transform:rotateX(90deg); } to { transform:none; } }
+  .bonusform { display:flex; gap:10px; }
+  .bonusform input { flex:1; min-width:0; height:56px; border-radius:14px; border:2px solid #34405E; background:#0A0F1A; color:var(--text); font-family:'Share Tech Mono', monospace; font-size:20px; padding:0 14px; outline:none; letter-spacing:1px; }
+  .bonusform input:focus { border-color:var(--green); box-shadow:0 0 16px rgba(123,211,137,.3); }
+  .bonusform .btn { width:auto; padding:0 20px; }
+  .tries { display:flex; gap:6px; justify-content:center; }
+  .try { width:10px; height:10px; border-radius:5px; background:var(--green); box-shadow:0 0 8px rgba(123,211,137,.8); }
+  .try.used { background:var(--line); box-shadow:none; }
+  .shake { animation:shakeX .35s ease; }
+  .guesses { display:flex; flex-direction:column; gap:6px; }
+  .guess { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; background:#0E1422; border:1px solid #2B3550; font-family:'Share Tech Mono', monospace; font-size:16px; animation:pop .3s ease; }
+  .guess span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .guess b { font-weight:400; letter-spacing:1px; font-size:14px; }
+  .guess.wrong { color:var(--red); border-color:rgba(255,138,122,.45); } .guess.wrong b { text-shadow:0 0 10px rgba(255,138,122,.7); }
+  .guess.part { color:var(--amber); border-color:rgba(255,178,63,.5); } .guess.part b { text-shadow:0 0 10px rgba(255,178,63,.7); }
+  .guess.right { color:var(--green); border-color:rgba(123,211,137,.6); } .guess.right b { text-shadow:0 0 10px rgba(123,211,137,.8); }
+  @keyframes shakeX { 20%, 60% { transform:translateX(-8px); } 40%, 80% { transform:translateX(8px); } }
+
+  /* ===== launch build ===== */
+  .pill.icon { display:flex; align-items:center; padding:5px 8px; }
+  .pill.icon.off .waves { opacity:.15; }
+  .daypill { margin-left:8px; vertical-align:middle; font-size:10px; padding:3px 7px; border:1px solid rgba(255,178,63,.4); }
+  .brand { font-family:'Alfa Slab One', Georgia, serif; font-weight:900; letter-spacing:-.2px; text-transform:uppercase; font-size:17px; white-space:nowrap; }
+  .pills { gap:5px; }
+  .pills .pill { font-size:11px; padding:5px 8px; }
+  .daypill { display:none; }
+  h1.big, .file h1, .caller, .ask { font-family:'Alfa Slab One', Georgia, serif; font-weight:800; letter-spacing:-.3px; }
+  .briefing { margin:0; padding:0; list-style:none; counter-reset:b; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .briefing li { counter-increment:b; display:flex; gap:12px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:15px; color:var(--soft); line-height:1.45; }
+  .briefing li::before { content:"0" counter(b); font-family:'Share Tech Mono', monospace; color:var(--amber); font-size:15px; padding-top:1px; }
+  .briefing b { color:var(--text); }
+  .nextcall { text-align:center; font-family:'Share Tech Mono', monospace; font-size:15px; color:var(--muted); letter-spacing:1px; }
+  .nextcall b { color:var(--amber); font-weight:400; font-size:18px; }
+  .small { font-size:13px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  .archlist { display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .arow { display:flex; align-items:center; gap:12px; padding:13px 4px; border:none; border-bottom:1px solid var(--line); background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; width:100%; }
+  .arow:hover, .arow:focus-visible { background:rgba(255,178,63,.06); outline:none; }
+  .arow .no { font-family:'Share Tech Mono', monospace; color:var(--amber); width:46px; flex:none; }
+  .arow .nm { flex:1; font-weight:600; }
+  .arow .rt { font-family:'Share Tech Mono', monospace; font-size:13px; color:var(--muted); }
+  .arow .lock { font-family:'Courier Prime', monospace; font-size:11px; letter-spacing:1px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
+  .pass { border-color:rgba(255,178,63,.45); background:linear-gradient(180deg, #19202F, #121827); }
+  .passprice { display:flex; align-items:baseline; gap:10px; margin:6px 0 10px; }
+  .passprice span:first-child { font-family:'Alfa Slab One', Georgia, serif; font-weight:900; font-size:40px; color:var(--amber); }
+  .perks { margin:0 0 14px; padding-left:18px; color:var(--soft); font-size:15px; line-height:1.6; }
+  .statgrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .statgrid div { background:var(--card); padding:14px 10px; text-align:center; }
+  .statgrid b { display:block; font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); }
+  .statgrid span { font-size:12px; color:var(--muted); }
+  .archtag { display:inline-block; margin-bottom:6px; font-family:'Courier Prime', monospace; font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--amber); padding:2px 7px; border-radius:3px; }
+  .switchboard { width:100%; max-width:300px; margin:0 auto; border:1px solid #2B3550; border-radius:14px; background:linear-gradient(180deg, #121A2B, #0D1322); padding:6px 14px; box-shadow:0 14px 40px rgba(0,0,0,.4); }
+  .sbrow { display:flex; align-items:center; gap:12px; padding:11px 0; font-family:'Share Tech Mono', monospace; font-size:15px; letter-spacing:1.5px; color:var(--muted); }
+  .sbrow + .sbrow { border-top:1px solid var(--line); }
+  .sbstat { margin-left:auto; }
+  .lamp { width:12px; height:12px; border-radius:6px; background:#3A1714; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); }
+  .lamp.on { background:#FF4A3D; box-shadow:0 0 12px #FF4A3D, 0 0 28px rgba(255,74,61,.6); animation:blinkLamp .6s steps(2) infinite; }
+  .sbrow:first-child { color:var(--text); }
+  .sbrow:first-child .sbstat { color:#FF6A5F; text-shadow:0 0 10px rgba(255,74,61,.6); }
+  @keyframes blinkLamp { 50% { opacity:.25; } }
+  #connect { cursor:pointer; }
+
+  /* ===== exchange theme: walnut, bakelite, brass ===== */
+  :root { --bg:#1A0F0B; --card:#261712; --line:#40291F; --chip:#311F18; --text:#F4EADB; --soft:#E6D8C3; --muted:#BBA88F; --amber:#E9B44C; --red:#E8664F; --bar:#5E4637; --green:#93C47D;
+          --paper:#F1E6CF; --ink:#261C12; --inkSoft:#5C4A35; --stamp:#B23A20; --brass:#C9A15A; --bake:#9E2A1A; }
+  body { font-family:'Libre Franklin', system-ui, sans-serif;
+         background-color:var(--bg);
+         background-image: radial-gradient(ellipse at 50% 0%, rgba(233,180,76,.10), transparent 60%),
+           radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.55), transparent 60%),
+           repeating-linear-gradient(90deg, rgba(255,235,210,.018) 0 2px, transparent 2px 9px, rgba(0,0,0,.05) 9px 11px, transparent 11px 23px);
+         background-size:auto; }
+  body::after { background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  h1.big, .file h1, .caller, .ask, .brand, .pts, .rankname, .linewhen, .passprice span:first-child, .letter, .rare .n, .truth h2, .wax { font-family:'Alfa Slab One', Georgia, serif; font-weight:400; letter-spacing:0; }
+  .brand { font-size:19px; text-transform:none; letter-spacing:.2px; }
+  .file h1 { font-size:29px; }
+  /* panels: enamel, not glass */
+  .meter, .card, .bars, .callbar, .radio, .switchboard, .statgrid, .rule, .toast { border-radius:6px; border:1px solid #4A3125; background:linear-gradient(180deg, #2A1913, #22140F); box-shadow:inset 0 1px 0 rgba(255,230,200,.05), 0 3px 0 #0E0806, 0 10px 24px rgba(0,0,0,.35); }
+  .callbar { padding:8px 14px 8px 8px; }
+  .file, .truth, .bubble { border-radius:3px; }
+  .file { border-radius:3px 3px 3px 3px; }
+  .cover { border-radius:3px; }
+  /* labels: typed, not glowing */
+  .label, .tag, .incoming, .meter .row, .skip, .hint, .ctab, .file .tab, .archtag, .arow .lock, .hist { font-family:'Courier Prime', 'Courier New', monospace; font-weight:700; }
+  .label, .incoming, .tag.glow { text-shadow:none; }
+  .label { color:var(--brass); letter-spacing:1.5px; }
+  /* nav: engraved brass plates */
+  .pill, button.pill { font-family:'Courier Prime', monospace; font-weight:700; border-radius:3px; border:1px solid #6B5026; color:var(--brass); background:linear-gradient(180deg, #2E1D15, #23150F); box-shadow:inset 0 1px 0 rgba(255,220,160,.08); }
+  /* buttons: red bakelite push buttons */
+  .btn { border-radius:8px; background:linear-gradient(180deg, #C2402A, var(--bake)); color:#FBEBD3; font-family:'Alfa Slab One', Georgia, serif; font-weight:400; font-size:17px; letter-spacing:.3px; box-shadow:inset 0 1px 0 rgba(255,210,180,.35), 0 5px 0 #5E160C, 0 12px 22px rgba(0,0,0,.4); transition:transform .08s ease, box-shadow .08s ease; }
+  .btn:active { transform:translateY(4px); box-shadow:inset 0 1px 0 rgba(255,210,180,.3), 0 1px 0 #5E160C, 0 4px 10px rgba(0,0,0,.4); }
+  .btn:disabled { filter:grayscale(.7); opacity:.6; }
+  .btn2, .decline { border-radius:8px; border:2px solid #4A3125; }
+  .answer { background:linear-gradient(180deg, #5E8E4C, #436B35) !important; box-shadow:inset 0 1px 0 rgba(220,255,200,.3), 0 5px 0 #233A1B, 0 0 26px rgba(147,196,125,.25) !important; }
+  /* choices: switchboard jacks */
+  .choice { border-radius:6px; border:1px solid #4A3125; background:linear-gradient(180deg, #2B1A14, #21130E); box-shadow:inset 0 1px 0 rgba(255,230,200,.05), 0 3px 0 #0E0806; }
+  .choice:hover, .choice:focus-visible { border-color:var(--brass); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,230,200,.06), 0 4px 0 #0E0806, 0 0 0 1px rgba(201,161,90,.35); }
+  .choice:active { transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,230,200,.05), 0 1px 0 #0E0806; }
+  .letter { width:44px; height:44px; border-radius:50%; color:#F4EADB; font-size:18px; background:radial-gradient(circle, #0D0705 0 46%, #E2C07A 49%, #B48D45 58%, #6B5026 66%, #3B2A15 72%, #2A1A12 74%); box-shadow:0 2px 3px rgba(0,0,0,.5); }
+  .csub { color:#CDBCA4; }
+  .ctitle { font-weight:700; }
+  /* stamps */
+  .stamp { font-family:'Courier Prime', monospace; font-weight:700; border-radius:3px; border-width:3px; text-shadow:none !important; box-shadow:none !important; }
+  .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); } .stamp.beat { color:var(--green); }
+  /* glow only on the instruments */
+  .pts { text-shadow:0 0 18px rgba(233,180,76,.35); }
+  .letter { text-shadow:none; }
+  /* rank seals, week squares */
+  .sq, .day, .s2 { border-radius:4px; }
+  .s2 { border-radius:50%; }
+  .rare { border-radius:6px; border-color:rgba(201,161,90,.45); }
+  .link { border-radius:6px; border:1px solid #4A3125; background:#22140F; }
+  .clue { border-radius:3px; background:#2A1913; border-left-color:var(--brass); font-family:'Special Elite', 'Courier New', monospace; font-size:15px; }
+  /* Bellamy's note */
+  .memo { position:relative; background:var(--paper); color:var(--ink); padding:22px 20px 16px; border-radius:2px; transform:rotate(.8deg); box-shadow:0 12px 28px rgba(0,0,0,.45); font-family:'Special Elite', 'Courier New', monospace; font-size:15.5px; line-height:1.5;
+          background-image:repeating-linear-gradient(transparent 0 25px, rgba(60,90,140,.13) 25px 26px); background-position:0 12px; }
+  .memo::before { content:""; position:absolute; top:-9px; left:50%; width:86px; height:22px; margin-left:-43px; background:rgba(233,214,170,.75); transform:rotate(-3deg); box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .memohead { font-family:'Courier Prime', monospace; font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--stamp); margin-bottom:8px; }
+  .memo p { margin:0 0 8px; }
+  .memo .sig { margin:4px 0 0; text-align:right; font-size:22px; transform:rotate(-4deg); color:#2C3E6B; }
+  /* keep the file's inside hidden until the seal breaks */
+  .fwrap:has(.cover:not(.open)) .seal, .fwrap:has(.cover:not(.open)) .file .tab, .fwrap:has(.cover:not(.open)) .file::before { visibility:hidden; }
+  .tape { letter-spacing:3px; }
+
+  /* ===== mode switch: neon sign in the corner ===== */
+  .modejump { position:fixed; right:16px; bottom:16px; z-index:40; display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none; color:#FF4FA0; padding:8px 10px 6px; border-radius:8px; background:rgba(12,8,12,.55); border:1px solid rgba(255,79,160,.25); box-shadow:0 0 18px rgba(255,79,160,.12), inset 0 0 12px rgba(255,79,160,.06); transition:opacity .3s ease, transform .15s ease; }
+  .modejump:hover { transform:translateY(-2px); }
+  .modejump svg { width:42px; height:26px; overflow:visible; filter:drop-shadow(0 0 2px #FF4FA0) drop-shadow(0 0 8px rgba(255,79,160,.8)); animation:neon 7s infinite; }
+  .modejump span { font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; text-shadow:0 0 6px rgba(255,79,160,.9); }
+  .modejump.back { color:#E9B44C; border-color:rgba(233,180,76,.3); box-shadow:0 0 18px rgba(233,180,76,.12); }
+  .modejump.back svg { filter:drop-shadow(0 0 2px #E9B44C) drop-shadow(0 0 8px rgba(233,180,76,.7)); }
+  .modejump.back span { text-shadow:0 0 6px rgba(233,180,76,.9); }
+  @keyframes neon { 0%, 91%, 94%, 100% { opacity:1; } 92% { opacity:.35; } 93% { opacity:.85; } 95% { opacity:.5; } }
+  body.playing .modejump { opacity:0; pointer-events:none; }
+  body:not(.playing) .wrap { padding-bottom:104px; }
+  /* ===== heists: same exchange, after dark ===== */
+  body.heist { --bg:#0D0A10; --card:#1A1218; --line:#33222D; --chip:#24171F; --brass:#FF5CA8; --green:#5BE39A;
+         background-color:var(--bg);
+         background-image: radial-gradient(ellipse at 85% -5%, rgba(255,79,160,.16), transparent 45%), radial-gradient(ellipse at 0% 110%, rgba(80,120,255,.10), transparent 50%),
+           repeating-linear-gradient(90deg, rgba(255,220,240,.012) 0 2px, transparent 2px 9px, rgba(0,0,0,.05) 9px 11px, transparent 11px 23px); }
+  body.heist .label { color:#FF6FB2; text-shadow:0 0 10px rgba(255,79,160,.45); }
+  body.heist .pill, body.heist button.pill { color:#FF8CC3; border-color:rgba(255,79,160,.4); }
+  body.heist .mfill { background:var(--green); }
+  body.heist .meter .row span:last-child { color:var(--green); text-shadow:0 0 10px rgba(91,227,154,.6); }
+  .heisttag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#FF4FA0; text-shadow:0 0 6px rgba(255,79,160,.9), 0 0 14px rgba(255,79,160,.5); }
+  .modes { position:fixed; right:16px; bottom:16px; z-index:40; display:flex; gap:10px; align-items:flex-end; transition:opacity .3s ease; }
+  .modes .modejump { position:static; }
+  body.playing .modes { opacity:0; pointer-events:none; }
+  .modejump .lk { width:8px; height:9px; margin-left:4px; vertical-align:-1px; filter:none; animation:none; }
+  .modejump.spyjump { color:#5CC8FF; border-color:rgba(92,200,255,.28); box-shadow:0 0 18px rgba(92,200,255,.12), inset 0 0 12px rgba(92,200,255,.06); }
+  .modejump.spyjump svg:not(.lk) { filter:drop-shadow(0 0 2px #5CC8FF) drop-shadow(0 0 8px rgba(92,200,255,.8)); animation:neon 9s 2s infinite; }
+  .modejump.spyjump span { text-shadow:0 0 6px rgba(92,200,255,.9); }
+  /* ===== spies: same exchange, cold-war blue ===== */
+  body.spies { --bg:#070C12; --card:#0F1822; --line:#1D2E3F; --chip:#122130; --brass:#5CC8FF; --green:#9BE7C4;
+         background-color:var(--bg);
+         background-image: radial-gradient(ellipse at 85% -5%, rgba(92,200,255,.15), transparent 45%), radial-gradient(ellipse at 0% 110%, rgba(200,230,255,.06), transparent 50%),
+           repeating-linear-gradient(0deg, rgba(220,240,255,.014) 0 1px, transparent 1px 4px); }
+  body.spies .label { color:#7AD3FF; text-shadow:0 0 10px rgba(92,200,255,.45); }
+  body.spies .pill, body.spies button.pill { color:#9ADCFF; border-color:rgba(92,200,255,.4); }
+  body.spies .mfill { background:var(--green); }
+  body.spies .meter .row span:last-child { color:var(--green); text-shadow:0 0 10px rgba(155,231,196,.6); }
+  body.spies .meter, body.spies .card, body.spies .bars, body.spies .callbar, body.spies .radio, body.spies .switchboard, body.spies .statgrid, body.spies .rule, body.spies .toast { border-color:#22384D; background:linear-gradient(180deg, #11202E, #0C1824); box-shadow:inset 0 1px 0 rgba(200,230,255,.05), 0 3px 0 #04080C, 0 10px 24px rgba(0,0,0,.4); }
+  body.heist .meter, body.heist .card, body.heist .bars, body.heist .callbar, body.heist .radio, body.heist .switchboard, body.heist .statgrid, body.heist .rule, body.heist .toast { border-color:#3A2333; background:linear-gradient(180deg, #1E1219, #170E14); box-shadow:inset 0 1px 0 rgba(255,200,230,.05), 0 3px 0 #070407, 0 10px 24px rgba(0,0,0,.4); }
+  .spytag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#5CC8FF; text-shadow:0 0 6px rgba(92,200,255,.9), 0 0 14px rgba(92,200,255,.5); }
+  [hidden] { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .pop, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
+</style>
+</head>
+<body class="spies">
+<main class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mini" data-bell="neutral"></span><span>Your Call<span class="spytag">SPIES</span><span class="pill daypill" id="streak">DAY 1</span></span></div>
+    <div class="pills">
+      <button type="button" class="pill" id="archBtn">ARCHIVE</button>
+      <button type="button" class="pill" id="statsBtn">STATS</button>
+      <button type="button" class="pill icon" id="snd" aria-label="Turn sound off"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 7h3l4-3v12l-4-3H3z" fill="currentColor"/><path class="waves" d="M13 7c1.2 1.6 1.2 4.4 0 6M15.5 5c2.4 3 2.4 7 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Tap to connect: browsers only allow sound after a tap, so this gets the ring heard -->
+  <section id="connect" class="sec ringsec" hidden>
+    <div class="switchboard">
+      <div class="sbrow"><span class="lamp on"></span><span>LINE 1</span><span class="sbstat">INCOMING</span></div>
+      <div class="sbrow"><span class="lamp"></span><span>LINE 2</span><span class="sbstat">—</span></div>
+      <div class="sbrow"><span class="lamp"></span><span>LINE 3</span><span class="sbstat">—</span></div>
+    </div>
+    <div class="caller" style="margin-top:18px">You've got a call.</div>
+    <div class="muted" id="connectSub">Case file No. 001</div>
+    <button type="button" class="btn" id="connectBtn" style="margin-top:22px">Put it through</button>
+    <div class="muted" style="margin-top:4px">Sound on. It's a phone call.</div>
+  </section>
+
+  <!-- Incoming call -->
+  <section id="ring" class="sec ringsec" hidden>
+    <button type="button" class="skip" id="skipRing">SKIP INTRO ›</button>
+    <div class="incoming">INCOMING CALL</div>
+    <div class="bigbell" data-bell="neutral" id="ringBell"></div>
+    <div class="caller">Secure line</div>
+    <div class="muted" id="ringSub">File 001. Number withheld.</div>
+    <div class="callbtns">
+      <button type="button" class="decline" id="decline">Decline</button>
+      <button type="button" class="btn answer" id="answer">Answer</button>
+    </div>
+    <div class="tagline">Your handler's on the line. It's your call.</div>
+  </section>
+
+  <!-- Bellamy's briefing -->
+  <section id="brief" class="sec" hidden>
+    <button type="button" class="skip" id="skipBrief">SKIP CALL ›</button>
+    <div class="briefbell" data-bell="neutral" id="briefBell"></div>
+    <div class="bubble up" id="briefWrap"><div class="tag" id="briefTag" style="margin-bottom:6px">ON THE LINE</div><div id="briefText" role="status" aria-live="polite"></div></div>
+    <div class="foot"><button type="button" class="btn later" id="toFile">Open the file</button></div>
+  </section>
+
+  <!-- The case file -->
+  <section id="intro" class="sec" hidden>
+    <div class="fwrap">
+      <div class="file">
+        <span class="tab">CLASSIFIED</span>
+        <div class="seal" aria-hidden="true">TRUE<br>STORY</div>
+        <div class="tag" id="tag"></div>
+        <h1 id="title"></h1>
+        <p class="story" id="story"><span id="storyTyped"></span><span class="ghost" id="storyGhost"></span></p>
+      </div>
+      <button type="button" class="cover" id="cover" aria-label="Break the seal and open the file">
+        <span class="ctab" id="coverTab">CASE FILE No. 001</span>
+        <span class="tape" aria-hidden="true">DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN</span>
+        <span class="wax" id="wax" aria-hidden="true">YC</span>
+        <span class="hint">TAP TO BREAK THE SEAL</span>
+      </button>
+    </div>
+    <div class="meter later" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
+    <div class="memo later">
+      <div class="memohead">From the desk of Bellamy</div>
+      <p>Five calls are coming through. All real operations.</p>
+      <p>You get twenty seconds a call. Let one ring out and I'll pick for you, and you won't like what I pick.</p>
+      <p>Keep your people safe and your cover intact. Not every spy managed it.</p>
+      <p>Then tell me which operation it was.</p>
+      <p class="sig">B.</p>
+    </div>
+    <div class="foot later">
+      <button type="button" class="btn" id="start">Take the first call</button>
+    </div>
+  </section>
+
+  <!-- A decision -->
+  <section id="decide" class="sec" hidden>
+    <div class="dots" id="dots1"></div>
+    <div class="callbar" id="timer">
+      <div class="cb-bell" data-bell="neutral" id="callBell"></div>
+      <div class="cb-mid"><div class="cb-line"><span class="live">●</span> <span id="lineLabel">LINE 1 LIVE</span></div><div class="ttrack"><div class="tfill" id="tFill"></div></div></div>
+      <div class="tnum" id="tNum">0:20</div>
+    </div>
+    <div class="meter"><div class="row"><span id="m1Label"></span><span id="m1Val"></span></div><div class="mtrack"><div class="mfill" id="m1Fill"></div></div></div>
+    <div class="file">
+      <span class="tab" id="stepTab">DECISION 1 OF 5</span>
+      <div class="tag" id="stepWhen"></div>
+      <p class="story" id="stepSetup" style="margin-top:8px"></p>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- Incoming line before each decision -->
+  <section id="line" class="sec" hidden>
+    <div class="incoming">INCOMING CALL</div>
+    <div class="linebell" data-bell="ringing" id="lineBell"></div>
+    <div class="lineno" id="lineNo">LINE 1</div>
+    <div class="linewhen" id="lineWhen"></div>
+    <div class="muted">Tap to pick up</div>
+  </section>
+
+  <!-- After a decision -->
+  <section id="after" class="sec" hidden>
+    <div class="dots" id="dots2"></div>
+    <div class="meter"><div class="row"><span id="m2Label"></span><span id="m2Val"></span></div><div class="mtrack"><div class="mfill" id="m2Fill"></div></div></div>
+    <div>
+      <div class="label" id="afterLabel"></div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <div class="loss" id="loss"></div>
+    <div class="say"><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
+    <div class="bars"><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
+    <div class="truth">
+      <div class="tag">Declassified: what the real spies did</div>
+      <p id="truth"></p>
+    </div>
+    <div class="foot"><button type="button" class="btn" id="next">Next decision</button></div>
+  </section>
+
+  <!-- Identify the event -->
+  <section id="identify" class="sec" hidden>
+    <div class="dots" id="dots3"></div>
+    <div class="file">
+      <span class="tab">FINAL QUESTION</span>
+      <div class="tag">Operation classified</div>
+      <h1 style="margin-bottom:6px">Which operation was this?</h1>
+      <p class="story">Name it for up to 150 points. Each clue you open costs 40.</p>
+    </div>
+    <div class="say"><div class="sbell" data-bell="smug" id="idBell"></div><div class="bubble" id="idSay">Right then. Who do you reckon it was?</div></div>
+    <div class="clues" id="clues"></div>
+    <button type="button" class="btn2" id="clueBtn">Open a clue (−40 pts)</button>
+    <div class="choices" id="idChoices"></div>
+  </section>
+
+  <!-- Crossed Line bonus -->
+  <section id="bonus" class="sec" hidden>
+    <div class="incoming">CROSSED LINE: BONUS ROUND</div>
+    <div class="say"><div class="sbell" data-bell="shocked" id="bonusBell"></div><div class="bubble" id="bonusSay"></div></div>
+    <div class="radio">
+      <div class="label">Intercepted transmission</div>
+      <p class="intercept" id="bonusText"></p>
+      <div class="slots" id="slots"></div>
+    </div>
+    <form class="bonusform" id="bonusForm" autocomplete="off">
+      <input id="bonusInput" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Missing name…" aria-label="Your answer">
+      <button type="submit" class="btn" id="bonusSend">Send</button>
+    </form>
+    <div class="tries" id="tries"></div>
+    <div class="guesses" id="guesses"></div>
+    <div class="muted center" id="bonusNote">3 tries. After every miss, a bit more of the static clears.</div>
+    <div class="foot">
+      <button type="button" class="btn" id="bonusDone" hidden>See your results</button>
+      <button type="button" class="btn2" id="bonusSkip">Hang up (skip the bonus)</button>
+    </div>
+  </section>
+
+  <!-- Archive -->
+  <section id="archive" class="sec" hidden>
+    <div><div class="label">The Switchboard</div><h1 class="big">Past calls</h1>
+    <div class="muted" id="archNote" style="margin-top:6px;font-size:15px"></div></div>
+    <div class="archlist" id="archList"></div>
+    <div class="foot"><button type="button" class="btn2" id="archBack">Back to today</button></div>
+  </section>
+
+  <!-- Unlock -->
+  <section id="unlock" class="sec" hidden>
+    <div class="say"><div class="sbell" data-bell="smug" id="unlockBell"></div><div class="bubble">Missed a few calls? I kept them all. And there's a private line. For a small fee, obviously.</div></div>
+    <div class="card pass">
+      <div class="label">Switchboard Pass</div>
+      <div class="passprice"><span id="passPrice">£2.99</span><span class="muted">one-off, yours forever</span></div>
+      <ul class="perks">
+        <li>Spies: a real spy operation every day, pass holders only</li>
+        <li>Every past case file in History, Heists and Spies</li>
+        <li>New ones added every single day. Replay the ones you got wrong</li>
+        <li>Helps keep the daily game free for everyone</li>
+      </ul>
+      <button type="button" class="btn" id="buyBtn">Get the pass</button>
+      <div class="muted center" id="buyNote" style="margin-top:8px">Secure checkout by Polar. You'll get a key by email to use on other devices.</div>
+    </div>
+    <div class="card">
+      <div class="label" style="margin-bottom:8px">Already got one?</div>
+      <form class="bonusform" id="keyForm" autocomplete="off">
+        <input id="keyInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your pass key" aria-label="Pass key">
+        <button type="submit" class="btn">Restore</button>
+      </form>
+      <div class="muted" id="keyNote" style="margin-top:8px"></div>
+    </div>
+    <div class="foot"><button type="button" class="btn2" id="unlockBack">Not now</button></div>
+  </section>
+
+  <!-- Stats -->
+  <section id="statsPanel" class="sec" hidden>
+    <div><div class="label">Your record</div><h1 class="big" id="statRank"></h1><div class="muted" id="statPts" style="margin-top:6px;font-size:15px"></div></div>
+    <div class="statgrid" id="statGrid"></div>
+    <div class="card"><div class="label">Gold seals</div><div class="seals" id="statSeals"></div></div>
+    <div class="foot"><button type="button" class="btn2" id="statsBack">Back</button></div>
+  </section>
+
+  <!-- Final -->
+  <section id="final" class="sec" hidden>
+    <div>
+      <div class="label" id="finalLabel"></div>
+      <h1 class="big" id="headline"></h1>
+      <div class="muted" id="subline" style="margin-top:6px;font-size:15px"></div>
+    </div>
+    <div class="say"><div class="sbell" data-bell="neutral" id="finalBell"></div><div class="bubble" id="finalSay"></div></div>
+    <div class="grid5" id="grid5"></div>
+    <div class="card">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px"><span class="pts" id="total">0</span><span class="muted" style="font-size:16px">points</span></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="rare" id="rare" hidden>
+      <div class="label">How rare was your path?</div>
+      <div class="n" id="rareN"></div>
+      <div class="muted" id="rareSub"></div>
+    </div>
+    <div class="truth">
+      <div class="tag">Case closed: this was</div>
+      <h2 id="reveal"></h2>
+      <p id="ending"></p>
+    </div>
+    <div class="card">
+      <div class="label" style="margin-bottom:10px">Your calls</div>
+      <div class="recap" id="recap"></div>
+    </div>
+    <div class="card">
+      <div class="label">Your rank</div>
+      <div class="rankrow" style="margin-top:6px"><span class="rankname" id="rank"></span><span class="muted" id="career"></span></div>
+      <div class="mtrack" style="margin-top:10px"><div class="mfill" id="rankFill" style="background:var(--amber)"></div></div>
+      <div class="muted" id="rankNext" style="margin-top:8px"></div>
+      <div class="seals" id="seals"></div>
+      <div class="muted" id="sealNote" style="margin-top:10px"></div>
+    </div>
+    <div>
+      <div class="muted" style="margin-bottom:8px">Your last 7 days</div>
+      <div class="week" id="week"></div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn" id="share">Share your result</button>
+      <div class="nextcall" id="nextCall"></div>
+      <button type="button" class="btn2" id="toArchive">Play past calls</button>
+      <a class="small center" href="about.html">How it works / Privacy / Contact</a>
+    </div>
+  </section>
+<nav class="modes" id="modes"><a class="modejump back" href="/" aria-label="Back to Your Call: History"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M22 4h20M22 36h20M24 4c0 9 16 11 16 16s-16 7-16 16M40 4c0 9-16 11-16 16s16 7 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HISTORY</span></a><a class="modejump heistjump" href="/heist" aria-label="Play Your Call: Heists"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M3 13c9-8 21-8 29-2 8-6 20-6 29 2-1 13-8 21-17 21-6 0-10-4-12-9-2 5-6 9-12 9C11 34 4 26 3 13z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 19c3-4 9-4 12 0-3 4-9 4-12 0zM40 19c3-4 9-4 12 0-3 4-9 4-12 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>HEISTS</span></a></nav>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="spy-cases.js"></script>
+<script>
+// ===== SETTINGS =====
+// Paste your two Supabase values here (Project URL and the publishable/anon key). Never the service_role or secret key.
+const SUPABASE_URL = "https://oasregznjgksbgzkrieo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vjhzrkaOFQixD0knH5RNhg_vcUKjk7b"; // public key, safe in the page
+const MODE = window.YC_MODE || "history"; // heist.html and spies.html set this before the game loads
+const HEIST = MODE === "heist", SPY = MODE === "spies";
+const PFX = HEIST ? "yh-" : SPY ? "ys-" : "yc-"; // saved progress is kept separate per mode
+const BELL = HEIST ? "bellamy-heist-" : SPY ? "bellamy-" : "bellamy-"; // Spies uses plain Bellamy until his spy art is added
+const START_DATE = HEIST ? "2026-12-14" : SPY ? "2026-12-14" : "2026-12-13"; // Day 1 for each mode (backdated so the archive starts with 15 days)
+// Switchboard Pass (Polar). Paste the checkout link and organisation ID from your Polar dashboard. Both are public values.
+// In Polar, set the product's success URL to: <your site>/?checkout_id={CHECKOUT_ID}
+const POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_XR2oW70DMRgFcnA4E4BOMJVqrORPgfyclyH8S2Oc0z7";
+const POLAR_ORG_ID = "215c427a-c221-4668-97e7-bbc95f1f81bb";
+const PASS_PRICE = "£2.99";
+const TIME_LIMIT = 20;            // seconds per decision
+const CLUE_COST = 40;
+const RANKS = SPY ? [[0, "Asset"], [800, "Courier"], [2000, "Field Agent"], [4000, "Case Officer"], [7500, "Station Chief"], [12000, "Spymaster"], [20000, "Legend"]]
+  : HEIST ? [[0, "Lookout"], [800, "Driver"], [2000, "Inside Man"], [4000, "Safecracker"], [7500, "Fixer"], [12000, "Mastermind"], [20000, "Legend"]]
+  : [[0, "Recruit"], [800, "Lookout"], [2000, "Officer"], [4000, "Captain"], [7500, "Commander"], [12000, "Admiral"], [20000, "Historian"]];
+// Words that change between History and Heists
+const W = SPY ? { real: "the real spies", Real: "The real spies", tag: "REAL SPIES", matched: "MATCHED THE SPIES", beat: "OUTSPIED THEM", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real spies: ",
+    beatBy: "You beat the real spies by ", exact: "Exactly what the real spies managed.", worse: "Worse than the real spies, but not by much.", much: "The real spies did better. Thank God you weren't in the field.", none: "Blown. Every last bit of it.",
+    matchedRow: "Matched the spies: ", recap: "real spies: ", top: "Top rank. Every agency wants you.", shareMatched: "/5 matched the spies", shareTitle: "Your Call Spies #", shareArch: "Your Call Spies archive #",
+    decline: ["This line doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com/spies" }
+  : HEIST ? { real: "the real crew", Real: "The real crew", tag: "REAL CREW", matched: "MATCHED THE CREW", beat: "BEAT THE CREW", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real crew: ",
+    beatBy: "You beat the real crew by ", exact: "Exactly what the real crew got away with.", worse: "Worse than the real crew, but not by much.", much: "The real crew did better. Thank God you weren't on it.", none: "Not a penny left.",
+    matchedRow: "Matched the crew: ", recap: "real crew: ", top: "Top rank. Every crew wants you.", shareMatched: "/5 matched the crew", shareTitle: "Your Call Heists #", shareArch: "Your Call Heists archive #",
+    decline: ["The job's on whether you like it or not.", "Nice try. It's still ringing."], url: "https://playyourcall.com/heist" }
+  : { real: "history", Real: "History", tag: "HISTORY", matched: "MATCHED HISTORY", beat: "BEAT HISTORY", disagreed: "HISTORY DISAGREED", sameAs: "Same as history: ",
+    beatBy: "You beat history by ", exact: "Exactly what history managed.", worse: "Worse than history, but not by much.", much: "History did better. Thank God you weren't there.", none: "Nobody would have made it.",
+    matchedRow: "Matched history: ", recap: "history: ", top: "Top rank. History bows to you.", shareMatched: "/5 matched history", shareTitle: "Your Call #", shareArch: "Your Call archive #",
+    decline: ["History doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com" };
+
+// ===== CASE FILES =====
+// The first option ("a") in each step is what really happened. Display order is shuffled.
+// cost = how much of the stake a wrong call loses. r = what that call leads to.
+const CASES = window.YC_CASES || [];
+var setupJob = null; // set while a decision is typing out
+
+// ===== HELPERS =====
+const $ = (id) => document.getElementById(id);
+const skey = (k) => (PFX !== "yc-" && k.indexOf("yc-") === 0 && k !== "yc-sound" && k !== "yc-pass" ? PFX + k.slice(3) : k);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(skey(k)); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(skey(k), JSON.stringify(v)); } catch (e) {} }
+};
+function dayKey(date) { const d = date || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuffled(key, arr) {
+  const a = arr.slice(); let h = hash(key);
+  for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+// ===== SOUND (synthesised in the browser: no files to host) =====
+const Sound = (() => {
+  let ctx = null, master = null, verb = null, nbuf = null, ringTimer = null, on = store.get("yc-sound", true);
+  function init() {
+    if (ctx) return ctx;
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+    try { ctx = new A(); } catch (e) { return null; }
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+    master = ctx.createGain(); master.gain.value = 0.85; master.connect(comp); comp.connect(ctx.destination);
+    // small room reverb from a decaying noise impulse
+    const len = Math.floor(ctx.sampleRate * 1.6), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    const conv = ctx.createConvolver(); conv.buffer = ir; verb = ctx.createGain(); verb.gain.value = 0.3; verb.connect(conv); conv.connect(master);
+    nbuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const nd = nbuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    return ctx;
+  }
+  function ac() { if (!on) return null; const c = init(); if (!c) return null; if (c.state === "suspended") { try { c.resume(); } catch (e) {} } return c; }
+  function out(node, wet) { node.connect(master); if (wet) { const s = ctx.createGain(); s.gain.value = wet; node.connect(s); s.connect(verb); } }
+  function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+  function osc(type, f, t, a, peak, d, wet, f2) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d);
+    env(g, t, a, peak, d); o.connect(g); out(g, wet); o.start(t); o.stop(t + a + d + 0.05);
+  }
+  function hold(f, t, dur, peak, type) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + 0.01); g.gain.setValueAtTime(peak, t + dur - 0.02); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); out(g, 0); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(t, d, peak, type, freq, q, wet, a, f2) {
+    const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = nbuf; fl.type = type || "lowpass"; fl.frequency.setValueAtTime(freq || 1000, t);
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d); fl.Q.value = q || 0.7;
+    env(g, t, a || 0.002, peak, d); s.connect(fl); fl.connect(g); out(g, wet); s.start(t, Math.random() * 0.5); s.stop(t + (a || 0) + d + 0.05);
+  }
+  // struck bell with inharmonic partials, like a desk bell
+  function bell(f, t, peak, d, wet) { [[1, 1], [2.76, 0.4], [5.4, 0.16], [8.93, 0.06]].forEach(([r, v]) => osc("sine", f * r, t, 0.002, peak * v, d / Math.sqrt(r), wet)); }
+  function now() { const c = ac(); return c ? c.currentTime + 0.01 : null; }
+  function ringBurst(t) {
+    // old telephone bell: metal partials hammered ~22 times a second
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.13, t + 0.02); g.gain.setValueAtTime(0.13, t + 0.36); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    const trem = ctx.createGain(); trem.gain.value = 0.5;
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.type = "triangle"; lfo.frequency.value = 22; lg.gain.value = 0.5; lfo.connect(lg); lg.connect(trem.gain);
+    [[1180, 1], [1510, 0.55], [2420, 0.3], [3140, 0.14]].forEach(([f, v]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = f; og.gain.value = v; o.connect(og); og.connect(trem); o.start(t); o.stop(t + 0.55); });
+    trem.connect(g); out(g, 0.35); lfo.start(t); lfo.stop(t + 0.55);
+  }
+  const S = {
+    isOn: () => on,
+    toggle() { on = !on; store.set("yc-sound", on); if (!on) S.ringStop(); else S.click(); return on; },
+    unlock() { ac(); },
+    click() { const t = now(); if (t == null) return; osc("sine", 1050, t, 0.001, 0.1, 0.05, 0, 620); noise(t, 0.012, 0.06, "highpass", 3500); },
+    key() { const t = now(); if (t == null) return; noise(t, 0.016, 0.09 + Math.random() * 0.05, "bandpass", 1800 + Math.random() * 1600, 1.4); osc("sine", 150, t, 0.001, 0.035, 0.035); },
+    blip() { const t = now(); if (t == null) return; osc("triangle", 210 + Math.random() * 110, t, 0.006, 0.045, 0.05); },
+    tick(alt) { const t = now(); if (t == null) return; noise(t, 0.01, 0.22, "highpass", alt ? 2400 : 3600); osc("sine", alt ? 1700 : 2300, t, 0.001, 0.04, 0.02); },
+    ringStart(beat) {
+      if (ringTimer) return;
+      ac();
+      // One clock for everything: each cycle plays the two bursts AND restarts the shake + buzz, so they can't drift apart.
+      const cycle = () => {
+        let t0 = 0;
+        if (ctx && ctx.state === "running" && on) { const t = ctx.currentTime + 0.03; ringBurst(t); ringBurst(t + 0.6); t0 = 30; }
+        if (beat) setTimeout(beat, t0);
+      };
+      cycle(); ringTimer = setInterval(cycle, 3000);
+    },
+    ringOnce() { if (!ac() || ctx.state !== "running") return; const t = ctx.currentTime + 0.02; ringBurst(t); ringBurst(t + 0.6); },
+    ringStop() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } },
+    pickup() { const t = now(); if (t == null) return; noise(t, 0.05, 0.3, "lowpass", 1600); osc("sine", 190, t, 0.002, 0.28, 0.11, 0, 70); noise(t + 0.1, 0.03, 0.14, "bandpass", 900, 2); osc("sine", 120, t + 0.1, 0.002, 0.12, 0.07); noise(t + 0.18, 0.5, 0.012, "bandpass", 1400, 0.5, 0, 0.1); },
+    rustle() { const t = now(); if (t == null) return; noise(t, 0.45, 0.2, "bandpass", 700, 0.9, 0.12, 0.05, 3400); noise(t + 0.12, 0.32, 0.1, "highpass", 2600, 0.7, 0, 0.04); },
+    seal() { const t = now(); if (t == null) return; noise(t, 0.05, 0.5, "highpass", 1400); noise(t + 0.03, 0.04, 0.35, "highpass", 2200); osc("sine", 95, t, 0.002, 0.45, 0.22, 0.12, 40); },
+    stamp(t) { if (t == null) t = now(); if (t == null) return; osc("sine", 120, t, 0.002, 0.5, 0.17, 0.08, 45); noise(t, 0.08, 0.38, "lowpass", 1300); },
+    hit() { const t = now(); if (t == null) return; S.stamp(t); bell(784, t + 0.13, 0.11, 1.3, 0.35); bell(1175, t + 0.27, 0.1, 1.5, 0.4); },
+    miss() { const t = now(); if (t == null) return; S.stamp(t); osc("triangle", 311, t + 0.14, 0.01, 0.1, 0.32, 0.2); osc("triangle", 233, t + 0.36, 0.01, 0.1, 0.6, 0.25); },
+    froze() { const t = now(); if (t == null) return; for (let i = 0; i < 3; i++) hold(400, t + i * 0.42, 0.3, 0.07); },
+    clue() { const t = now(); if (t == null) return; bell(1568, t, 0.06, 0.8, 0.4); bell(2093, t + 0.1, 0.05, 0.9, 0.4); },
+    finale(level) {
+      const t = now(); if (t == null) return;
+      if (level >= 2) { [523, 659, 784, 1047].forEach((f, i) => bell(f, t + i * 0.11, 0.09, 1.8, 0.45)); [262, 330, 392].forEach((f) => osc("triangle", f, t + 0.3, 0.25, 0.035, 1.6, 0.4)); }
+      else if (level === 1) { [523, 659, 784].forEach((f, i) => bell(f, t + i * 0.14, 0.08, 1.4, 0.4)); }
+      else { noise(t, 0.06, 0.3, "lowpass", 1200); osc("sine", 160, t, 0.002, 0.3, 0.12, 0, 60); [392, 330, 262].forEach((f, i) => osc("triangle", f, t + 0.25 + i * 0.22, 0.01, 0.08, 0.5, 0.3)); }
+    },
+    rankUp() { const t = now(); if (t == null) return; [784, 988, 1175, 1568].forEach((f, i) => bell(f, t + i * 0.08, 0.08, 1.2, 0.45)); }
+  };
+  return S;
+})();
+
+// ===== BELLAMY, the hotline phone =====
+const POSES = ["neutral", "happy", "smug", "shocked", "sad", "ringing"];
+POSES.forEach((p) => { const im = new Image(); im.src = BELL + p + ".webp"; });
+function setMood(host, mood) {
+  if (typeof host === "string") host = $(host);
+  if (!host) return; const img = host.querySelector("img"); if (!img) return;
+  if (POSES.indexOf(mood) < 0) mood = "neutral";
+  if (host.dataset.mood !== mood) { img.classList.remove("pop"); void img.getBoundingClientRect(); img.classList.add("pop"); setTimeout(() => img.classList.remove("pop"), 400); }
+  host.dataset.mood = mood; img.src = BELL + mood + ".webp";
+}
+function buzz(pattern) { try { if (navigator.vibrate && Sound.isOn()) navigator.vibrate(pattern); } catch (e) {} }
+function hop(host) { const s = (typeof host === "string" ? $(host) : host).querySelector("img"); if (!s) return; s.classList.remove("hop"); void s.getBoundingClientRect(); s.classList.add("hop"); }
+document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.bell; h.innerHTML = '<img class="bell idle" alt="Bellamy the phone" draggable="false" src="' + BELL + m + '.webp">'; h.dataset.mood = m; });
+// ringing animation timed to the bell: two bursts, then a pause (3s cycle)
+(function () {
+  let shake = "", lift = "", waves = "";
+  [[0, 13], [20, 33]].forEach(([a, b]) => {
+    for (let p = a; p <= b; p++) { const r = p === a || p === b ? 0 : (p % 2 ? 5 : -5); shake += p + "%{transform:rotate(" + r + "deg)}"; lift += p + "%{transform:translateY(" + (p === a || p === b ? 0 : (p % 2 ? -7 : -3)) + "px)}"; }
+    waves += a + "%{opacity:0}" + (a + 1) + "%{opacity:1}" + b + "%{opacity:1}" + (b + 1) + "%{opacity:0}";
+  });
+  const st = document.createElement("style");
+  st.textContent = "@keyframes ringshake{" + shake + "100%{transform:rotate(0)}}@keyframes ringlift{" + lift + "100%{transform:none}}@keyframes ringwaves{" + waves + "100%{opacity:0}}";
+  document.head.appendChild(st);
+})();
+
+// Bellamy talks: the whole line lands in his bubble at once, his mouth moves and he blips a few times
+let talkJob = null;
+function popIn(node) { if (!node) return; node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); }
+function say(hostId, textId, text, mood, done) {
+  if (talkJob) talkJob.finish(true);
+  const host = $(hostId), box = $(textId), img = host.querySelector("img");
+  setMood(host, mood || "neutral");
+  let alive = true; const timers = [];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const job = {
+    finish(silent) {
+      if (!alive) return; alive = false; timers.forEach(clearTimeout);
+      if (img) img.classList.remove("talk");
+      if (talkJob === job) talkJob = null;
+      if (!silent && done) done();
+    }
+  };
+  talkJob = job; box.textContent = text; popIn(box.closest(".bubble") || box);
+  if (reduced) { job.finish(); return job; }
+  if (img) img.classList.add("talk");
+  const words = text.split(/\s+/).length, dur = Math.min(2600, 450 + words * 140);
+  for (let k = 0; k < Math.min(6, Math.ceil(words / 2)); k++) timers.push(setTimeout(() => alive && Sound.blip(), 40 + k * 150 + (k % 2) * 40));
+  timers.push(setTimeout(() => job.finish(), dur));
+  return job;
+}
+function line(list, key) { return list[hash(key) % list.length]; }
+const LINES = SPY ? {
+  hit: ["Correct. That's exactly what they did.", "Textbook tradecraft. Were you trained?", "Right call. I won't ask how you knew.", "That's what they did. Nicely done.", "Cool head. London will be pleased."],
+  miss: ["Bold. Wrong, but bold.", "That's not how they played it.", "I'll keep that out of the report.", "Thank God you weren't in the field.", "Interesting. Very, very wrong. But interesting."],
+  hitBad: ["Yes, that's what they did. It cost them.", "Correct. It didn't end well, but correct.", "Right. Spying's not always clean."],
+  beat: ["Wrong answer. Honestly? They could have used you.", "Not what they did. Better than what they did, mind.", "The real spies fumbled that one. You didn't."],
+  froze: ["Hello? Are you still on the line?", "You let it ring out. Never let it ring out.", "Dead air. Somebody's listening, you know."],
+  idRight: ["Got it in one. I'm impressed.", "That's the one. You know your files."],
+  idWrong: ["Not quite. Close, but not quite.", "No. I'll keep that between us."],
+  final: [["...I'll hang up now.", "sad"], ["I'm going to need a minute.", "sad"], ["A few burnt. I've had worse agents.", "smug"], ["Not bad at all. They'd have kept you on.", "happy"], ["Flawless. Your file goes in the safe.", "happy"]]
+} : HEIST ? {
+  hit: ["Spot on. That's exactly what the crew did.", "Textbook. You've done this before, haven't you?", "Correct. I won't ask how you knew.", "That's what they did. Nicely done.", "Cool head. I like it."],
+  miss: ["Bold. Wrong, but bold.", "That's not how they did it.", "I'll pretend I didn't hear that.", "Thank God you weren't on this crew.", "Interesting. Very, very wrong. But interesting."],
+  hitBad: ["Yep, that's what they did. Cost them, too.", "Spot on. Didn't end well, but spot on.", "Correct. Crime doesn't always pay."],
+  beat: ["Wrong answer. Honestly? They could've done with you.", "Not what they did. Better than what they did, mind.", "The real crew blew that one. You didn't."],
+  froze: ["Hello? Anyone there?", "You let it ring out. Never let it ring out.", "Dead air. The alarm won't wait for you."],
+  idRight: ["Got it in one. I'm impressed.", "That's the one. You know your stuff."],
+  idWrong: ["Not quite. Close, but not quite.", "Nope. I'll let you off. This time."],
+  final: [["...I'll hang up now.", "sad"], ["I'm going to need a minute.", "sad"], ["Lost a bit. I've had worse crews.", "smug"], ["Not bad at all. They'd have kept you on.", "happy"], ["Clean job. I'm framing this one.", "happy"]]
+} : {
+  hit: ["Spot on. That's exactly what they did.", "Textbook. I'd put you straight through.", "Correct. Don't let it go to your head.", "That's the call they made. Nicely done.", "Ooh, you've done this before."],
+  miss: ["Bold. Wrong, but bold.", "Ooh. That's not how it went.", "I'll pretend I didn't hear that.", "Thank God you weren't there.", "Interesting. Very, very wrong. But interesting."],
+  hitBad: ["Yep, that's what they did. Didn't go great.", "Spot on. Grim, but spot on.", "Correct. History's not always pretty."],
+  beat: ["Wrong answer. Honestly? They could've done with you.", "Not what they did. Better than what they did, mind.", "History got that one wrong. You didn't."],
+  froze: ["Hello? Anyone there?", "You let it ring out. Never let it ring out.", "Dead air. History doesn't wait for anyone."],
+  idRight: ["Got it in one. I'm impressed.", "That's the one. You know your stuff."],
+  idWrong: ["Not quite. Close, but not quite.", "Nope. I'll let you off. This time."],
+  final: [["...I'll hang up now.", "sad"], ["I'm going to need a minute.", "sad"], ["We lost a few. I've had worse callers.", "smug"], ["Not bad at all. They'd have kept you on.", "happy"], ["Flawless. I'm framing this one.", "happy"]]
+};
+
+// ===== STATE =====
+// Testing only: add ?reset to the address to wipe saved progress, and ?case=1..4 to load a specific case file.
+const QS = new URLSearchParams(location.search);
+if (QS.has("reset")) {
+  try { Object.keys(localStorage).filter((k) => k.startsWith(PFX) && k !== "yc-sound" && k !== "yc-pass").forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  QS.delete("reset");
+  window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
+}
+const today = dayKey();
+const dayIndex = Math.max(0, Math.round((new Date(today + "T00:00:00") - new Date(START_DATE + "T00:00:00")) / 86400000));
+// Switchboard Pass: unlocked after a Polar checkout redirect, or by restoring a key
+function hasPass() { return !!store.get("yc-pass", null); }
+if (QS.has("checkout_id")) {
+  store.set("yc-pass", { via: "checkout", id: String(QS.get("checkout_id")).slice(0, 80), at: Date.now() });
+  QS.delete("checkout_id"); window.history.replaceState(null, "", location.pathname + (QS.toString() ? "?" + QS : ""));
+  setTimeout(() => toast("Switchboard Pass unlocked. Spies and every past call are yours."), 600);
+}
+// Testing only: ?case=N&qa=bellamy loads any case
+const forced = QS.get("qa") === "bellamy" ? parseInt(QS.get("case"), 10) : NaN;
+// Archive: ?play=N replays a past day for pass holders
+const playDay = parseInt(QS.get("play"), 10);
+const ARCH = playDay >= 1 && playDay <= dayIndex && playDay <= CASES.length ? playDay : 0;
+const C = forced >= 1 && forced <= CASES.length ? CASES[forced - 1] : ARCH ? CASES[ARCH - 1] : (CASES[dayIndex] || CASES[dayIndex % CASES.length]);
+const number = ARCH || dayIndex + 1;
+const SAVE_KEY = ARCH ? "yc-a-" + ARCH : "yc-p-" + today;
+let sb = null;
+if (SUPABASE_URL && SUPABASE_KEY && window.supabase) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; } }
+
+let P = store.get(SAVE_KEY, null);
+if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
+function save() { store.set(SAVE_KEY, P); }
+
+function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "decide" && setupJob) setupJob(true); document.body.classList.toggle("playing", ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus"].indexOf(id) >= 0); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function money(v) { const a = Math.abs(v), c = C.stake.cur || "£"; if (a >= 1e6) { const d = a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2; return c + String(+(a / 1e6).toFixed(d)) + "m"; } if (a >= 1e3) return c + Math.round(a / 1e3) + "k"; return c + a; }
+function fmtAmt(v) { return C.stake.unit === "%" ? v + "%" : C.stake.unit === "money" ? money(v) : v.toLocaleString() + " " + C.stake.unit; }
+function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : C.stake.unit === "money" ? money(v) + " / " + money(C.stake.start) : v.toLocaleString() + " / " + C.stake.start.toLocaleString(); }
+const HIST_STAKE = C.stake.start - C.steps.reduce((s, st) => s + st.opts[0].cost, 0);
+function lc(t) { return t && t.length > 1 && t[1] === t[1].toLowerCase() && t[0] !== "I" ? t[0].toLowerCase() + t.slice(1) : t; }
+function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : C.stake.unit === "money" ? "−" + money(cost) : "−" + cost.toLocaleString() + " " + C.stake.unit; }
+function drawMeter(p) {
+  const f = P.stake / C.stake.start;
+  $(p + "Label").textContent = C.stake.label; $(p + "Val").textContent = fmtStake(p === "m0" ? C.stake.start : P.stake);
+  const fill = $(p + "Fill"); fill.style.width = (p === "m0" ? 100 : f * 100) + "%";
+  fill.className = "mfill" + (p !== "m0" && f < 0.4 ? " bad" : p !== "m0" && f < 0.8 ? " warn" : "");
+}
+function drawDots(id, upto) {
+  const box = $(id); box.textContent = "";
+  for (let i = 0; i < 5; i++) { const p = P.picks[i]; box.appendChild(el("div", "dot" + (p ? (p === "a" ? " hit" : " miss") : (i === upto ? " now" : "")))); }
+}
+function optById(st, id) { return st.opts.find((o) => o.id === id); }
+function savedHistory() { return store.get("yc-history", {}); }
+function streakBefore(hist) { let s = 0; for (let i = 1; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (hist[dayKey(d)]) s++; else break; } return s; }
+function updatePill() {
+  if (ARCH) { $("streak").textContent = "REPLAY"; return; }
+  const hist = savedHistory(), s = streakBefore(hist) + (hist[today] ? 1 : 0);
+  $("streak").textContent = s > 1 ? s + " IN A ROW" : "DAY " + number;
+}
+
+// ===== SCREENS =====
+function showConnect() {
+  $("connectSub").textContent = "Case file No. " + String(number).padStart(3, "0");
+  show("connect");
+}
+function connect() { Sound.unlock(); Sound.click(); showRing(); }
+function ringBeat() {
+  const img = $("ringBell").querySelector("img"); if (!img || $("ring").hidden) return;
+  img.classList.remove("ringing"); void img.getBoundingClientRect(); img.classList.add("ringing");
+  buzz([390, 210, 390]);
+}
+function showRing() {
+  $("ringSub").textContent = "File " + String(number).padStart(3, "0") + ". Number withheld.";
+  setMood("ringBell", "ringing");
+  show("ring");
+  Sound.ringStart(ringBeat);
+}
+let declines = 0;
+function decline() {
+  Sound.click(); declines++;
+  setMood("ringBell", declines > 1 ? "smug" : "shocked");
+  setTimeout(() => { if (!$("ring").hidden) setMood("ringBell", "ringing"); }, 1400);
+  toast(declines > 1 ? W.decline[0] : W.decline[1]);
+  $("decline").textContent = declines > 1 ? "Still no" : "Decline";
+  hop("ringBell");
+}
+function answer() {
+  Sound.ringStop(); Sound.unlock(); Sound.pickup();
+  $("toFile").classList.remove("shown");
+  show("brief");
+  hop("briefBell");
+  try { CALL.currentTime = 0; } catch (e) {}
+  setTimeout(playCall, 250);
+}
+let briefTimer = null, briefAdvance = null;
+const CALL = new Audio(HEIST ? "call-heist.mp3" : SPY ? "call-spies.mp3" : "call.mp3"); CALL.preload = "auto";
+const CAPTIONS = SPY ? [] // filled in once the handler's recording is added; until then Bellamy types the call out
+  : HEIST ? [[0.4, 0.89, "Boss."], [1.2, 1.63, "It's me."], [2.19, 3.59, "Don't say nothing, just listen."],
+  [4.29, 4.92, "The job's on."], [5.22, 5.6, "Tonight."], [6.06, 7.69, "And the lads need you making the calls."],
+  [8.1, 9.29, "I'm sending the plan through now."], [9.68, 10.95, "Twenty seconds a call, yeah?"], [11.45, 12.01, "It's your call."]]
+  : [[0.52, 0.95, "Hello?"], [1.38, 2.16, "Yeah, it's me."], [2.8, 5.81, "Listen, something's happened and I need you to decide what we do."],
+  [6.36, 7.6, "I'm sending the file over now."], [7.98, 9.69, "You've got twenty seconds each time, alright?"], [10.13, 10.83, "It's your call."]];
+let callTick = null;
+function stopCall() { try { CALL.pause(); } catch (e) {} clearInterval(callTick); callTick = null; const im = $("briefBell").querySelector("img"); if (im) im.classList.remove("talk"); }
+function afterCall() {
+  stopCall();
+  $("briefTag").textContent = "BELLAMY";
+  say("briefBell", "briefText", C.brief, "smug", () => { $("toFile").classList.add("shown"); });
+}
+function playCall() {
+  const box = $("briefText"), im = $("briefBell").querySelector("img");
+  $("briefTag").textContent = "ON THE LINE";
+  setMood("briefBell", "neutral"); box.textContent = "…";
+  let started = false;
+  const p = Sound.isOn() ? CALL.play() : Promise.reject(new Error("muted"));
+  Promise.resolve(p).then(() => {
+    started = true; if (im) im.classList.add("talk");
+    callTick = setInterval(() => {
+      const t = CALL.currentTime; let cap = null;
+      for (const c of CAPTIONS) if (t >= c[0]) cap = c;
+      if (cap && box.textContent !== cap[2]) { box.textContent = cap[2]; popIn(box); }
+      if (CALL.ended) afterCall();
+    }, 50);
+  }).catch(() => { if (!started) textBrief(); });
+}
+function textBrief() {
+  // fallback when audio can't play (muted, blocked or missing): Bellamy reads it out instead
+  $("briefTag").textContent = "ON THE LINE";
+  const lines = SPY ? ["Are you alone? Good. No names on this line.", "We have a situation, and London needs a decision.", "Twenty seconds a call. It's your call."]
+    : HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a call, yeah? It's your call."]
+    : ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
+  let k = 0;
+  const nextLine = () => { if (k >= lines.length) { afterCall(); return; } const idx = k++; say("briefBell", "briefText", lines[idx], "neutral", () => { briefTimer = setTimeout(nextLine, 700); }); };
+  nextLine();
+}
+
+function showIntro() {
+  $("tag").textContent = "File " + String(number).padStart(3, "0") + (HEIST ? ", job unnamed" : SPY ? ", operation classified" : ", identity classified");
+  $("coverTab").textContent = "CASE FILE No. " + String(number).padStart(3, "0");
+  $("title").textContent = C.codename;
+  $("storyTyped").textContent = ""; $("storyGhost").textContent = C.story;
+  $("cover").classList.remove("open"); $("wax").classList.remove("crack");
+  document.querySelectorAll("#intro .later").forEach((e) => e.classList.remove("shown"));
+  drawMeter("m0");
+  show("intro");
+  Sound.rustle();
+}
+let storyJob = null;
+function breakSeal() {
+  if ($("cover").classList.contains("open")) return;
+  Sound.seal(); $("wax").classList.add("crack");
+  setTimeout(() => { $("cover").classList.add("open"); Sound.rustle(); }, 260);
+  const text = C.story, reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveal = () => document.querySelectorAll("#intro .later").forEach((e, k) => setTimeout(() => e.classList.add("shown"), k * 160));
+  if (reduced) { $("storyTyped").textContent = text; $("storyGhost").textContent = ""; reveal(); return; }
+  setTimeout(() => {
+    const out = $("storyTyped"), parts = text.match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g) || [text];
+    $("storyGhost").textContent = ""; out.textContent = "";
+    const spans = parts.map((t) => { const sp = el("span", "sent", t); out.appendChild(sp); return sp; });
+    const timers = [];
+    spans.forEach((sp, k) => timers.push(setTimeout(() => { sp.classList.add("on"); Sound.key(); if (k === spans.length - 1) { storyJob = null; reveal(); } }, k * 520)));
+    storyJob = () => { timers.forEach(clearTimeout); storyJob = null; spans.forEach((sp) => sp.classList.add("on")); reveal(); };
+  }, 900);
+}
+
+let timerId = null, lastSec = null;
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function runTimer(i) {
+  stopTimer(); lastSec = null;
+  const bar = $("timer"), bimg = $("callBell").querySelector("img");
+  setMood("callBell", "neutral"); bimg.classList.remove("panic");
+  const step = () => {
+    const left = Math.max(0, TIME_LIMIT - (Date.now() - P.started[i]) / 1000), s = Math.ceil(left);
+    $("tFill").style.width = (left / TIME_LIMIT * 100) + "%";
+    $("tNum").textContent = "0:" + String(s).padStart(2, "0");
+    const low = left <= 5; bar.classList.toggle("low", low);
+    if (low && $("callBell").dataset.mood !== "shocked") { setMood("callBell", "shocked"); setTimeout(() => bimg.classList.add("panic"), 400); $("lineLabel").textContent = "LINE " + (i + 1) + " HURRY!"; }
+    if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) { Sound.tick(s % 2); buzz(25); } lastSec = s; }
+    if (left <= 0) { stopTimer(); bimg.classList.remove("panic"); pick("t"); return false; }
+    return true;
+  };
+  if (step()) timerId = setInterval(step, 100);
+}
+
+function incoming(i, then) {
+  $("lineNo").textContent = "LINE " + (i + 1) + " OF 5";
+  $("lineWhen").textContent = C.steps[i].when;
+  const im = $("lineBell").querySelector("img"); setMood("lineBell", "ringing"); im.classList.add("ringing");
+  show("line"); Sound.ringOnce(); buzz([180, 90, 180]);
+  let gone = false;
+  const go = () => { if (gone) return; gone = true; clearTimeout(tm); $("line").onclick = null; Sound.pickup(); then(); };
+  const tm = setTimeout(go, 1300);
+  $("line").onclick = go;
+}
+
+function showDecision(i) {
+  const st = C.steps[i];
+  drawDots("dots1", i); drawMeter("m1");
+  $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5";
+  $("lineLabel").textContent = "LINE " + (i + 1) + " LIVE";
+  $("stepWhen").textContent = st.when;
+  const box = $("choices"); box.textContent = "";
+  shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
+    const b = el("button", "choice"); b.type = "button";
+    b.appendChild(el("span", "letter", "ABC"[k]));
+    const t = el("span"); t.appendChild(el("span", "ctitle", o.t)); t.appendChild(el("span", "csub", o.s)); b.appendChild(t);
+    b.addEventListener("click", () => { Sound.click(); pick(o.id); });
+    box.appendChild(b);
+  });
+  show("decide");
+  const go = () => { box.classList.add("shown"); if (!P.started[i]) { P.started[i] = Date.now(); save(); } runTimer(i); };
+  typeSetup(st.setup, !!P.started[i], go);
+}
+function typeSetup(text, instant, done) {
+  const out = $("stepSetup"), box = $("choices"), ghost = el("span", "ghost", text), typed = el("span");
+  if (setupJob) setupJob(true);
+  out.textContent = ""; out.appendChild(typed); out.appendChild(ghost);
+  box.classList.add("later"); box.classList.remove("shown");
+  $("stopTimerHint") && ($("stopTimerHint").textContent = "");
+  $("tFill").style.width = "100%"; $("tNum").textContent = "0:" + TIME_LIMIT; $("timer").classList.remove("low");
+  if (instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { typed.textContent = text; ghost.textContent = ""; done(); return; }
+  typed.textContent = text; ghost.textContent = ""; popIn(out); Sound.key();
+  const t = setTimeout(() => finish(), 650); // a beat to start reading before the choices land
+  const finish = (silent) => { clearTimeout(t); setupJob = null; out.onclick = null; if (!silent) done(); };
+  setupJob = finish;
+  out.onclick = () => finish();
+}
+
+function pick(id) {
+  const i = P.picks.length; if (i >= 5) return;
+  stopTimer();
+  const st = C.steps[i], used = (Date.now() - P.started[i]) / 1000;
+  const cost = id === "t" ? Math.max.apply(null, st.opts.map((o) => o.cost)) : optById(st, id).cost;
+  P.picks.push(id); P.times.push(Math.min(TIME_LIMIT, Math.round(used * 10) / 10));
+  P.stake = Math.max(0, P.stake - cost); P.lastCost = cost; save();
+  if (sb && id !== "t" && !ARCH) { sb.from("votes").insert({ dilemma_id: C.id + "-" + (i + 1), choice: id }).then(() => {}, () => {}); }
+  showAfter(i, true);
+}
+
+async function voteCounts(i) {
+  if (!sb) return null;
+  try {
+    const { data, error } = await sb.rpc("vote_counts", { d: C.id + "-" + (i + 1) });
+    if (error || !data) return null;
+    const c = { a: 0, b: 0, c: 0 };
+    data.forEach((r) => { if (r.choice in c) c[r.choice] = Number(r.n) || 0; });
+    return c;
+  } catch (e) { return null; }
+}
+
+async function showAfter(i, fresh) {
+  const st = C.steps[i], id = P.picks[i], hit = id === "a", froze = id === "t";
+  const cost = id === "t" ? Math.max.apply(null, st.opts.map((o) => o.cost)) : optById(st, id).cost;
+  drawDots("dots2", -1); drawMeter("m2");
+  $("afterLabel").textContent = "Decision " + (i + 1) + " of 5" + (hit && P.times[i] != null ? ", in " + P.times[i] + "s" : "");
+  const stamp = $("stamp");
+  stamp.className = ""; void stamp.offsetWidth;
+  const beatH = !hit && !froze && (id === "t" ? 0 : optById(st, id).cost) < optById(st, "a").cost;
+  stamp.className = "stamp " + (hit ? "hit" : beatH ? "beat" : "miss");
+  stamp.textContent = hit ? W.matched : froze ? "CALL DROPPED" : beatH ? W.beat : W.disagreed;
+  if (fresh && !hit) buzz(froze ? [120, 80, 120, 80, 120] : 90);
+  const loss = $("loss"); loss.textContent = "";
+  const realCost = optById(st, "a").cost;
+  if (hit && !cost) { loss.appendChild(el("b", "ok", "No losses. ")); loss.appendChild(document.createTextNode(optById(st, "a").r)); }
+  else if (hit) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(W.sameAs + lc(optById(st, "a").r))); }
+  else if (froze) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("You let it ring out, and events made the choice for you.")); }
+  else { loss.appendChild(el("b", cost ? null : "ok", cost ? fmtLoss(cost) + ". " : "No losses. ")); loss.appendChild(document.createTextNode("Under your call, " + lc(optById(st, id).r))); }
+  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); }
+  const kind = hit ? (realCost ? "hitBad" : "hit") : froze ? "froze" : cost < realCost ? "beat" : "miss";
+  const sayText = line(LINES[kind], C.id + i + id), sayMood = { hit: "happy", hitBad: "smug", froze: "sad", beat: "happy" }[kind] || (hash(C.id + i) % 2 ? "shocked" : "smug");
+  if (fresh) { setTimeout(() => { if (!$("after").hidden) { say("afterBell", "afterSay", sayText, sayMood); hop("afterBell"); } }, 450); $("afterSay").textContent = ""; setMood("afterBell", sayMood); }
+  else { $("afterSay").textContent = sayText; setMood("afterBell", sayMood); }
+
+  const list = $("barsList"); list.textContent = "";
+  const rows = {};
+  shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
+    const row = el("div", o.id === id ? "mine" : "");
+    const top = el("div", "barrow"), name = el("span", null, "ABC"[k] + ". " + o.t);
+    if (o.id === "a") name.appendChild(el("span", "hist", W.tag));
+    const pct = el("span"); top.appendChild(name); top.appendChild(pct); row.appendChild(top);
+    const tr = el("div", "track"), fill = el("div", "fill"); tr.appendChild(fill); row.appendChild(tr);
+    list.appendChild(row); rows[o.id] = { pct, fill };
+  });
+  $("truth").textContent = st.truth;
+  $("next").textContent = i < 4 ? "Next decision" : "Final question: name the event";
+  show("after");
+  const c = await voteCounts(i);
+  const total = c ? c.a + c.b + c.c : 0;
+  if (total > 0) {
+    Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
+    $("voteNote").textContent = total.toLocaleString() + (total === 1 ? " player so far" : " players so far");
+  } else {
+    $("voteNote").textContent = sb ? "You're one of the first to play today." : "Live percentages are coming soon.";
+  }
+}
+
+function showIdentify() {
+  drawDots("dots3", -1);
+  const clues = $("clues"); clues.textContent = "";
+  for (let k = 0; k < P.clues; k++) clues.appendChild(el("div", "clue", "Clue " + (k + 1) + ": " + C.identify.clues[k]));
+  setMood("idBell", P.clues ? "happy" : "smug");
+  const cb = $("clueBtn");
+  cb.disabled = P.clues >= C.identify.clues.length;
+  cb.textContent = cb.disabled ? "No more clues" : "Open a clue (−" + CLUE_COST + " pts)";
+  const box = $("idChoices"); box.textContent = "";
+  shuffled(C.id + "-identify", C.identify.options).forEach((o, k) => {
+    const b = el("button", "choice slim"); b.type = "button";
+    b.appendChild(el("span", "letter", "ABCD"[k])); b.appendChild(el("span", "ctitle", o));
+    b.addEventListener("click", () => {
+      if (P.guess) return;
+      P.guess = o; save();
+      o === C.identify.options[0] ? Sound.hit() : Sound.miss();
+      setTimeout(showBonus, 350);
+    });
+    box.appendChild(b);
+  });
+  show("identify");
+}
+
+// ===== CROSSED LINE: typed bonus =====
+const PART_PTS = 75; // per word of the name found, if the whole name isn't cracked
+function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+function close(a, b) { return a === b || (b.length >= 5 && lev(a, b) <= 1); }
+const ANS_WORDS = () => norm(C.bonus.answer).split(" ");
+function bonusMatch(guess) {
+  const g0 = norm(guess); if (!g0) return false;
+  return C.bonus.accept.some((a) => { const t = norm(a); return g0 === t || (t.length >= 6 && lev(g0, t) <= 1); });
+}
+function newWordsFound(guess) {
+  const gw = norm(guess).split(" ").filter(Boolean), aw = ANS_WORDS(), out = [];
+  aw.forEach((w, k) => { if (!P.bonus.found.includes(k) && gw.some((x) => close(x, w))) out.push(k); });
+  return out;
+}
+function revealSet(tries) {
+  const ans = C.bonus.answer, idx = [], shown = new Set();
+  for (let k = 0; k < ans.length; k++) if (ans[k] !== " ") idx.push(k);
+  if (tries >= 1) ans.split(" ").reduce((pos, w) => { shown.add(pos); return pos + w.length + 1; }, 0);
+  if (tries >= 2) shuffled(C.id + "-bonus", idx).slice(0, Math.ceil(idx.length * 0.35)).forEach((k) => shown.add(k));
+  // words already found show in full
+  let pos = 0; ans.split(" ").forEach((w, wi) => { if (P.bonus.found.includes(wi)) for (let k = 0; k < w.length; k++) shown.add(pos + k); pos += w.length + 1; });
+  return shown;
+}
+function wordOf(k) { let pos = 0, wi = 0; for (const w of C.bonus.answer.split(" ")) { if (k < pos + w.length) return wi; pos += w.length + 1; wi++; } return -1; }
+function drawSlots(state) {
+  const box = $("slots"); box.textContent = "";
+  const ans = C.bonus.answer.toUpperCase(), shown = revealSet(P.bonus.tries);
+  for (let k = 0; k < ans.length; k++) {
+    if (ans[k] === " ") { box.appendChild(el("div", "slot gap")); continue; }
+    const found = P.bonus.found.includes(wordOf(k));
+    const open = state === "won" || state === "lost" || shown.has(k);
+    const s = el("div", "slot" + (open ? "" : " static") + (state === "won" || found ? " won" : state === "lost" && !shown.has(k) ? " lost" : ""), open ? ans[k] : "");
+    if (state === "won") s.style.animationDelay = (k * 0.05) + "s";
+    box.appendChild(s);
+  }
+  const tr = $("tries"); tr.textContent = "";
+  for (let k = 0; k < 3; k++) tr.appendChild(el("div", "try" + (k < P.bonus.tries ? " used" : "")));
+  const gl = $("guesses"); gl.textContent = "";
+  (P.bonus.guesses || []).forEach((x) => {
+    const row = el("div", "guess " + x.r);
+    row.appendChild(el("span", null, x.t.toUpperCase()));
+    row.appendChild(el("b", null, x.r === "right" ? "CORRECT" : x.r === "part" ? "PART RIGHT" : "WRONG"));
+    gl.appendChild(row);
+  });
+}
+function bonusPoints() {
+  const b = P.bonus; if (!b) return 0;
+  if (b.solved) return [300, 200, 100][b.tries - 1] || 100;
+  return (b.found ? b.found.length : 0) * PART_PTS;
+}
+function bonusNoteText() {
+  const b = P.bonus;
+  if (b.solved) return "Cracked on try " + b.tries + ": +" + bonusPoints() + " pts";
+  if (b.done) return "Line's dead. It was " + C.bonus.answer + "." + (b.found.length ? " You still got +" + bonusPoints() + " pts for part of it." : "");
+  return (3 - b.tries) + (3 - b.tries === 1 ? " try left." : " tries left.") + (b.found.length ? " +" + bonusPoints() + " pts banked so far." : "");
+}
+function showBonus() {
+  if (!P.bonus) { P.bonus = { tries: 0, solved: false, done: false, found: [], guesses: [] }; save(); }
+  const b = P.bonus; b.found = b.found || []; b.guesses = b.guesses || [];
+  $("bonusText").textContent = C.bonus.pre + " ▒▒▒▒▒" + C.bonus.post;
+  drawSlots(b.done ? (b.solved ? "won" : "lost") : "");
+  $("bonusForm").hidden = b.done; $("bonusSkip").hidden = b.done; $("bonusDone").hidden = !b.done;
+  $("bonusNote").textContent = b.tries || b.done ? bonusNoteText() : "Type your best guess. 3 tries, and every miss clears a bit more static. Get part of the name and you still score.";
+  show("bonus");
+  if (!b.done) {
+    if (!b.tries) { Sound.ringOnce(); buzz([90, 60, 90]); }
+    setTimeout(() => { say("bonusBell", "bonusSay", b.tries ? "Still there? Have another go." : "Hang on. Someone else is on the line. Fill in the gap and it's worth 300.", "shocked"); hop("bonusBell"); }, 300);
+    setTimeout(() => { try { $("bonusInput").focus({ preventScroll: true }); } catch (e) {} }, 600);
+  } else { $("bonusSay").textContent = b.solved ? "Crystal clear. Lovely work." : "Static got the better of you there."; setMood("bonusBell", b.solved ? "happy" : "sad"); }
+}
+function submitBonus(e) {
+  e.preventDefault();
+  const b = P.bonus; if (!b || b.done) return;
+  const raw = $("bonusInput").value.trim();
+  if (!raw) { $("bonusInput").focus(); $("bonusForm").classList.remove("shake"); void $("bonusForm").offsetWidth; $("bonusForm").classList.add("shake"); return; }
+  b.tries++;
+  let result;
+  if (bonusMatch(raw)) { b.solved = true; b.found = ANS_WORDS().map((_, k) => k); result = "right"; }
+  else {
+    const nw = newWordsFound(raw); nw.forEach((k) => b.found.push(k));
+    if (b.found.length === ANS_WORDS().length) { b.solved = true; result = "right"; }
+    else result = nw.length ? "part" : "wrong";
+  }
+  b.guesses.push({ t: raw.slice(0, 40), r: result });
+  if (b.solved || b.tries >= 3) b.done = true;
+  save();
+  if (result === "right") { Sound.hit(); buzz(40); say("bonusBell", "bonusSay", b.tries === 1 ? "First time? Get out. That's brilliant." : "There it is. Crystal clear.", "happy"); hop("bonusBell"); }
+  else if (result === "part") { Sound.clue(); buzz(40); say("bonusBell", "bonusSay", b.done ? "Half of it. I'll give you something for that." : "Ooh, part of it's right. Keep going.", "happy"); hop("bonusBell"); }
+  else {
+    Sound.miss(); buzz(90);
+    $("bonusForm").classList.remove("shake"); void $("bonusForm").offsetWidth; $("bonusForm").classList.add("shake");
+    say("bonusBell", "bonusSay", b.done ? "No, that's wrong. Line's gone dead. It was " + C.bonus.answer + "." : b.tries === 1 ? "No, that's wrong. Hang on, the line's clearing a bit..." : "No, that's wrong. Last go. I've cleared all I can.", b.done ? "sad" : "smug");
+  }
+  $("bonusInput").value = "";
+  drawSlots(b.done ? (b.solved ? "won" : "lost") : "");
+  $("bonusNote").textContent = bonusNoteText();
+  if (b.done) { $("bonusForm").hidden = true; $("bonusSkip").hidden = true; $("bonusDone").hidden = false; }
+  else { try { $("bonusInput").focus({ preventScroll: true }); } catch (e2) {} }
+}
+
+function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
+
+function scoreBreakdown(prevStreak) {
+  const matched = P.picks.filter((x) => x === "a").length;
+  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(50 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
+  const survive = Math.round(200 * P.stake / C.stake.start);
+  const idOK = P.guess === C.identify.options[0];
+  const idPts = idOK ? Math.max(0, 150 - CLUE_COST * P.clues) : 0;
+  const mult = Math.round((1 + Math.min(prevStreak, 10) * 0.1) * 10) / 10;
+  const bonus = bonusPoints();
+  const base = matched * 100 + speed + survive + idPts + bonus;
+  return { matched, speed, survive, idOK, idPts, bonus, mult, base, total: Math.round(base * mult) };
+}
+
+function pathString() { return P.picks.join(""); }
+
+async function showFinal(fresh) {
+  const hist = savedHistory();
+  const prev = ARCH ? 0 : hist[today] ? hist[today].prev : streakBefore(hist);
+  const S = scoreBreakdown(prev);
+  const career = store.get("yc-career", { points: 0, seals: {} });
+  const before = career.points;
+  if (ARCH) { const a = store.get("yc-arch", {}); if (!a[ARCH] || a[ARCH].pts < S.total) { a[ARCH] = { pts: S.total, matched: S.matched }; store.set("yc-arch", a); } }
+  else if (!hist[today]) {
+    hist[today] = { case: C.id, matched: S.matched, pts: S.total, prev: prev };
+    store.set("yc-history", hist);
+    career.points += S.total;
+    if (S.matched === 5) career.seals[C.id] = true;
+    store.set("yc-career", career);
+  }
+  updatePill();
+  const f = P.stake / C.stake.start;
+
+  $("finalLabel").textContent = (ARCH ? "Archive, " : "") + "Case file #" + number + ": " + C.codename;
+  $("headline").textContent = C.stake.headline.replace("{v}", C.stake.unit === "money" ? money(P.stake) : P.stake.toLocaleString());
+  const vsHist = P.stake - HIST_STAKE;
+  $("subline").textContent = vsHist > 0 ? W.beatBy + fmtAmt(vsHist) + ". They could've done with you."
+    : vsHist === 0 ? W.exact : f >= 0.75 ? W.worse : f > 0 ? W.much : W.none;
+
+  const g = $("grid5"); g.textContent = "";
+  P.picks.forEach((p, i) => g.appendChild(el("div", "sq" + (p === "a" ? " hit" : ""), p === "t" ? "!" : String(i + 1))));
+
+  const stats = $("stats"); stats.textContent = "";
+  const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
+  row(W.matchedRow + S.matched + "/5", "+" + S.matched * 100);
+  row("Speed bonus", "+" + S.speed);
+  row(C.stake.label + ": " + fmtStake(P.stake), "+" + S.survive);
+  row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
+  row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : P.bonus && P.bonus.found && P.bonus.found.length ? "Crossed line: part right" : "Crossed line: not cracked", "+" + S.bonus);
+  if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
+  row("Today's total", String(S.total), "total");
+
+  // count-up
+  const tot = $("total"), t0 = performance.now();
+  const count = (now) => { const k = Math.min(1, (now - t0) / 900); tot.textContent = Math.round(S.total * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(count); };
+  if (fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(count); else tot.textContent = S.total.toLocaleString();
+  const tier = P.stake >= HIST_STAKE ? (S.matched === 5 ? 4 : 3) : f >= 0.75 ? 3 : f >= 0.4 ? 2 : f > 0 ? 1 : 0;
+  const verdict = LINES.final[tier], idLine = P.guess ? (S.idOK ? line(LINES.idRight, C.id) : line(LINES.idWrong, C.id)) : "";
+  const finalText = (idLine ? idLine + " " : "") + verdict[0];
+  if (fresh) { setTimeout(() => Sound.finale(tier >= 3 ? 2 : tier >= 2 ? 1 : 0), 250); setTimeout(() => { say("finalBell", "finalSay", finalText, verdict[1]); hop("finalBell"); }, 700); $("finalSay").textContent = ""; setMood("finalBell", verdict[1]); }
+  else { $("finalSay").textContent = finalText; setMood("finalBell", verdict[1]); }
+
+  $("reveal").textContent = C.identify.options[0];
+  $("ending").textContent = C.ending;
+
+  const r = $("recap"); r.textContent = "";
+  C.steps.forEach((st, i) => {
+    const p = P.picks[i], hit = p === "a", line = el("div");
+    line.appendChild(el("b", null, (i + 1) + ". " + (hit ? "Matched: " : p === "t" ? "Froze: " : "Missed: ")));
+    const real = optById(st, "a").t;
+    line.appendChild(document.createTextNode(hit ? real : p === "t" ? "ran out of time (" + W.recap + real + ")" : optById(st, p).t + " (" + W.recap + real + ")"));
+    r.appendChild(line);
+  });
+
+  // rank
+  const ri = rankFor(career.points), nextR = RANKS[ri + 1];
+  $("rank").textContent = RANKS[ri][1];
+  $("career").textContent = career.points.toLocaleString() + " pts";
+  if (nextR) {
+    const lo = RANKS[ri][0];
+    $("rankFill").style.width = ((career.points - lo) / (nextR[0] - lo) * 100) + "%";
+    $("rankNext").textContent = (nextR[0] - career.points).toLocaleString() + " pts to " + nextR[1];
+  } else { $("rankFill").style.width = "100%"; $("rankNext").textContent = W.top; }
+  if (fresh && rankFor(before) < ri) { setTimeout(() => { Sound.rankUp(); toast("Promoted to " + RANKS[ri][1] + "!"); }, 1800); }
+
+  // seals
+  const playedIds = {}; Object.keys(hist).forEach((k) => { playedIds[hist[k].case] = true; });
+  const seals = $("seals"); seals.textContent = "";
+  let gold = 0;
+  CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).forEach((cs, k) => {
+    const has = career.seals[cs.id]; if (has) gold++;
+    const s = el("div", "s2" + (has ? " gold" : playedIds[cs.id] ? " played" : ""), has ? "★" : playedIds[cs.id] ? "#" + (k + 1) : "?");
+    s.title = playedIds[cs.id] ? cs.codename : "Not opened yet";
+    seals.appendChild(s);
+  });
+  $("sealNote").textContent = "Gold seals: " + gold + " of " + Math.min(CASES.length, dayIndex + 1) + ". Match all 5 decisions on a case to seal it.";
+
+  renderWeek(hist);
+  startCountdown();
+  $("toArchive").textContent = ARCH ? "Back to today's call" : "Play past calls";
+  show("final");
+  rarity();
+}
+
+async function rarity() {
+  if (!sb) return;
+  try {
+    if (!P.sent && !ARCH) { const { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString() }); if (!error) { P.sent = true; save(); } }
+    const { data, error } = await sb.rpc("path_rarity", { c: C.id, p: pathString() });
+    if (error || !data || !data[0]) return;
+    const total = Number(data[0].total) || 0, same = Number(data[0].same) || 0, perfect = Number(data[0].perfect) || 0;
+    if (total < 1 || same < 1) return;
+    window.__rare = total / same;
+    $("rareN").textContent = same === total ? "You're one of the first " + total : "1 in " + Math.round(total / same).toLocaleString();
+    $("rareSub").textContent = (same === total ? "Everyone so far made the same calls as you. " : "players made exactly your calls. ") + "Only " + (Math.round(perfect / total * 1000) / 10) + "% matched history perfectly.";
+    $("rare").hidden = false;
+  } catch (e) {}
+}
+
+function renderWeek(hist) {
+  const wk = $("week"); wk.textContent = "";
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const h = hist[dayKey(d)];
+    wk.appendChild(el("div", "day" + (h ? (h.matched >= 3 ? " hit" : " miss") : "")));
+  }
+}
+
+// ===== NEXT CALL COUNTDOWN =====
+let cdTimer = null;
+function startCountdown() {
+  clearInterval(cdTimer);
+  const tick = () => {
+    const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0);
+    let s = Math.max(0, Math.floor((next - now) / 1000));
+    const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+    const box = $("nextCall"); box.textContent = "Next call in ";
+    box.appendChild(el("b", null, String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0")));
+  };
+  tick(); cdTimer = setInterval(tick, 1000);
+}
+
+// ===== ARCHIVE (Switchboard Pass) =====
+function showArchive() {
+  const list = $("archList"); list.textContent = "";
+  const done = store.get("yc-arch", {}), hist = savedHistory(), pass = hasPass();
+  const past = Math.min(dayIndex, CASES.length);
+  $("archNote").textContent = past ? (pass ? past + " past calls. Pick one." : past + " past calls waiting. Unlock them all with the Switchboard Pass.") : "No past calls yet. Today's is the first.";
+  for (let n = past; n >= 1; n--) {
+    const c = CASES[n - 1], row = el("button", "arow"); row.type = "button";
+    row.appendChild(el("span", "no", "#" + String(n).padStart(3, "0")));
+    row.appendChild(el("span", "nm", c.codename));
+    const d = new Date(START_DATE + "T00:00:00"); d.setDate(d.getDate() + n - 1);
+    const playedDaily = hist[dayKey(d)], a = done[n];
+    if (pass || playedDaily || a) row.appendChild(el("span", "rt", a ? a.pts + " pts" : playedDaily ? playedDaily.pts + " pts" : "Not played"));
+    if (!pass) row.appendChild(el("span", "lock", "LOCKED"));
+    row.addEventListener("click", () => { Sound.click(); if (hasPass()) location.href = location.pathname + "?play=" + n; else showUnlock(); });
+    list.appendChild(row);
+  }
+  show("archive");
+}
+function showUnlock() {
+  $("passPrice").textContent = PASS_PRICE;
+  $("buyBtn").disabled = !POLAR_CHECKOUT_URL;
+  $("buyBtn").textContent = POLAR_CHECKOUT_URL ? "Get the pass" : "Coming very soon";
+  $("keyNote").textContent = "";
+  if (SPY) { const bub = document.querySelector("#unlock .bubble"); if (bub) bub.textContent = hasPass() ? "Missed a few? I kept every file." : "This line's private. Pass holders only, I'm afraid."; $("unlockBack").textContent = hasPass() ? "Not now" : "Back to the free game"; }
+  show("unlock");
+}
+async function restoreKey(e) {
+  e.preventDefault();
+  const key = $("keyInput").value.trim(); if (!key) return;
+  const note = $("keyNote");
+  if (!POLAR_ORG_ID) { note.textContent = "Keys can't be checked just yet. Try again soon."; return; }
+  note.textContent = "Checking with the switchboard…";
+  try {
+    const r = await fetch("https://api.polar.sh/v1/customer-portal/license-keys/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, organization_id: POLAR_ORG_ID }) });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data && data.status === "granted") {
+      store.set("yc-pass", { via: "key", key, at: Date.now() }); Sound.hit(); toast("Pass restored. Welcome back."); if (SPY) setTimeout(() => location.reload(), 900); else showArchive();
+    } else { Sound.miss(); note.textContent = "That key didn't work. Check it against your email and try again."; }
+  } catch (err) { note.textContent = "Couldn't reach the switchboard. Check your connection and try again."; }
+}
+
+// ===== STATS =====
+function showStats() {
+  const hist = savedHistory(), days = Object.keys(hist).sort(), career = store.get("yc-career", { points: 0, seals: {} });
+  const pts = days.map((k) => hist[k].pts || 0), perfect = days.filter((k) => hist[k].matched === 5).length;
+  let best = 0, run = 0, prevDate = null;
+  days.forEach((k) => { const d = new Date(k + "T00:00:00"); run = prevDate && (d - prevDate) / 86400000 === 1 ? run + 1 : 1; best = Math.max(best, run); prevDate = d; });
+  const cur = streakBefore(hist) + (hist[today] ? 1 : 0);
+  const ri = rankFor(career.points);
+  $("statRank").textContent = RANKS[ri][1];
+  $("statPts").textContent = career.points.toLocaleString() + " career points" + (RANKS[ri + 1] ? ", " + (RANKS[ri + 1][0] - career.points).toLocaleString() + " to " + RANKS[ri + 1][1] : "");
+  const g = $("statGrid"); g.textContent = "";
+  [["Played", days.length], ["Streak", cur], ["Best streak", best], ["Best score", pts.length ? Math.max.apply(null, pts) : 0], ["Average", pts.length ? Math.round(pts.reduce((a, b) => a + b, 0) / pts.length) : 0], ["Perfect 5/5", perfect]]
+    .forEach(([l, v]) => { const c = el("div"); c.appendChild(el("b", null, String(v))); c.appendChild(el("span", null, l)); g.appendChild(c); });
+  const sealBox = $("statSeals"); sealBox.textContent = ""; let gold = 0;
+  CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).forEach((cs, k) => { const has = career.seals[cs.id]; if (has) gold++; const s = el("div", "s2" + (has ? " gold" : ""), has ? "★" : "#" + (k + 1)); s.title = cs.codename; sealBox.appendChild(s); });
+  show("statsPanel");
+}
+let backTo = null;
+function openPanel(fn) { const cur = ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final"].find((id) => !$(id).hidden); if (cur) backTo = cur; if (cur === "decide") return; fn(); }
+function goBack() { Sound.click(); if (backTo === "ring" || backTo === "connect") { showConnect(); } else if (backTo && $(backTo)) { show(backTo); } else showRing(); }
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 2400); }
+
+// ===== EVENTS =====
+$("snd").classList.toggle("off", !Sound.isOn());
+$("snd").addEventListener("click", () => { const on = Sound.toggle(); $("snd").classList.toggle("off", !on); $("snd").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
+$("archBtn").addEventListener("click", () => { Sound.click(); openPanel(showArchive); });
+$("statsBtn").addEventListener("click", () => { Sound.click(); openPanel(showStats); });
+$("archBack").addEventListener("click", () => { if (ARCH) { location.href = location.pathname; return; } goBack(); });
+$("statsBack").addEventListener("click", goBack);
+$("unlockBack").addEventListener("click", () => { Sound.click(); if (SPY && !hasPass()) location.href = "/"; else showArchive(); });
+$("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL) { Sound.click(); location.href = POLAR_CHECKOUT_URL; } });
+$("keyForm").addEventListener("submit", restoreKey);
+$("toArchive").addEventListener("click", () => { Sound.click(); if (ARCH) location.href = location.pathname; else showArchive(); });
+$("answer").addEventListener("click", answer);
+$("connect").addEventListener("click", connect);
+$("skipRing").addEventListener("click", () => { Sound.ringStop(); Sound.click(); showIntro(); });
+$("decline").addEventListener("click", decline);
+$("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(briefTimer); if (talkJob) talkJob.finish(true); showIntro(); });
+$("toFile").addEventListener("click", () => { clearTimeout(briefTimer); showIntro(); });
+$("cover").addEventListener("click", breakSeal);
+$("story").addEventListener("click", () => { if (storyJob) storyJob(); });
+$("start").addEventListener("click", () => { Sound.click(); const i = P.picks.length; incoming(i, () => showDecision(i)); });
+$("bonusForm").addEventListener("submit", submitBonus);
+$("bonusSkip").addEventListener("click", () => { Sound.click(); P.bonus = P.bonus || { tries: 0, found: [], guesses: [] }; P.bonus.done = true; P.bonus.solved = false; P.bonus.skipped = true; save(); showFinal(true); });
+$("bonusDone").addEventListener("click", () => { Sound.click(); showFinal(true); });
+document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) { Sound.ringStop(); Sound.ringStart(ringBeat); } }, { once: true });
+$("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else incoming(i, () => showDecision(i)); });
+$("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
+$("share").addEventListener("click", async () => {
+  Sound.click();
+  const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
+  const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
+  const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched,
+    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.total.toLocaleString() + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+  if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
+  const text = lines.join("\n"), url = W.url;
+  try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text + "\n" + url); toast("Copied. Paste it anywhere."); } catch (e) { toast("Couldn't copy on this browser."); }
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("decide").hidden && P.started[P.picks.length]) runTimer(P.picks.length); });
+
+// ===== RESUME WHERE THEY LEFT OFF =====
+updatePill();
+const n = P.picks.length;
+if (n >= 5 && P.guess && P.bonus && P.bonus.done && savedHistory()[today]) showFinal(false);
+else if (n >= 5 && P.guess) showBonus();
+else if (n >= 5) showIdentify();
+else if (P.started[n]) showDecision(n);
+else if (n > 0) showAfter(n - 1, false);
+else if (ARCH) showIntro();
+else showConnect();
+if (QS.has("play") && !ARCH) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
+if (ARCH && !hasPass()) { setTimeout(showUnlock, 50); }
+// Spies is for pass holders only: everyone else gets the pass screen, and "Not now" takes them back to the free game
+if (SPY && !hasPass() && !(forced >= 1)) { setTimeout(showUnlock, 50); }
+if (hasPass()) document.querySelectorAll(".modejump .lk").forEach((e) => e.remove());
+
+</script>
+</body>
+</html>
