@@ -640,6 +640,7 @@
 const SUPABASE_URL = "https://oasregznjgksbgzkrieo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vjhzrkaOFQixD0knH5RNhg_vcUKjk7b"; // public key, safe in the page
 const HEIST = window.YC_MODE === "heist"; // /heist/ sets this before the game loads
+const BELL = HEIST ? "bellamy-heist-" : "bellamy-";
 const START_DATE = HEIST ? "2026-12-29" : "2026-12-28"; // Day 1 for each mode
 // Switchboard Pass (Polar). Paste the checkout link and organisation ID from your Polar dashboard. Both are public values.
 // In Polar, set the product's success URL to: <your site>/?checkout_id={CHECKOUT_ID}
@@ -770,17 +771,17 @@ const Sound = (() => {
 
 // ===== BELLAMY, the hotline phone =====
 const POSES = ["neutral", "happy", "smug", "shocked", "sad", "ringing"];
-POSES.forEach((p) => { const im = new Image(); im.src = "bellamy-" + p + ".webp"; });
+POSES.forEach((p) => { const im = new Image(); im.src = BELL + p + ".webp"; });
 function setMood(host, mood) {
   if (typeof host === "string") host = $(host);
   if (!host) return; const img = host.querySelector("img"); if (!img) return;
   if (POSES.indexOf(mood) < 0) mood = "neutral";
   if (host.dataset.mood !== mood) { img.classList.remove("pop"); void img.getBoundingClientRect(); img.classList.add("pop"); setTimeout(() => img.classList.remove("pop"), 400); }
-  host.dataset.mood = mood; img.src = "bellamy-" + mood + ".webp";
+  host.dataset.mood = mood; img.src = BELL + mood + ".webp";
 }
 function buzz(pattern) { try { if (navigator.vibrate && Sound.isOn()) navigator.vibrate(pattern); } catch (e) {} }
 function hop(host) { const s = (typeof host === "string" ? $(host) : host).querySelector("img"); if (!s) return; s.classList.remove("hop"); void s.getBoundingClientRect(); s.classList.add("hop"); }
-document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.bell; h.innerHTML = '<img class="bell idle" alt="Bellamy the phone" draggable="false" src="bellamy-' + m + '.webp">'; h.dataset.mood = m; });
+document.querySelectorAll("[data-bell]").forEach((h) => { const m = h.dataset.bell; h.innerHTML = '<img class="bell idle" alt="Bellamy the phone" draggable="false" src="' + BELL + m + '.webp">'; h.dataset.mood = m; });
 // ringing animation timed to the bell: two bursts, then a pause (3s cycle)
 (function () {
   let shake = "", lift = "", waves = "";
@@ -934,8 +935,11 @@ function answer() {
   setTimeout(playCall, 250);
 }
 let briefTimer = null, briefAdvance = null;
-const CALL = new Audio("call.mp3"); CALL.preload = "auto";
-const CAPTIONS = [[0.52, 0.95, "Hello?"], [1.38, 2.16, "Yeah, it's me."], [2.8, 5.81, "Listen, something's happened and I need you to decide what we do."],
+const CALL = new Audio(HEIST ? "call-heist.mp3" : "call.mp3"); CALL.preload = "auto";
+const CAPTIONS = HEIST ? [[0.4, 0.89, "Boss."], [1.2, 1.63, "It's me."], [2.19, 3.59, "Don't say nothing, just listen."],
+  [4.29, 4.92, "The job's on."], [5.22, 5.6, "Tonight."], [6.06, 7.69, "And the lads need you making the calls."],
+  [8.1, 9.29, "I'm sending the plan through now."], [9.68, 10.95, "Twenty seconds a call, yeah?"], [11.45, 12.01, "It's your call."]]
+  : [[0.52, 0.95, "Hello?"], [1.38, 2.16, "Yeah, it's me."], [2.8, 5.81, "Listen, something's happened and I need you to decide what we do."],
   [6.36, 7.6, "I'm sending the file over now."], [7.98, 9.69, "You've got twenty seconds each time, alright?"], [10.13, 10.83, "It's your call."]];
 let callTick = null;
 function stopCall() { try { CALL.pause(); } catch (e) {} clearInterval(callTick); callTick = null; const im = $("briefBell").querySelector("img"); if (im) im.classList.remove("talk"); }
@@ -963,7 +967,8 @@ function playCall() {
 function textBrief() {
   // fallback when audio can't play (muted, blocked or missing): Bellamy reads it out instead
   $("briefTag").textContent = "ON THE LINE";
-  const lines = ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
+  const lines = HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a call, yeah? It's your call."]
+    : ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
   let k = 0;
   const nextLine = () => { if (k >= lines.length) { afterCall(); return; } const idx = k++; say("briefBell", "briefText", lines[idx], "neutral", () => { briefTimer = setTimeout(nextLine, 700); }); };
   nextLine();
