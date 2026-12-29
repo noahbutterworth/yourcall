@@ -431,8 +431,8 @@
   #intro.sealed .hint { font-size:13px; color:#3E2A10; }
   /* feedback round: result glow */
   #flash { position:fixed; inset:0; pointer-events:none; z-index:60; opacity:0; }
-  #flash.hit { box-shadow:inset 0 0 140px 40px rgba(255,186,70,.8); background:radial-gradient(ellipse at 50% 35%, rgba(255,186,70,.22), transparent 70%); }
-  #flash.beat { box-shadow:inset 0 0 140px 40px rgba(110,220,130,.75); background:radial-gradient(ellipse at 50% 35%, rgba(110,220,130,.2), transparent 70%); }
+  #flash.match { box-shadow:inset 0 0 140px 40px rgba(70,215,110,.8); background:radial-gradient(ellipse at 50% 35%, rgba(70,215,110,.22), transparent 70%); }
+  #flash.beat { box-shadow:inset 0 0 140px 40px rgba(255,186,70,.8); background:radial-gradient(ellipse at 50% 35%, rgba(255,186,70,.22), transparent 70%); }
   #flash.miss { box-shadow:inset 0 0 140px 40px rgba(230,70,55,.75); background:radial-gradient(ellipse at 50% 35%, rgba(230,70,55,.16), transparent 70%); }
   #flash.go { animation:flashfade 1.2s ease-out; }
   @keyframes flashfade { 0% { opacity:0; } 10% { opacity:1; } 100% { opacity:0; } }
@@ -784,7 +784,7 @@ const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
 const RANKS = SPY ? [[0, "Asset", "📎"], [800, "Courier", "✉️"], [2000, "Field Agent", "🕶️"], [4000, "Case Officer", "🗂️"], [7500, "Station Chief", "📡"], [12000, "Spymaster", "♟️"], [20000, "Legend", "🎩"]]
   : HEIST ? [[0, "Lookout", "🔦"], [800, "Driver", "🚗"], [2000, "Inside Man", "🪪"], [4000, "Safecracker", "🔐"], [7500, "Fixer", "📞"], [12000, "Mastermind", "🧠"], [20000, "Legend", "💎"]]
-  : [[0, "Bystander", "👀"], [800, "Witness", "📜"], [2000, "Adviser", "🗺️"], [4000, "Strategist", "♟️"], [7500, "Commander", "⚔️"], [12000, "Statesman", "🏛️"], [20000, "History Maker", "👑"]];
+  : [[0, "Dig Volunteer", "⛏️"], [800, "Archivist", "📜"], [2000, "Researcher", "🔍"], [4000, "Archaeologist", "🏺"], [7500, "Curator", "🏛️"], [12000, "Professor", "🎓"], [20000, "Keeper of the Archive", "🗝️"]];
 // Words that change between History and Heists
 const W = SPY ? { real: "the real spies", Real: "The real spies", tag: "REAL SPIES", matched: "MATCHED THE SPIES", beat: "OUTSPIED THEM", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real spies: ",
     beatBy: "You beat the real spies by ", exact: "Exactly what the real spies managed.", worse: "Worse than the real spies, but not by much.", much: "The real spies did better. Thank God you weren't in the field.", none: "Blown. Every last bit of it.",
@@ -1269,7 +1269,7 @@ async function showAfter(i, fresh) {
   else if (hit) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(W.sameAs + lc(optById(st, "a").r))); }
   else if (froze) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("You let it ring out, and events made the choice for you.")); }
   else { loss.appendChild(el("b", cost ? null : "ok", cost ? fmtLoss(cost) + ". " : "No losses. ")); loss.appendChild(document.createTextNode("Under your call, " + lc(optById(st, id).r))); }
-  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); flash(hit ? "hit" : beatH ? "beat" : "miss"); }
+  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); flash(hit ? "match" : beatH ? "beat" : "miss"); }
   const plus = $("plus"); plus.className = "plus"; void plus.offsetWidth;
   plus.textContent = hit ? "+100" : ""; if (hit) plus.className = "plus on";
   const kind = hit ? (realCost ? "hitBad" : "hit") : froze ? "froze" : cost < realCost ? "beat" : "miss";
