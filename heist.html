@@ -483,6 +483,47 @@
   .rung.done .rname { color:var(--muted); } .rung.done .rpts { color:var(--green, #7BD389); }
   .rung.now { border-color:var(--amber); background:rgba(255,186,70,.08); box-shadow:0 0 12px rgba(255,186,70,.18); }
   .rung.now .rname { color:var(--amber); font-weight:700; } .rung.now .rpts { color:var(--amber); }
+
+  /* letters: each answer gets its own colour so they're easy to tell apart */
+  .choices .choice { border-left-width:3px; }
+  .choices .choice:nth-child(1) { border-left-color:#D9B262; }
+  .choices .choice:nth-child(1) .letter { color:#F3D58F; background:radial-gradient(circle, #0D0705 0 46%, #F0CF82 49%, #C69A45 58%, #7A5A26 66%, #3B2A15 72%, #2A1A12 74%); }
+  .choices .choice:nth-child(2) { border-left-color:#4FB3A3; }
+  .choices .choice:nth-child(2) .letter { color:#9DE6DA; background:radial-gradient(circle, #04100E 0 46%, #8FE0D3 49%, #3E9C8E 58%, #22665C 66%, #12312C 72%, #0C1F1C 74%); }
+  .choices .choice:nth-child(3) { border-left-color:#D0705F; }
+  .choices .choice:nth-child(3) .letter { color:#F6B2A5; background:radial-gradient(circle, #130605 0 46%, #F0A090 49%, #BC5444 58%, #7A3127 66%, #3A1712 72%, #26100C 74%); }
+  .choices .choice:nth-child(4) { border-left-color:#9C86D6; }
+  .choices .choice:nth-child(4) .letter { color:#CFC1F5; background:radial-gradient(circle, #0A0713 0 46%, #C3B2F0 49%, #8069C2 58%, #4A3A80 66%, #241C3E 72%, #18122A 74%); }
+  .kbd { display:none; }
+
+  /* laptops and desktops: bigger, roomier, and the results use two columns */
+  @media (min-width:900px) and (hover:hover) {
+    .wrap { max-width:620px; padding-top:30px; gap:22px; }
+    .story, .truth p, .clue { font-size:19px; }
+    #decide { gap:14px; }
+    #decide .story { font-size:19px; line-height:1.5; }
+    #decide .file { padding:22px 24px 20px; }
+    #decide .choice, .choice { min-height:76px; padding:14px 20px; gap:16px; }
+    .ctitle { font-size:19px; } .csub { font-size:15.5px; }
+    .letter { width:50px; height:50px; font-size:20px; }
+    #decide .callbar .tnum { font-size:34px; }
+    #decide .cb-bell { width:58px; }
+    .file h1 { font-size:34px; }
+    h1.big { font-size:40px; }
+    .kbd { display:block; text-align:center; font-family:'Courier Prime', monospace; font-size:12px; letter-spacing:1px; color:var(--muted); }
+    .wrap:has(#final:not([hidden])) { max-width:1000px; }
+    #final { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; row-gap:18px; align-items:start; }
+    #final .fhead { grid-column:1 / -1; }
+    #final .say { max-width:640px; }
+    #scoreCard { grid-column:1; grid-row:4 / span 3; }
+    #final .truth { grid-column:2; grid-row:4; }
+    #reviewBtn { grid-column:2; grid-row:5; }
+    #rare { grid-column:2; grid-row:6; }
+    #rankCard { grid-column:1; grid-row:7 / span 3; }
+    #weekBox { grid-column:2; grid-row:7; }
+    #final .foot { grid-column:2; grid-row:8; }
+    .howtocard { max-width:520px; }
+  }
 </style>
 </head>
 <body class="heist">
@@ -586,6 +627,7 @@
       <p class="story" id="stepSetup" style="margin-top:8px"></p>
     </div>
     <div class="choices" id="choices"></div>
+    <div class="kbd">Press A, B or C</div>
   </section>
 
   <!-- Incoming line before each decision -->
@@ -698,14 +740,14 @@
 
   <!-- Final -->
   <section id="final" class="sec" hidden>
-    <div>
+    <div class="fhead">
       <div class="label" id="finalLabel"></div>
       <h1 class="big" id="headline"></h1>
       <div class="muted" id="subline" hidden></div>
     </div>
-    <div class="say"><div class="sbell" data-bell="neutral" id="finalBell"></div><div class="bubble" id="finalSay"></div></div>
-    <div class="grid5" id="grid5"></div>
-    <div class="card">
+    <div class="say fhead"><div class="sbell" data-bell="neutral" id="finalBell"></div><div class="bubble" id="finalSay"></div></div>
+    <div class="grid5 fhead" id="grid5"></div>
+    <div class="card" id="scoreCard">
       <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="pts" id="total">0</span><span class="muted" style="font-size:16px">points <span id="outOf"></span></span></div>
       <div class="grade"><span class="gname" id="gradeName"></span></div>
       <div class="mtrack scorebar"><div class="mfill" id="scoreFill"></div><i style="left:25%"></i><i style="left:45%"></i><i style="left:65%"></i><i style="left:85%"></i></div>
@@ -723,7 +765,7 @@
       <p id="ending"></p>
     </div>
     <button type="button" class="btn ghost" id="reviewBtn">Review your answers</button>
-    <div class="card">
+    <div class="card" id="rankCard">
       <div class="label">Your rank</div>
       <div class="rankrow" style="margin-top:6px"><span class="rankname" id="rank"></span><span class="muted" id="career"></span></div>
       <div class="mtrack" style="margin-top:10px"><div class="mfill" id="rankFill" style="background:var(--amber)"></div></div>
@@ -731,7 +773,7 @@
       <div class="ladder" id="ladder"></div>
       <div class="muted" id="sealNote" style="margin-top:10px"></div>
     </div>
-    <div>
+    <div id="weekBox">
       <div class="muted" style="margin-bottom:8px">Your last 7 days</div>
       <div class="week" id="week"></div>
     </div>
@@ -1302,11 +1344,12 @@ async function showAfter(i, fresh) {
   }
 }
 
+const WATCH = '<svg viewBox="0 0 24 24" width="22" height="22" aria-label="Ran out of time"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V9.5M12 13.5l2.6 1.8M10 3h4M12 3v3M18.2 6.6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function buildReview() {
   const box = $("reviewBody"); box.textContent = "";
   C.steps.forEach((st, i) => {
     const p = P.picks[i], hit = p === "a", item = el("div", "rv " + (hit ? "hit" : "miss"));
-    item.appendChild(el("div", "rvhead", "Call " + (i + 1) + (st.when ? " · " + st.when : "") + (hit ? "  ✓ Matched" : p === "t" ? "  ⏱ Ran out of time" : "  ✗ Missed")));
+    item.appendChild(el("div", "rvhead", "Call " + (i + 1) + (st.when ? " · " + st.when : "") + (hit ? "  ✓ Matched" : p === "t" ? "  ✗ Ran out of time" : "  ✗ Missed")));
     item.appendChild(el("p", "rvq", st.setup));
     if (!hit) item.appendChild(el("div", "rvline you", "You: " + (p === "t" ? "no answer" : optById(st, p).t)));
     item.appendChild(el("div", "rvline real", W.Real + ": " + optById(st, "a").t));
@@ -1491,7 +1534,7 @@ async function showFinal(fresh) {
   $("subline").textContent = "";
 
   const g = $("grid5"); g.textContent = "";
-  P.picks.forEach((p, i) => { const s = el("div", "sq " + (p === "a" ? "hit" : p === "t" ? "miss out" : "miss"), p === "t" ? "⏱" : String(i + 1)); s.title = p === "a" ? "Matched" : p === "t" ? "Ran out of time" : "Missed"; g.appendChild(s); });
+  P.picks.forEach((p, i) => { const s = el("div", "sq " + (p === "a" ? "hit" : p === "t" ? "miss out" : "miss"), p === "t" ? "" : String(i + 1)); if (p === "t") s.innerHTML = WATCH; s.title = p === "a" ? "Matched" : p === "t" ? "Ran out of time" : "Missed"; g.appendChild(s); });
 
   const stats = $("stats"); stats.textContent = "";
   const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
@@ -1683,6 +1726,15 @@ $("howtoOk").addEventListener("click", () => { Sound.click(); hideHowTo(); });
 $("howto").addEventListener("click", (e) => { if (e.target === $("howto")) hideHowTo(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("howto").hidden) hideHowTo(); if (e.key === "Escape" && !$("review").hidden) hideReview(); });
 $("reviewBtn").addEventListener("click", showReview);
+// Keyboard: A/B/C (or 1/2/3) answers a call, A-D on the name-the-event question.
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test((e.target || {}).tagName || "")) return;
+  const k = e.key.toLowerCase(), idx = "abcd".indexOf(k) >= 0 ? "abcd".indexOf(k) : "1234".indexOf(k);
+  if (idx < 0) return;
+  const box = !$("decide").hidden ? $("choices") : !$("identify").hidden ? $("idChoices") : null;
+  const btn = box && box.querySelectorAll(".choice")[idx];
+  if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+});
 $("reviewX").addEventListener("click", hideReview);
 $("reviewOk").addEventListener("click", hideReview);
 $("review").addEventListener("click", (e) => { if (e.target === $("review")) hideReview(); });
@@ -1724,7 +1776,7 @@ function showShareBox(full) {
 $("share").addEventListener("click", async () => {
   Sound.click();
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
-  const squares = P.picks.map((p) => (p === "a" ? "🟩" : p === "t" ? "⏱️" : "🟥")).join("");
+  const squares = P.picks.map((p) => (p === "a" ? "🟩" : "🟥")).join("");
   const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched + (P.stake > HIST_STAKE ? ". " + W.shareBeat + "." : ""),
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + (S.mult > 1 ? " (×" + S.mult + " streak = " + S.total.toLocaleString() + ")" : "") + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
