@@ -422,6 +422,44 @@
   @media (prefers-reduced-motion: reduce) { #choices.later .choice { transition:none; } }
   [hidden] { display:none !important; }
   @media (prefers-reduced-motion: reduce) { .fill, .choice, .mfill, .tfill, .cover, .later { transition:none; } .stamp, .timer.low .tnum, .bell.ringing, .bell.ringing .handset, .bell.ringing .rings, .bell .eyes, .bell.dialing .dial, .bell.hop, .bell.talk, .bell.idle, .bell.pop, .bell.panic, .live, .lamp.on, .slot.static, .slot.won, .pop, .shake, .wax.crack, .incoming, .hint, .answer { animation:none; } }
+
+  /* feedback round: centred sealed file */
+  .fwrap { transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  #intro.sealed .fwrap { transform:translateY(var(--drop, 0px)); }
+  #intro.sealed .wax { animation:waxpulse 1.6s ease-in-out infinite; }
+  @keyframes waxpulse { 0%,100% { transform:scale(1); box-shadow:0 5px 14px rgba(0,0,0,.4), 0 0 0 0 rgba(210,69,58,.55), inset 0 0 0 6px rgba(0,0,0,.14); } 50% { transform:scale(1.08); box-shadow:0 5px 14px rgba(0,0,0,.4), 0 0 0 14px rgba(210,69,58,0), inset 0 0 0 6px rgba(0,0,0,.14); } }
+  #intro.sealed .hint { font-size:13px; color:#3E2A10; }
+  /* feedback round: result glow */
+  #flash { position:fixed; inset:0; pointer-events:none; z-index:60; opacity:0; }
+  #flash.hit { box-shadow:inset 0 0 140px 40px rgba(255,186,70,.8); background:radial-gradient(ellipse at 50% 35%, rgba(255,186,70,.22), transparent 70%); }
+  #flash.beat { box-shadow:inset 0 0 140px 40px rgba(110,220,130,.75); background:radial-gradient(ellipse at 50% 35%, rgba(110,220,130,.2), transparent 70%); }
+  #flash.miss { box-shadow:inset 0 0 140px 40px rgba(230,70,55,.75); background:radial-gradient(ellipse at 50% 35%, rgba(230,70,55,.16), transparent 70%); }
+  #flash.go { animation:flashfade 1.2s ease-out; }
+  @keyframes flashfade { 0% { opacity:0; } 10% { opacity:1; } 100% { opacity:0; } }
+  .stamprow { display:flex; align-items:center; gap:14px; }
+  #after .stamp { font-size:21px; padding:9px 16px; }
+  .plus { font-family:'Alfa Slab One', Georgia, serif; font-size:30px; color:var(--amber); opacity:0; margin-top:12px; }
+  .plus.on { animation:plusup .7s cubic-bezier(.2,1.5,.4,1) .3s both; text-shadow:0 0 18px rgba(255,186,70,.6); }
+  @keyframes plusup { from { opacity:0; transform:translateY(10px) scale(.5); } to { opacity:1; transform:none; } }
+  /* feedback round: score out of a maximum */
+  .grade { margin-top:10px; font-family:'Courier Prime', monospace; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; font-size:13px; color:var(--amber); }
+  .scorebar { position:relative; margin-top:8px; height:10px; }
+  .scorebar .mfill { background:var(--amber); transition:width 1s cubic-bezier(.2,.8,.2,1); }
+  .scorebar i { position:absolute; top:0; bottom:0; width:2px; background:rgba(0,0,0,.45); }
+  /* feedback round: decision screen fits a phone */
+  #decide { gap:10px; }
+  #decide .dots { display:none; }
+  #decide .callbar { padding:6px 12px 6px 6px; }
+  #decide .cb-bell { width:44px; }
+  #decide .callbar .tnum { font-size:26px; }
+  #decide .meter { padding:7px 12px; }
+  #decide .meter .row { margin-bottom:5px; font-size:11px; }
+  #decide .file { padding:16px 18px 14px; margin-top:12px; }
+  #decide .story { font-size:16px; line-height:1.45; }
+  #decide .choices { gap:8px; }
+  #decide .choice { min-height:58px; padding:8px 14px; gap:12px; }
+  @media (max-height:640px) { #decide .story { font-size:15px; } #decide .choice { min-height:52px; } #decide .file .tag { display:none; } }
+  @media (prefers-reduced-motion: reduce) { #flash.go, .plus.on, #intro.sealed .wax { animation:none; } .plus.on { opacity:1; } #flash { display:none; } }
 </style>
 </head>
 <body class="heist">
@@ -485,7 +523,7 @@
         <span class="ctab" id="coverTab">CASE FILE No. 001</span>
         <span class="tape" aria-hidden="true">DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN</span>
         <span class="wax" id="wax" aria-hidden="true">YC</span>
-        <span class="hint">TAP TO BREAK THE SEAL</span>
+        <span class="hint">TAP THE SEAL TO OPEN</span>
       </button>
     </div>
     <div class="meter later" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
@@ -537,16 +575,17 @@
   </section>
 
   <!-- After a decision -->
+  <div id="flash" aria-hidden="true"></div>
   <section id="after" class="sec" hidden>
     <div class="dots" id="dots2"></div>
     <div class="meter"><div class="row"><span id="m2Label"></span><span id="m2Val"></span></div><div class="mtrack"><div class="mfill" id="m2Fill"></div></div></div>
     <div>
       <div class="label" id="afterLabel"></div>
-      <div class="stamp" id="stamp"></div>
+      <div class="stamprow"><div class="stamp" id="stamp"></div><span class="plus" id="plus"></span></div>
     </div>
     <div class="loss" id="loss"></div>
     <div class="say"><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
-    <div class="bars"><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
+    <div class="bars" id="barsBox" hidden><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
     <div class="truth">
       <div class="tag">What the real crew did</div>
       <p id="truth"></p>
@@ -644,7 +683,10 @@
     <div class="say"><div class="sbell" data-bell="neutral" id="finalBell"></div><div class="bubble" id="finalSay"></div></div>
     <div class="grid5" id="grid5"></div>
     <div class="card">
-      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px"><span class="pts" id="total">0</span><span class="muted" style="font-size:16px">points</span></div>
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="pts" id="total">0</span><span class="muted" style="font-size:16px">points <span id="outOf"></span></span></div>
+      <div class="grade"><span class="gname" id="gradeName"></span></div>
+      <div class="mtrack scorebar"><div class="mfill" id="scoreFill"></div><i style="left:25%"></i><i style="left:45%"></i><i style="left:65%"></i><i style="left:85%"></i></div>
+      <div class="muted" id="gradeNote" style="margin:6px 0 14px;font-size:13px"></div>
       <div class="stats" id="stats"></div>
     </div>
     <div class="rare" id="rare" hidden>
@@ -1062,14 +1104,25 @@ function showIntro() {
   $("cover").classList.remove("open"); $("wax").classList.remove("crack");
   document.querySelectorAll("#intro .later").forEach((e) => e.classList.remove("shown"));
   drawMeter("m0");
+  $("intro").classList.add("sealed");
   show("intro");
+  centreFile();
   Sound.rustle();
 }
+function centreFile() {
+  const fw = $("intro").querySelector(".fwrap");
+  fw.style.transition = "none"; fw.style.setProperty("--drop", "0px");
+  const r = fw.getBoundingClientRect();
+  fw.style.setProperty("--drop", Math.max(0, Math.round(window.innerHeight / 2 - (r.top + r.height / 2))) + "px");
+  void fw.offsetWidth; fw.style.transition = "";
+}
+window.addEventListener("resize", () => { if (!$("intro").hidden && $("intro").classList.contains("sealed")) centreFile(); });
 let storyJob = null;
 function breakSeal() {
   if ($("cover").classList.contains("open")) return;
   Sound.seal(); $("wax").classList.add("crack");
-  setTimeout(() => { $("cover").classList.add("open"); Sound.rustle(); }, 260);
+  setTimeout(() => $("intro").classList.remove("sealed"), 120);
+  setTimeout(() => { $("cover").classList.add("open"); Sound.rustle(); }, 420);
   const text = C.story, reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reveal = () => document.querySelectorAll("#intro .later").forEach((e, k) => setTimeout(() => e.classList.add("shown"), k * 160));
   if (reduced) { $("storyTyped").textContent = text; $("storyGhost").textContent = ""; reveal(); return; }
@@ -1188,12 +1241,15 @@ async function showAfter(i, fresh) {
   else if (hit) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(W.sameAs + lc(optById(st, "a").r))); }
   else if (froze) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("You let it ring out, and events made the choice for you.")); }
   else { loss.appendChild(el("b", cost ? null : "ok", cost ? fmtLoss(cost) + ". " : "No losses. ")); loss.appendChild(document.createTextNode("Under your call, " + lc(optById(st, id).r))); }
-  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); }
+  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); flash(hit ? "hit" : beatH ? "beat" : "miss"); }
+  const plus = $("plus"); plus.className = "plus"; void plus.offsetWidth;
+  plus.textContent = hit ? "+100" : ""; if (hit) plus.className = "plus on";
   const kind = hit ? (realCost ? "hitBad" : "hit") : froze ? "froze" : cost < realCost ? "beat" : "miss";
   const sayText = line(LINES[kind], C.id + i + id), sayMood = { hit: "happy", hitBad: "smug", froze: "sad", beat: "happy" }[kind] || (hash(C.id + i) % 2 ? "shocked" : "smug");
   if (fresh) { setTimeout(() => { if (!$("after").hidden) { say("afterBell", "afterSay", sayText, sayMood); hop("afterBell"); } }, 450); $("afterSay").textContent = ""; setMood("afterBell", sayMood); }
   else { $("afterSay").textContent = sayText; setMood("afterBell", sayMood); }
 
+  $("barsBox").hidden = true;
   const list = $("barsList"); list.textContent = "";
   const rows = {};
   shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
@@ -1209,12 +1265,17 @@ async function showAfter(i, fresh) {
   show("after");
   const c = await voteCounts(i);
   const total = c ? c.a + c.b + c.c : 0;
+  $("barsBox").hidden = !(total > 0);
   if (total > 0) {
     Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
     $("voteNote").textContent = total.toLocaleString() + (total === 1 ? " player so far" : " players so far");
   } else {
     $("voteNote").textContent = sb ? "You're one of the first to play today." : "Live percentages are coming soon.";
   }
+}
+
+function flash(kind) {
+  const f = $("flash"); f.className = ""; void f.offsetWidth; f.className = kind + " go";
 }
 
 function showIdentify() {
@@ -1344,6 +1405,9 @@ function submitBonus(e) {
 
 function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
 
+// The most a single case can score before the streak multiplier: 5 matches, full speed, everything kept, beat history, named with no clues, crossed line first try.
+const MAX_BASE = 500 + 150 + 200 + 150 + 150 + 300;
+const GRADES = [[0.85, "Legendary call"], [0.65, "Sharp call"], [0.45, "Solid call"], [0.25, "Shaky call"], [0, "Rough day"]];
 function scoreBreakdown(prevStreak) {
   const matched = P.picks.filter((x) => x === "a").length;
   // Matching what really happened is the main score. Beating history is a bonus that only pays when they got it wrong.
@@ -1396,6 +1460,11 @@ async function showFinal(fresh) {
   row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : P.bonus && P.bonus.found && P.bonus.found.length ? "Crossed line: part right" : "Crossed line: not cracked", "+" + S.bonus);
   if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
   row("Today's total", String(S.total), "total");
+  const pct = Math.min(1, S.base / MAX_BASE), grade = GRADES.find((x) => pct >= x[0]);
+  $("outOf").textContent = "out of " + MAX_BASE.toLocaleString() + (S.mult > 1 ? ", then ×" + S.mult + " for your streak" : "");
+  $("gradeName").textContent = grade[1];
+  $("gradeNote").textContent = S.base.toLocaleString() + " of a possible " + MAX_BASE.toLocaleString() + " (" + Math.round(pct * 100) + "%)";
+  $("scoreFill").style.width = "0%"; requestAnimationFrame(() => requestAnimationFrame(() => { $("scoreFill").style.width = (pct * 100) + "%"; }));
 
   // count-up
   const tot = $("total"), t0 = performance.now();
@@ -1616,7 +1685,7 @@ $("share").addEventListener("click", async () => {
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟧" : "⬛")).join("");
   const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched + (P.stake > HIST_STAKE ? ". " + W.shareBeat + "." : ""),
-    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.total.toLocaleString() + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + (S.mult > 1 ? " (×" + S.mult + " streak = " + S.total.toLocaleString() + ")" : "") + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = W.url;
   const full = text + "\n" + url;
