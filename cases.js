@@ -1000,3 +1000,251 @@ window.YC_CASES.push(
     ending: "76 men escaped from Stalag Luft III through the tunnel 'Harry' on 24–25 March 1944. 73 were recaptured and 50 were executed. Only three reached freedom."
   }
 );
+window.YC_CASES.push(
+  {
+    id: "gimli1983", codename: "Dead Stick", brief: "Bit quiet up there, this one. Too quiet.",
+    stake: { label: "People aboard", start: 69, unit: "people", headline: "{v} of 69 people walked away." },
+    story: "You're the captain of a brand-new passenger jet flying across Canada at 41,000 feet, with 69 people on board. A warning sound you've never heard before goes off in the cockpit.",
+    steps: [
+      { when: "41,000 feet: The warning", setup: "A fuel pressure warning comes on. Minutes later, one engine stops, then the other. The plane's new fuel gauges weren't working before take-off, so the fuel was worked out by hand.",
+        opts: [
+          { id: "a", t: "Start gliding and find a runway", s: "Assume the engines aren't coming back", cost: 0, r: "The cockpit goes very quiet, but the plane is still flying." },
+          { id: "b", t: "Keep trying to restart them", s: "Everything goes into the engines", cost: 40, r: "there's no fuel to restart with, and you've lost height you needed." },
+          { id: "c", t: "Dive to force air through the engines", s: "Speed might spin them back up", cost: 50, r: "you swap precious height for nothing." } ],
+        truth: "Both engines stopped at around 41,000 feet. The crew realised the tanks were empty and began gliding the jet." },
+      { when: "Gliding: Where to?", setup: "The big city airport is too far away. Your first officer remembers an old air force base nearby that he used to fly from.",
+        opts: [
+          { id: "a", t: "Turn for the old air force base", s: "It's close, and he knows it", cost: 0, r: "You bank towards a runway you can actually reach." },
+          { id: "b", t: "Stretch for the city airport", s: "Proper emergency crews are there", cost: 69, r: "you come down short, in the fields." },
+          { id: "c", t: "Put it down on a highway", s: "There's one right below", cost: 25, r: "the traffic and the lampposts don't move out of the way." } ],
+        truth: "The first officer knew a former air force base nearby, and they turned towards it." },
+      { when: "Final approach: Too high", setup: "You'll reach the runway, but you're far too high and too fast, and with no engines you've got no easy way to slow down.",
+        opts: [
+          { id: "a", t: "Sideslip it down", s: "Cross the controls and drop like a glider", cost: 0, r: "The jet drops sideways and sheds height fast." },
+          { id: "b", t: "Circle round once", s: "Bleed off the height in a loop", cost: 50, r: "you don't have the height to come round again." },
+          { id: "c", t: "Dive, then pull up late", s: "Trade the height for speed", cost: 30, r: "you arrive far too fast and run out of runway." } ],
+        truth: "The captain, an experienced glider pilot, put the jet into a sideslip to lose height quickly." },
+      { when: "Touchdown: The runway", setup: "The old runway is now a racing strip, and today there are people and cars on it.",
+        opts: [
+          { id: "a", t: "Land and brake as hard as you can", s: "Stop before you reach them", cost: 0, r: "The nose wheel collapses, the jet grinds along on its nose, and it stops short of the crowd." },
+          { id: "b", t: "Land on the grass beside it", s: "Keep away from the people", cost: 20, r: "the soft ground flips the jet." },
+          { id: "c", t: "Aim long, for the far end", s: "Give them time to scatter", cost: 15, r: "you run out of strip and into the barriers." } ],
+        truth: "The runway had become a drag-racing strip with people on it. The crew braked hard, the nose wheel collapsed, and the jet stopped before reaching them." },
+      { when: "On the ground: Smoke", setup: "There's a small fire in the nose and smoke in the cabin.",
+        opts: [
+          { id: "a", t: "Get everyone off down the slides", s: "Now, all exits", cost: 0, r: "A few bumps and bruises on the slides, and everyone's out." },
+          { id: "b", t: "Keep everyone seated", s: "It's only a small fire", cost: 10, r: "the smoke spreads faster than you thought." },
+          { id: "c", t: "Use the front exits only", s: "Keep it orderly", cost: 5, r: "the queue backs up into the smoke." } ],
+        truth: "People came down the emergency slides with only minor injuries, and the small fire was put out." }
+    ],
+    identify: { options: ["Air Canada Flight 143, the 'Gimli Glider' (1983)", "US Airways Flight 1549 (2009)", "British Airways Flight 9 (1982)", "Air Transat Flight 236 (2001)"],
+      clues: ["It happened over Canada in 1983.", "The fuel had been worked out in the wrong units."] },
+    bonus: { pre: "...the fuel had been worked out in pounds instead of", post: "...", answer: "kilograms", accept: ["kilograms", "kilogram", "kilos", "kg"] },
+    ending: "On 23 July 1983 Air Canada Flight 143 ran out of fuel at 41,000 feet after a mistake converting between units. The crew glided it to a former air base at Gimli, Manitoba, and all 69 people on board survived."
+  },
+  {
+    id: "united232", codename: "No Hydraulics", brief: "Hold on to something. Anything.",
+    stake: { label: "People aboard", start: 296, unit: "people", headline: "{v} of 296 people survived." },
+    story: "You're flying a big three-engine jet across the middle of America with 296 people on board. There's a loud bang from the back of the plane.",
+    steps: [
+      { when: "Cruise: The bang", setup: "The tail engine has blown apart, and the debris has cut through all three hydraulic systems. The control wheel does nothing at all.",
+        opts: [
+          { id: "a", t: "Steer with the two wing engines", s: "More power on one side, less on the other", cost: 0, r: "It's crude, but the plane starts to answer." },
+          { id: "b", t: "Keep fighting the controls", s: "Something might come back", cost: 150, r: "nothing comes back, and the plane rolls over." },
+          { id: "c", t: "Shut down one more engine", s: "Balance the plane out", cost: 200, r: "you've just lost half of what little control you had." } ],
+        truth: "With the flight controls gone, the crew found they could only steer by changing the power on the two remaining engines." },
+      { when: "Minutes later: Help on board", setup: "A training captain who has studied this kind of failure happens to be sitting in the cabin.",
+        opts: [
+          { id: "a", t: "Bring him up to work the throttles", s: "Four people flying one plane", cost: 0, r: "He kneels between the seats and takes the throttles." },
+          { id: "b", t: "Leave him in his seat", s: "Too many cooks", cost: 60, r: "your hands are full and the plane keeps wandering." },
+          { id: "c", t: "Ask him to calm the passengers", s: "Keep the cabin steady", cost: 40, r: "the cabin's calm, the cockpit isn't." } ],
+        truth: "An off-duty training captain travelling as a passenger came forward and worked the throttles while the pilots flew." },
+      { when: "40 minutes out: The cabin", setup: "There's time to warn the cabin crew and the passengers before you try to land.",
+        opts: [
+          { id: "a", t: "Brief everyone for a crash landing", s: "Brace positions, move people, plan the exits", cost: 0, r: "The cabin crew get everyone ready." },
+          { id: "b", t: "Say nothing, avoid panic", s: "Keep it quiet until the end", cost: 30, r: "nobody's ready when it happens." },
+          { id: "c", t: "Tell them it'll be a normal landing", s: "Keep spirits up", cost: 15, r: "people unbuckle too early." } ],
+        truth: "The cabin crew prepared the passengers for a crash landing." },
+      { when: "The approach: A runway", setup: "Air traffic control is guiding you towards a mid-sized airport. You can only turn one way reliably.",
+        opts: [
+          { id: "a", t: "Take whatever runway you can line up with", s: "Even a closed one", cost: 0, r: "You line up, more or less, with a runway that's been closed." },
+          { id: "b", t: "Go for the main runway", s: "It's longer", cost: 60, r: "you can't make the turn to reach it." },
+          { id: "c", t: "Put it down in a field", s: "Avoid the town", cost: 120, r: "the field isn't as flat as it looked." } ],
+        truth: "They lined up with a closed runway, the only one they could reach." },
+      { when: "The last seconds: Too fast", setup: "You're coming in far too fast and sinking quickly, with no proper way to slow down.",
+        opts: [
+          { id: "a", t: "Hold it as steady as you can", s: "Ride it all the way down", cost: 112, r: "A wing clips the runway and the plane breaks apart. But many people walk out of the cornfield." },
+          { id: "b", t: "Cut the power right back", s: "Slow down at all costs", cost: 160, r: "the nose drops and you hit hard." },
+          { id: "c", t: "Add power at the last moment", s: "Soften the landing", cost: 140, r: "the extra power swings the plane sideways." } ],
+        truth: "The plane hit the runway hard, a wing touched first, and it broke apart and caught fire. 112 people died, but 184 survived." }
+    ],
+    identify: { options: ["United Airlines Flight 232, Sioux City (1989)", "Japan Airlines Flight 123 (1985)", "American Airlines Flight 191 (1979)", "Air Canada Flight 143 (1983)"],
+      clues: ["It happened in Iowa in 1989.", "The crew steered using nothing but engine power."] },
+    bonus: { pre: "...the training captain who came forward to help was Denny", post: "...", answer: "Fitch", accept: ["fitch"] },
+    ending: "On 19 July 1989 United Airlines Flight 232 lost all its flight controls when its tail engine failed. Steering only with engine power, the crew reached Sioux City, Iowa. 112 people died and 184 survived."
+  },
+  {
+    id: "dday1944", codename: "The Weather Man", brief: "Biggest call of the lot, this. No pressure.",
+    stake: { label: "Chance of success", start: 100, unit: "%", headline: "The chance of success ended at {v}%." },
+    story: "You're in charge of the biggest seaborne invasion ever planned. Thousands of ships and more than a hundred thousand troops are ready. Everything depends on the weather, the tides and the moon.",
+    steps: [
+      { when: "4 June: The forecast", setup: "Your chief weatherman says a storm is about to hit the Channel on the day you've picked. Ships are already loaded.",
+        opts: [
+          { id: "a", t: "Postpone by a day", s: "Hold the fleet in port", cost: 0, r: "The storm hits, and your ships are safely tied up." },
+          { id: "b", t: "Go anyway", s: "You'll never get everyone ready again", cost: 40, r: "landing craft swamp in the storm." },
+          { id: "c", t: "Cancel for a month", s: "Wait for a proper spell of good weather", cost: 25, r: "the secret starts to leak." } ],
+        truth: "On the weatherman's advice, the invasion was postponed by 24 hours as a storm hit the Channel." },
+      { when: "5 June: A gap", setup: "The weatherman now predicts a short break in the storm: just enough for one day. The next suitable tides are about two weeks away.",
+        opts: [
+          { id: "a", t: "Go on the 6th", s: "Take the gap", cost: 0, r: "The order goes out. There's no calling it back now." },
+          { id: "b", t: "Wait two weeks for the next tides", s: "Better weather, maybe", cost: 40, r: "two weeks later, the worst Channel storm in decades blows in." },
+          { id: "c", t: "Go on the 7th", s: "One more day to be sure", cost: 30, r: "the tides are wrong and the gap has closed." } ],
+        truth: "The commander decided to go on 6 June. As it turned out, the later date would have run into a huge storm." },
+      { when: "Before the landings: The decoy", setup: "The enemy expects you to land at the narrowest point of the Channel. You're going somewhere else.",
+        opts: [
+          { id: "a", t: "Keep a fake army 'aimed' at the narrow crossing", s: "Dummy camps, fake radio traffic", cost: 0, r: "Enemy reserves stay put, waiting for an attack that never comes." },
+          { id: "b", t: "Pull everything to the real beaches", s: "Every soldier counts", cost: 30, r: "the enemy works out where you're really going." },
+          { id: "c", t: "Drop the fake army now", s: "It's done its job", cost: 20, r: "reserves start moving towards your beaches." } ],
+        truth: "A fake army, with dummy equipment and fake radio messages, kept the enemy expecting a landing at the narrowest crossing." },
+      { when: "Night of the 5th: Paratroopers", setup: "You can drop paratroopers behind the beaches in the dark to seize bridges and roads.",
+        opts: [
+          { id: "a", t: "Drop them at night", s: "Grab the bridges before dawn", cost: 10, r: "Many land in the wrong places, but enough take their targets." },
+          { id: "b", t: "Wait for daylight", s: "They'll land where they should", cost: 25, r: "they're shot out of the sky." },
+          { id: "c", t: "Don't use them", s: "Keep them in reserve", cost: 20, r: "enemy tanks reach the beaches." } ],
+        truth: "Paratroopers dropped in the dark. Many were scattered, but enough reached their targets." },
+      { when: "Dawn: The tide", setup: "The beaches are covered in obstacles that are hidden at high tide.",
+        opts: [
+          { id: "a", t: "Land at low tide, just after dawn", s: "See the obstacles, clear them", cost: 0, r: "A long run up the sand, but the obstacles are in plain sight." },
+          { id: "b", t: "Land at high tide", s: "Less beach to cross", cost: 30, r: "landing craft rip open on hidden obstacles." },
+          { id: "c", t: "Land in the dark", s: "Surprise", cost: 20, r: "boats get lost and land in the wrong places." } ],
+        truth: "The landings went in at low tide, soon after dawn, so the beach obstacles could be seen and cleared." }
+    ],
+    identify: { options: ["D-Day, the Normandy landings (1944)", "The Dieppe Raid (1942)", "Operation Market Garden (1944)", "The Gallipoli landings (1915)"],
+      clues: ["It happened in June 1944.", "It was the largest seaborne invasion in history."] },
+    bonus: { pre: "...after a long silence, the commander said: 'OK, let's", post: ".'", answer: "go", accept: ["go"] },
+    ending: "On 6 June 1944 Allied forces landed in Normandy. General Eisenhower had delayed the invasion by a day on the advice of his chief meteorologist, James Stagg, and then chose to go in a short break in the weather."
+  },
+  {
+    id: "petrov1983", codename: "False Dawn", brief: "Night shift. Nothing ever happens on the night shift.",
+    stake: { label: "Chance of peace", start: 100, unit: "%", headline: "The chance of peace held at {v}%." },
+    story: "You're the duty officer in a bunker that watches for nuclear missile launches. The Cold War is at its tensest in years. It's just after midnight.",
+    steps: [
+      { when: "Just after midnight: The alarm", setup: "The screen lights up: one enemy missile has been launched. The system says it's highly reliable.",
+        opts: [
+          { id: "a", t: "Don't report an attack yet", s: "Check it first", cost: 0, r: "You pick up the phone, but you don't say the word 'attack'." },
+          { id: "b", t: "Report an attack now", s: "That's what the rules say", cost: 60, r: "the alert races up the chain of command." },
+          { id: "c", t: "Wake everyone and wait", s: "Get a second opinion", cost: 10, r: "the panic in the room makes it harder to think." } ],
+        truth: "The officer on duty didn't report it as an attack straight away." },
+      { when: "Minutes later: More launches", setup: "Now the system shows five missiles. The siren is going and the screen says LAUNCH.",
+        opts: [
+          { id: "a", t: "Still don't believe it", s: "A real first strike would be hundreds, not five", cost: 0, r: "You keep your nerve." },
+          { id: "b", t: "Five is enough, report it", s: "You can't take the risk", cost: 50, r: "leaders have minutes to decide whether to fire back." },
+          { id: "c", t: "Shut the system down", s: "It's clearly broken", cost: 15, r: "now you're blind if it's real." } ],
+        truth: "Even with five launches showing, he reasoned that a real first strike would involve many more missiles." },
+      { when: "Waiting: The radar", setup: "Ground radar would see real missiles once they came over the horizon. But that takes precious minutes.",
+        opts: [
+          { id: "a", t: "Wait for the ground radar", s: "Real missiles will show up", cost: 0, r: "The radar screens stay empty." },
+          { id: "b", t: "Don't wait", s: "By then it's too late", cost: 40, r: "the alert goes up with nothing to back it." },
+          { id: "c", t: "Ask the satellites to re-check", s: "Same system, second look", cost: 10, r: "it shows the same false picture." } ],
+        truth: "He relied on the fact that ground radars, which would detect real missiles, showed nothing." },
+      { when: "The phone: Your report", setup: "Your superiors want to know what's going on.",
+        opts: [
+          { id: "a", t: "Tell them it's a system fault", s: "Stake your career on it", cost: 0, r: "You say it's a false alarm and hang up." },
+          { id: "b", t: "Say you're not sure", s: "Let them decide", cost: 30, r: "they treat 'not sure' as 'yes'." },
+          { id: "c", t: "Say nothing yet", s: "Wait until you know", cost: 20, r: "the silence is reported as an emergency." } ],
+        truth: "He reported the alerts as a system malfunction." },
+      { when: "Weeks later: Why?", setup: "Investigators want to know what fooled the satellites.",
+        opts: [
+          { id: "a", t: "Find the real cause", s: "Fix it so it never happens again", cost: 0, r: "It turns out to be sunlight bouncing off high clouds." },
+          { id: "b", t: "Bury it", s: "Nobody needs to know", cost: 20, r: "the same fault fires again a year later." },
+          { id: "c", t: "Blame the operators", s: "Easier than fixing it", cost: 15, r: "the fault stays in the system." } ],
+        truth: "The false alarm turned out to be caused by sunlight reflecting off high-altitude clouds." }
+    ],
+    identify: { options: ["The Soviet satellite false alarm and Stanislav Petrov (1983)", "The Cuban Missile Crisis (1962)", "The Norwegian rocket incident (1995)", "Able Archer 83 (1983)"],
+      clues: ["It happened in a Soviet bunker in September 1983.", "The satellites were fooled by sunlight on clouds."] },
+    bonus: { pre: "...the Soviet early-warning satellite system was called", post: "...", answer: "Oko", accept: ["oko"] },
+    ending: "On 26 September 1983 the Soviet early-warning system reported US missile launches. Duty officer Stanislav Petrov judged it a false alarm and didn't report an attack. It was later traced to sunlight reflecting off clouds."
+  },
+  {
+    id: "apollo12", codename: "Lightning Strikes", brief: "You've heard it doesn't strike twice. Funny story.",
+    stake: { label: "Mission success", start: 100, unit: "%", headline: "Mission success ended at {v}%." },
+    story: "You're in mission control for a launch to the Moon. It's raining at the launch pad and there are heavy clouds overhead. Three astronauts are strapped in.",
+    steps: [
+      { when: "Launch day: The clouds", setup: "The weather is bad, but it's within the rules. The President has come to watch.",
+        opts: [
+          { id: "a", t: "Launch on schedule", s: "The rules allow it", cost: 10, r: "Thirty-six seconds in, lightning hits the rocket. Then again." },
+          { id: "b", t: "Delay a day", s: "Wait for clearer skies", cost: 15, r: "the launch window slips and the landing site changes." },
+          { id: "c", t: "Scrub for a month", s: "Not worth the risk", cost: 30, r: "the mission is pushed back and the programme loses momentum." } ],
+        truth: "The rocket launched on schedule and was struck by lightning twice in the first minute." },
+      { when: "Seconds later: Chaos", setup: "Every warning light in the spacecraft is on. The data coming down to you is nonsense. The rocket is still climbing.",
+        opts: [
+          { id: "a", t: "Don't abort yet", s: "The rocket's still flying fine", cost: 0, r: "You hold your nerve while everyone stares at you." },
+          { id: "b", t: "Abort now", s: "Fire the escape tower", cost: 60, r: "the mission's over in a splash in the Atlantic." },
+          { id: "c", t: "Tell the crew to start shutting things down", s: "Reduce the load", cost: 20, r: "you lose systems you needed." } ],
+        truth: "The flight controllers didn't abort. The rocket itself was still flying normally." },
+      { when: "Seconds later: The switch", setup: "One controller recognises the pattern of garbage data from a test months ago. He knows an obscure switch that might fix it.",
+        opts: [
+          { id: "a", t: "Tell the crew to flip it", s: "Trust him", cost: 0, r: "The crew are baffled, but one of them finds the switch. The data comes back." },
+          { id: "b", t: "Ignore him", s: "No time for guesses", cost: 40, r: "you fly blind into orbit." },
+          { id: "c", t: "Reset everything instead", s: "Turn it off and on again", cost: 25, r: "a full reset takes too long." } ],
+        truth: "Controller John Aaron recognised the problem and called up an obscure switch setting. Astronaut Alan Bean found and flipped it." },
+      { when: "In orbit: Checking", setup: "You're in orbit. Nobody knows if the lightning damaged anything you'll need later, like the parachutes.",
+        opts: [
+          { id: "a", t: "Check everything, then decide", s: "Go over the whole ship in orbit", cost: 0, r: "Everything checks out." },
+          { id: "b", t: "Come straight home", s: "Don't push your luck", cost: 50, r: "the mission is over before it started." },
+          { id: "c", t: "Head straight for the Moon", s: "Check on the way", cost: 15, r: "you find a problem when it's too late to turn back." } ],
+        truth: "The crew and controllers checked the spacecraft over carefully in Earth orbit before committing to the Moon." },
+      { when: "Decision: The Moon", setup: "There's no way to know for sure whether the parachutes were damaged. You'll only find out on the way home.",
+        opts: [
+          { id: "a", t: "Go for the Moon", s: "The checks look good", cost: 0, r: "They land on the Moon, right next to an old robot probe." },
+          { id: "b", t: "Cancel the landing, just orbit the Moon", s: "Half a mission is safer", cost: 30, r: "you go all that way and don't land." },
+          { id: "c", t: "Come home now", s: "Not worth it", cost: 50, r: "it's the safest possible failure." } ],
+        truth: "Mission control gave the go, and the crew landed on the Moon close to an earlier robotic lander." }
+    ],
+    identify: { options: ["Apollo 12 (1969)", "Apollo 13 (1970)", "Apollo 11 (1969)", "Gemini 8 (1966)"],
+      clues: ["It launched in November 1969.", "The rocket was hit by lightning, twice."] },
+    bonus: { pre: "...the call from mission control was 'Try SCE to", post: "'.", answer: "Aux", accept: ["aux", "auxiliary"] },
+    ending: "On 14 November 1969 Apollo 12 was struck by lightning twice during launch. Flight controller John Aaron's call to switch 'SCE to Aux' restored the data, and the crew went on to land on the Moon."
+  },
+  {
+    id: "quecreek2002", codename: "Nine Down", brief: "Underground. Wet. Very wet.",
+    stake: { label: "Miners alive", start: 9, unit: "miners", headline: "{v} of 9 miners came home." },
+    story: "You're one of a crew of coal miners working about 240 feet underground. Your old maps say there's nothing but rock ahead.",
+    steps: [
+      { when: "Night shift: The breach", setup: "Your machine cuts into the wall and millions of gallons of water burst through. The maps were wrong: there's an old flooded mine right next door.",
+        opts: [
+          { id: "a", t: "Warn the other crew and run for high ground", s: "Get everyone moving now", cost: 0, r: "The other crew escape. You head for the highest point you can find." },
+          { id: "b", t: "Run for the exit yourselves", s: "No time for anything else", cost: 4, r: "the water cuts you off on the way out." },
+          { id: "c", t: "Try to block the hole", s: "Stop it at the source", cost: 6, r: "nothing can hold back that much water." } ],
+        truth: "The miners warned a second crew, who got out, and then retreated to the highest ground they could reach." },
+      { when: "Underground: Trapped", setup: "The water is rising and it's freezing. You're in a small pocket of air.",
+        opts: [
+          { id: "a", t: "Stay together, tied to each other", s: "Huddle for warmth, nobody gets lost", cost: 0, r: "You tie yourselves together and share body heat." },
+          { id: "b", t: "Split up to find a way out", s: "Cover more ground", cost: 4, r: "two of you never make it back to the pocket." },
+          { id: "c", t: "Try to swim out", s: "The exit can't be far", cost: 5, r: "the tunnels are full to the roof." } ],
+        truth: "The miners tied themselves together so they'd stay together, and huddled to keep warm." },
+      { when: "On the surface: Air", setup: "Rescuers have a rough idea where you might be. They can drill a small hole down first.",
+        opts: [
+          { id: "a", t: "Drill a narrow hole and pump air down", s: "Warm air and pressure to hold the water back", cost: 0, r: "Air comes down the pipe, and the miners tap back." },
+          { id: "b", t: "Go straight for a big rescue shaft", s: "Don't waste time", cost: 3, r: "it takes days, and the air runs out first." },
+          { id: "c", t: "Pump the water out first", s: "Drain the mine", cost: 2, r: "the water level barely moves." } ],
+        truth: "Rescuers drilled a six-inch hole and pumped compressed, heated air down to the miners." },
+      { when: "Day 2: The big drill", setup: "The rescue drill bit breaks deep underground. It could take hours to get it out.",
+        opts: [
+          { id: "a", t: "Bring in a second drill rig beside it", s: "Start another shaft now", cost: 0, r: "A second rig starts drilling while they fish out the broken bit." },
+          { id: "b", t: "Wait for the bit to be fixed", s: "One shaft is enough", cost: 2, r: "the delay costs a day you didn't have." },
+          { id: "c", t: "Give up on drilling, dig a tunnel", s: "Another way in", cost: 5, r: "it would take weeks." } ],
+        truth: "A second drill rig was brought in while the broken bit was recovered, and the original shaft broke through." },
+      { when: "Day 4: Coming up", setup: "The shaft is through. A narrow rescue capsule can bring you up one at a time.",
+        opts: [
+          { id: "a", t: "One by one in the capsule", s: "Slow, but sure", cost: 0, r: "The news comes up the shaft: all of them are alive." },
+          { id: "b", t: "Two at a time", s: "Faster", cost: 2, r: "the capsule jams halfway." },
+          { id: "c", t: "Wait until everyone's stronger", s: "They're exhausted", cost: 1, r: "the water rises again." } ],
+        truth: "After about 77 hours underground, the miners were winched up one at a time in a rescue capsule. Every one of them survived." }
+    ],
+    identify: { options: ["The Quecreek Mine rescue, Pennsylvania (2002)", "The Copiapó mine rescue, Chile (2010)", "The Sago Mine disaster (2006)", "The Beaconsfield mine rescue (2006)"],
+      clues: ["It happened in Pennsylvania in 2002.", "All of them were tied together underground."] },
+    bonus: { pre: "...the news came up the shaft at last: all", post: " alive...", answer: "nine", accept: ["nine", "9"] },
+    ending: "In July 2002 nine miners were trapped when they broke into a flooded old mine at Quecreek, Pennsylvania. After about 77 hours, all nine were brought up a rescue shaft alive."
+  }
+);
