@@ -1467,7 +1467,7 @@ function showArchive() {
 function claimNote() {
   const c = window.YC_CLAIM; if (!c) return;
   if (c === "ok") { setTimeout(() => toast("Switchboard Pass unlocked. Spies and every past call are yours."), 600); return; }
-  setTimeout(() => { showUnlock(); $("keyNote").textContent = c === "notpaid" ? "That payment hasn't gone through yet. If you've paid, your pass key is in the email from Polar. Paste it above." : "Thanks for buying. Your pass key is in the email from Polar. Paste it above to unlock everything."; }, 80);
+  setTimeout(() => { showUnlock(); $("keyNote").textContent = c === "notpaid" ? "That payment hasn't gone through yet. If you have paid, use the Polar link below to find your pass key, then paste it above." : "Thanks for buying. Use the Polar link below to find your pass key, then paste it above to unlock everything."; }, 80);
 }
 function showUnlock() {
   $("passPrice").textContent = PASS_PRICE;
