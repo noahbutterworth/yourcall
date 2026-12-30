@@ -860,6 +860,19 @@
   body.has-medals #rank .medal { width:30px; height:30px; }
   body.has-medals .rung.locked .medal { opacity:.35; filter:grayscale(.5) brightness(.8); }
   body.hasseal .sealcard::before { content:""; flex:none; width:46px; height:46px; background:url(seal.webp) center/contain no-repeat; filter:sepia(1) saturate(2.2) hue-rotate(5deg) brightness(1.15) drop-shadow(0 0 8px rgba(240,181,75,.5)); }
+
+  /* final score: proper glow (beats the older no-glow rule) */
+  #scoreCard #total.pts { text-shadow:0 0 34px currentColor, 0 0 12px currentColor, 0 0 2px rgba(255,255,255,.5) !important; animation:scoreglow 2.8s ease-in-out infinite; }
+  @keyframes scoreglow { 50% { filter:brightness(1.15); } }
+  #scoreCard #beatPct { text-shadow:0 0 18px rgba(130,230,110,.6) !important; }
+  #curveSvg path { filter:drop-shadow(0 0 5px rgba(255,190,90,.55)); }
+  #youDot { box-shadow:0 0 12px rgba(255,240,200,.9) !important; }
+  @media (prefers-reduced-motion:reduce) { #scoreCard #total.pts { animation:none; } }
+
+  #scoreCard #beatPct { text-shadow:0 0 22px currentColor, 0 0 8px currentColor !important; }
+  #curveSvg path { filter:drop-shadow(0 0 7px rgba(255,190,90,.75)) drop-shadow(0 0 2px rgba(255,220,150,.8)) !important; }
+  body.has-true .clipwrap .truth { padding-bottom:70px !important; }
+  body.has-true .truestamp { top:auto !important; bottom:12px; right:14px; }
 </style>
 </head>
 <body>
