@@ -795,6 +795,56 @@
   #decide .file, .memo { background-color:#ECE4CE !important; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"), radial-gradient(130% 100% at 50% 30%, transparent 62%, rgba(140,100,40,.2)) !important; border-radius:2px !important; box-shadow:0 12px 22px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.4) inset !important; }
   #decide .file { transform:rotate(-.5deg) !important; }
   #decide .file .tag, .linewhen { font-family:var(--sf) !important; font-style:italic; font-weight:400 !important; color:#7A2E1E !important; font-size:15px !important; }
+
+  /* 30 Dec, round 2: glow where it earns it */
+  .tfill { box-shadow:0 0 10px rgba(255,186,70,.75), 0 0 2px rgba(255,220,150,.9); }
+  .timer.low .tfill, .callbar.low .tfill { box-shadow:0 0 12px rgba(255,90,70,.85); }
+  .ttrack, .mtrack, .meter .track { overflow:visible !important; }
+  .mfill { box-shadow:0 0 10px rgba(95,211,138,.7); } .mfill.warn { box-shadow:0 0 10px rgba(255,186,70,.7); } .mfill.bad { box-shadow:0 0 10px rgba(255,90,70,.75); }
+  .callbar .tnum { text-shadow:0 0 14px rgba(255,186,70,.55) !important; }
+  .callbar.low .tnum { text-shadow:0 0 14px rgba(255,90,70,.7) !important; }
+  /* the dateline before each question: big enough to read */
+  #stepWhen, #decide .file .tag { font-family:var(--hd) !important; font-style:normal !important; font-weight:400 !important; font-size:23px !important; line-height:1.05 !important; letter-spacing:.3px !important; color:#8E2414 !important; margin-bottom:6px !important; }
+  /* answer letters glow softly in their own colour */
+  .choice .letter { box-shadow:0 0 12px -2px currentColor !important; }
+  /* verdicts glow: green for matched, gold for beat, red for missed */
+  #after .stamp.hit, #identify .stamp.hit { color:#5FD38A !important; text-shadow:0 0 18px rgba(95,211,138,.7), 0 0 2px rgba(95,211,138,.9) !important; }
+  #after .stamp.beat { color:#F2C14E !important; text-shadow:0 0 18px rgba(242,193,78,.7), 0 0 2px rgba(242,193,78,.9) !important; }
+  #after .stamp.miss, #identify .stamp.miss { color:#FF7A66 !important; text-shadow:0 0 18px rgba(255,100,80,.65), 0 0 2px rgba(255,100,80,.9) !important; }
+  .stamp::before { filter:drop-shadow(0 0 6px currentColor); }
+  .plus.on { text-shadow:0 0 16px rgba(95,211,138,.7) !important; }
+  /* next / main action buttons glow and breathe */
+  #next, #toFile, #idNext, #connect .btn, .foot .btn:not(.ghost) { box-shadow:0 0 22px rgba(200,60,35,.45), 0 0 0 1px rgba(255,140,110,.25) inset !important; animation:breathe 2.6s ease-in-out infinite; }
+  body.heist #next, body.heist .foot .btn:not(.ghost), body.heist #connect .btn { box-shadow:0 0 22px rgba(255,79,160,.45) !important; }
+  body.spies #next, body.spies .foot .btn:not(.ghost), body.spies #connect .btn { box-shadow:0 0 22px rgba(92,170,255,.45) !important; }
+  @keyframes breathe { 50% { filter:brightness(1.12); } }
+  /* final score glows like it used to */
+  .pts { text-shadow:0 0 28px currentColor, 0 0 6px currentColor !important; }
+  #scoreCard.lit { box-shadow:0 0 30px rgba(255,186,70,.12) !important; }
+  #final .sq.hit { box-shadow:0 0 14px rgba(80,210,120,.45) !important; } #final .sq.miss { box-shadow:0 0 14px rgba(230,80,60,.4) !important; }
+  /* medals and icons pick up a little light */
+  .rung:not(.locked) .medal, #rank .medal, .medal.big { filter:drop-shadow(0 0 7px rgba(255,200,120,.35)); }
+  .rung.now .medal { filter:drop-shadow(0 0 10px rgba(255,200,120,.7)); }
+  #snd svg, .sqstamp svg { filter:drop-shadow(0 0 4px rgba(255,200,120,.45)); }
+  /* crossed line: readable */
+  .intercept { font-family:var(--sf) !important; font-size:19px !important; line-height:1.6 !important; color:#DDF7E2 !important; text-shadow:0 0 10px rgba(123,211,137,.55) !important; }
+  #bonus .label { font-size:14px !important; }
+  .slots, .slot { font-size:22px !important; }
+  /* review your answers: clean list, no tape, no rules */
+  #review .howtocard::before { display:none !important; }
+  .rv { border:0 !important; padding:12px 0 14px !important; }
+  .rv + .rv { margin-top:4px; }
+  .rvhead { font-family:var(--hd) !important; font-size:21px !important; font-weight:400 !important; letter-spacing:.3px !important; color:#8E2414 !important; }
+  .rv.hit .rvhead { color:#23703F !important; }
+  .rvq { font-size:15.5px !important; }
+  .rvline { font-size:15px !important; }
+  .rvtruth { font-size:14.5px !important; opacity:.85; }
+
+  /* real wax seal artwork (seal.webp), used once it has loaded */
+  body.hasseal .wax { width:112px !important; height:112px !important; border-radius:0 !important; background:url(seal.webp) center/contain no-repeat !important; color:transparent !important; box-shadow:none !important; border:0 !important; text-shadow:none !important; filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(220,60,40,.35)); }
+  body.hasseal.heist .wax { filter:hue-rotate(-28deg) saturate(1.1) drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(255,79,160,.4)); }
+  body.hasseal.spies .wax { filter:hue-rotate(205deg) saturate(.8) brightness(.95) drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(92,170,255,.4)); }
+  body.hasseal .wax::before, body.hasseal .wax::after { display:none !important; }
 </style>
 </head>
 <body>
@@ -1754,7 +1804,7 @@ async function showAfter(i, fresh) {
   $("barsBox").hidden = !(total >= 5);
   if (total >= 5) {
     $("barsHead").textContent = "What " + total.toLocaleString() + " players picked";
-    Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
+    Object.keys(rows).forEach((k, n) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); setTimeout(() => Sound.blip(), 120 + n * 110); });
     $("voteNote").textContent = "Out of " + total.toLocaleString() + (total === 1 ? " player" : " players") + " who've answered this call today.";
   } else {
     $("voteNote").textContent = sb ? "You're one of the first to play today." : "Live percentages are coming soon.";
@@ -1768,7 +1818,7 @@ function buildReview() {
   const box = $("reviewBody"); box.textContent = "";
   C.steps.forEach((st, i) => {
     const p = P.picks[i], hit = p === "a", item = el("div", "rv " + (hit ? "hit" : "miss"));
-    item.appendChild(el("div", "rvhead", "Call " + (i + 1) + (st.when ? ", " + st.when : "") + (hit ? "  ✓ Matched" : p === "t" ? "  ✗ Ran out of time" : "  ✗ Missed")));
+    item.appendChild(el("div", "rvhead", "Call " + (i + 1) + (st.when ? ", " + st.when : "") + (hit ? ". Matched" : p === "t" ? ". Ran out of time" : ". Missed")));
     item.appendChild(el("p", "rvq", st.setup));
     if (!hit) item.appendChild(el("div", "rvline you", "You: " + (p === "t" ? "no answer" : optById(st, p).t)));
     item.appendChild(el("div", "rvline real", W.Real + ": " + optById(st, "a").t));
@@ -2076,10 +2126,12 @@ async function showFinal(fresh) {
 
   // count-up
   const tot = $("total"), t0 = performance.now();
+  let lastTick = 0;
   const count = (now) => {
     const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
     tot.textContent = Math.round(S.total * e).toLocaleString(); tot.style.color = scoreColour(pct * e);
-    if (k < 1) requestAnimationFrame(count); else { tot.style.color = finalCol; $("scoreCard").classList.add("lit"); }
+    if (now - lastTick > 70 && k < 1) { lastTick = now; Sound.tick(Math.random() < 0.5); }
+    if (k < 1) requestAnimationFrame(count); else { tot.style.color = finalCol; $("scoreCard").classList.add("lit"); Sound.clue(); }
   };
   if (fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(count); else { tot.textContent = S.total.toLocaleString(); tot.style.color = finalCol; }
   const tier = P.stake >= HIST_STAKE ? (S.matched === 5 ? 4 : 3) : f >= 0.75 ? 3 : f >= 0.4 ? 2 : f > 0 ? 1 : 0;
@@ -2431,6 +2483,12 @@ if (QS.has("play") && !ARCH && !LOCKED) { setTimeout(() => (hasPass() ? showArch
 if (!LOCKED) claimNote();
 // How to play opens only when asked (no pop-up on first visit)
 if (hasPass()) document.querySelectorAll(".modejump .lk").forEach((e) => e.remove());
+
+// Every button answers back: a soft key click unless that button already plays its own sound.
+document.addEventListener("pointerdown", (e) => { const b = e.target.closest(".btn, .pill, .arow, .howtox, summary"); if (b && !b.dataset.quiet) Sound.key(); }, true);
+
+// Use the painted wax seal if it is there.
+{ const im = new Image(); im.onload = () => document.body.classList.add("hasseal"); im.src = "seal.webp"; }
 
 };
 </script>
