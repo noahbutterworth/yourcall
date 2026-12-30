@@ -51,6 +51,17 @@
   .rbar span { font-family:'Share Tech Mono', monospace; font-size:10px; color:var(--muted); }
   .sealcard { display:flex; align-items:center; gap:12px; }
   .sealcard b { font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); white-space:nowrap; }
+
+  /* Today's curve on the score card */
+  .curvewait { font-size:13px; margin:10px 0 12px; }
+  .curve { margin:12px 0 14px; }
+  .curvehead { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
+  .curvehead b { font-family:'Alfa Slab One', Georgia, serif; font-weight:400; font-size:26px; line-height:1; }
+  .curvebox { position:relative; margin-top:16px; }
+  .curvebox svg { display:block; width:100%; height:84px; }
+  .youtag { position:absolute; top:-14px; transform:translateX(-50%); font-family:'Courier Prime', monospace; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#F4E3C1; white-space:nowrap; }
+  .youdot { position:absolute; width:11px; height:11px; border-radius:50%; background:#F4E3C1; border:2px solid #1a0f0b; transform:translate(-50%,-50%); box-shadow:0 0 8px rgba(244,227,193,.6); }
+  .curveaxis { display:flex; justify-content:space-between; font-family:'Share Tech Mono', monospace; font-size:10px; color:var(--muted); margin-top:3px; }
 </style>
 <style>
   :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
@@ -884,7 +895,7 @@
       <div class="muted" id="statPts"></div>
     </div>
     <div class="statgrid" id="statGrid"></div>
-    <div class="card" id="statSpreadBox"><div class="label">How your days went</div><div id="statSpread" class="spread"></div></div>
+    <div class="card" id="statSpreadBox"><div class="label">Your scores</div><div id="statSpread" class="spread"></div></div>
     <div class="card" id="statRecentBox"><div class="label">Last 10 scores</div><div id="statRecent" class="recent"></div></div>
     <div class="card sealcard"><b id="statSealN"></b><span class="muted" id="statSeals"></span></div>
     <div class="foot"><button type="button" class="btn2" id="statsBack">Back</button></div>
@@ -902,9 +913,14 @@
     <div class="fcol fcolL">
     <div class="card" id="scoreCard">
       <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="pts" id="total">0</span><span class="muted" style="font-size:16px">points <span id="outOf"></span></span></div>
-      <div class="grade"><span class="gname" id="gradeName"></span></div>
-      <div class="mtrack scorebar"><div class="mfill" id="scoreFill"></div><i style="left:25%"></i><i style="left:45%"></i><i style="left:65%"></i><i style="left:85%"></i></div>
-      <div class="muted" id="gradeNote" style="margin:6px 0 14px;font-size:13px"></div>
+      <div id="scorebarWrap"><div class="mtrack scorebar"><div class="mfill" id="scoreFill"></div></div></div>
+      <div class="curvewait muted" id="curveWait">Checking today's scores…</div>
+      <div class="curve" id="curve" hidden>
+        <div class="curvehead"><b id="beatPct"></b><span id="beatTxt"></span></div>
+        <div class="curvebox"><svg id="curveSvg" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"></svg><span class="youtag" id="youTag">You</span><span class="youdot" id="youDot"></span></div>
+        <div class="curveaxis"><span>0</span><span>750</span><span>1,500</span></div>
+      </div>
+      <div class="muted" id="gradeNote" style="margin:0 0 14px;font-size:13px"></div>
       <div class="stats" id="stats"></div>
     </div>
     </div>
@@ -1803,14 +1819,13 @@ async function showFinal(fresh) {
   row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : P.bonus && P.bonus.found && P.bonus.found.length ? "Crossed line: part right" : "Crossed line: not cracked", "+" + S.bonus);
   if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
   row("Today's total", String(S.total), "total");
-  const pct = Math.min(1, S.base / MAX_BASE), grade = GRADES.find((x) => pct >= x[0]);
+  const pct = Math.min(1, S.base / MAX_BASE);
   $("outOf").textContent = "out of " + MAX_BASE.toLocaleString() + (S.mult > 1 ? ", then ×" + S.mult + " for your streak" : "");
-  $("gradeName").textContent = grade[1];
   const finalCol = scoreColour(pct);
-  $("gradeName").style.color = finalCol;
   $("scoreCard").style.setProperty("--sc", finalCol);
   $("scoreCard").classList.remove("lit");
-  $("gradeNote").textContent = S.base.toLocaleString() + " of a possible " + MAX_BASE.toLocaleString() + " (" + Math.round(pct * 100) + "%)";
+  $("gradeNote").textContent = "";
+  $("curve").hidden = true; $("curveWait").hidden = false; $("scorebarWrap").hidden = false;
   $("scoreFill").style.width = "0%"; requestAnimationFrame(() => requestAnimationFrame(() => { const f = $("scoreFill"); f.style.setProperty("--trackw", f.parentElement.offsetWidth + "px"); f.style.width = (pct * 100) + "%"; }));
 
   // count-up
@@ -1864,9 +1879,17 @@ async function showFinal(fresh) {
 }
 
 async function rarity() {
-  if (!sb) return;
+  if (!sb) { $("curveWait").hidden = true; return; }
+  const base = scoreBreakdown(0).base;
   try {
-    if (!P.sent && !ARCH) { const { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString() }); if (!error) { P.sent = true; save(); } }
+    if (!P.sent && !ARCH) {
+      let { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString(), score: Math.min(MAX_BASE, base) });
+      if (error) ({ error } = await sb.from("plays").insert({ case_id: C.id, path: pathString() })); // database not updated yet
+      if (!error) { P.sent = true; save(); }
+    }
+  } catch (e) {}
+  curve(base);
+  try {
     const { data, error } = await sb.rpc("path_rarity", { c: C.id, p: pathString() });
     if (error || !data || !data[0]) return;
     const total = Number(data[0].total) || 0, same = Number(data[0].same) || 0, perfect = Number(data[0].perfect) || 0;
@@ -1878,6 +1901,44 @@ async function rarity() {
       (perfect === 0 ? "Nobody has matched all five yet." : pPerfect + "% matched all five.");
     $("rare").hidden = false;
   } catch (e) {}
+}
+
+// Where you sit among everyone who played this case
+async function curve(base) {
+  const wait = $("curveWait");
+  try {
+    const { data, error } = await sb.rpc("score_curve", { c: C.id, s: Math.min(MAX_BASE, base) });
+    if (error || !data || !data[0]) { wait.hidden = true; return; }
+    const total = Number(data[0].total) || 0, below = Number(data[0].below) || 0, b = (data[0].buckets || []).map(Number);
+    const others = Math.max(0, total - (ARCH ? 0 : 1));
+    const who = ARCH ? "players on the day" : "today's players";
+    window.__beat = null;
+    if (others < 1) { wait.textContent = ARCH ? "No one else's score for this case yet." : "You're the first to finish today. Check back later to see where you land."; return; }
+    const beat = Math.round(100 * Math.min(below, others) / others);
+    window.__beat = beat;
+    $("beatPct").textContent = "Better than " + beat + "%";
+    $("beatTxt").textContent = "of " + who + (others < 20 ? " (" + others + (others === 1 ? " so far)" : " so far)") : "");
+    $("beatPct").style.color = scoreColour(beat / 100);
+    drawCurve(b, Math.min(MAX_BASE, base) / MAX_BASE);
+    wait.hidden = true; $("scorebarWrap").hidden = true; $("curve").hidden = false;
+  } catch (e) { wait.hidden = true; }
+}
+function drawCurve(b, you) {
+  const W = 300, H = 80, n = b.length || 15, mx = Math.max(1, ...b);
+  const pts = b.map((v, i) => [((i + 0.5) / n) * W, H - 6 - (v / mx) * (H - 16)]);
+  pts.unshift([0, H - 6]); pts.push([W, H - 6]);
+  let d = "M" + pts[0][0] + "," + pts[0][1];
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += " C" + cx + "," + y0 + " " + cx + "," + y1 + " " + x1 + "," + y1; }
+  const area = d + " L" + W + "," + H + " L0," + H + " Z", x = Math.max(2, Math.min(W - 2, you * W));
+  let yy = H - 6; for (let i = 1; i < pts.length; i++) if (pts[i][0] >= x) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const t = (x - x0) / (x1 - x0 || 1); yy = y0 + (y1 - y0) * (t * t * (3 - 2 * t)); break; }
+  $("curveSvg").innerHTML = '<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="hsl(4,72%,52%)"/><stop offset=".3" stop-color="hsl(28,80%,54%)"/><stop offset=".55" stop-color="hsl(48,85%,55%)"/><stop offset=".78" stop-color="hsl(80,65%,50%)"/><stop offset="1" stop-color="hsl(130,60%,46%)"/></linearGradient>' +
+    '<clipPath id="cl"><rect x="0" y="0" width="' + x + '" height="' + H + '"/></clipPath></defs>' +
+    '<path d="' + area + '" fill="url(#cg)" opacity=".18"/>' +
+    '<path d="' + area + '" fill="url(#cg)" opacity=".75" clip-path="url(#cl)"/>' +
+    '<path d="' + d + '" fill="none" stroke="url(#cg)" stroke-width="2"/>' +
+    '<line x1="' + x + '" x2="' + x + '" y1="4" y2="' + H + '" stroke="#F4E3C1" stroke-width="1.5" stroke-dasharray="3 3"/>';
+  const tag = $("youTag"); tag.style.left = (x / W * 100) + "%";
+  const dot = $("youDot"); dot.style.left = (x / W * 100) + "%"; dot.style.top = (yy / H * 100) + "%";
 }
 
 function renderWeek(hist) {
@@ -1984,13 +2045,15 @@ function showStats() {
   cell(W.shareBeat.replace("the real ", "the "), beat);
   // Grade spread, latest game highlighted
   const sp = $("statSpread"); sp.textContent = "";
-  const last = n ? GRADES.find((x) => Math.min(1, bases[n - 1] / MAX_BASE) >= x[0]) : null;
-  const counts = GRADES.map((gr, i) => bases.filter((b) => { const q = Math.min(1, b / MAX_BASE); return q >= gr[0] && (i === 0 || q < GRADES[i - 1][0]); }).length);
+  const BANDS = [[1200, "1,200+"], [900, "900 to 1,199"], [600, "600 to 899"], [300, "300 to 599"], [0, "Under 300"]];
+  const bandOf = (v) => BANDS.findIndex((x) => v >= x[0]);
+  const lastBand = n ? bandOf(bases[n - 1]) : -1;
+  const counts = BANDS.map((x, i) => bases.filter((v) => bandOf(v) === i).length);
   const mx = Math.max(1, Math.max.apply(null, counts));
-  GRADES.forEach((gr, i) => {
-    const mid = i === 0 ? 0.92 : (gr[0] + GRADES[i - 1][0]) / 2;
-    const row = el("div", "srow" + (gr === last ? " now" : ""));
-    row.appendChild(el("span", "sname", gr[1]));
+  BANDS.forEach((bd, i) => {
+    const mid = i === 0 ? 0.9 : ((bd[0] + BANDS[i - 1][0]) / 2) / MAX_BASE;
+    const row = el("div", "srow" + (i === lastBand ? " now" : ""));
+    row.appendChild(el("span", "sname", bd[1]));
     const tr = el("div", "strack"), f = el("div", "sfill"); f.style.width = (counts[i] ? Math.max(8, 100 * counts[i] / mx) : 0) + "%"; f.style.background = scoreColour(mid); tr.appendChild(f); row.appendChild(tr);
     row.appendChild(el("b", "scount", String(counts[i])));
     sp.appendChild(row);
@@ -2085,6 +2148,7 @@ $("share").addEventListener("click", async () => {
   const squares = P.picks.map((p) => (p === "a" ? "🟩" : "🟥")).join("");
   const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched + (P.stake > HIST_STAKE ? ". " + W.shareBeat + "." : ""),
     C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + (S.mult > 1 ? " (×" + S.mult + " streak = " + S.total.toLocaleString() + ")" : "") + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+  if (window.__beat != null) lines.push("Beat " + window.__beat + "% of " + (ARCH ? "players on the day" : "today's players"));
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = W.url;
   const full = text + "\n" + url;
