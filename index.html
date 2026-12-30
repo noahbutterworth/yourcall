@@ -904,6 +904,17 @@
 
   /* between-call ring: date line readable on the dark background */
   #line .linewhen { color:#F3E2BF !important; font-size:20px !important; text-shadow:0 0 14px rgba(255,200,120,.45) !important; }
+
+  /* smooth answer -> result */
+  #choices .choice { transition:opacity .18s ease, transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+  #choices.locked .choice { pointer-events:none; }
+  #choices.locked .choice:not(.chosen) { opacity:.35; filter:saturate(.6); }
+  #choices .choice.chosen { transform:scale(1.015); box-shadow:0 0 0 1px rgba(255,214,140,.7), 0 0 22px rgba(255,190,90,.35) !important; }
+  #after:not([hidden]) { animation:afterin .32s ease both; }
+  @keyframes afterin { from { opacity:0; } to { opacity:1; } }
+  #barsList .barrow span:last-child { min-width:3ch; text-align:right; }
+  #voteNote { min-height:1.3em; }
+  @media (prefers-reduced-motion:reduce) { #after:not([hidden]) { animation:none; } }
 </style>
 </head>
 <body>
@@ -1775,9 +1786,10 @@ function showDecision(i) {
     b.appendChild(el("span", "letter", "ABC"[k]));
     const t = el("span", "ctext"); t.appendChild(el("span", "ctitle", o.t)); t.appendChild(el("span", "csub", o.s)); b.appendChild(t);
     
-    b.addEventListener("click", () => { Sound.click(); pick(o.id); });
+    b.addEventListener("click", () => { if (box.classList.contains("locked")) return; box.classList.add("locked"); b.classList.add("chosen"); stopTimer(); Sound.click(); setTimeout(() => pick(o.id), 190); });
     box.appendChild(b);
   });
+  box.classList.remove("locked");
   show("decide");
   const go = () => { box.classList.add("shown"); if (!P.started[i]) { P.started[i] = Date.now(); save(); } runTimer(i); };
   typeSetup(st.setup, !!P.started[i], go);
@@ -1846,7 +1858,7 @@ async function showAfter(i, fresh) {
   if (fresh) { setTimeout(() => { if (!$("after").hidden) { say("afterBell", "afterSay", sayText, sayMood); hop("afterBell"); } }, 450); $("afterSay").textContent = ""; setMood("afterBell", sayMood); }
   else { $("afterSay").textContent = sayText; setMood("afterBell", sayMood); }
 
-  $("barsBox").hidden = true;
+  $("barsBox").hidden = false; $("barsHead").textContent = "Counting the votes"; $("voteNote").textContent = "\u00a0";
   const list = $("barsList"); list.textContent = "";
   const rows = {};
   shuffled(C.id + "-" + i, st.opts).forEach((o, k) => {
@@ -1862,7 +1874,7 @@ async function showAfter(i, fresh) {
   show("after");
   const c = await voteCounts(i);
   const total = c ? c.a + c.b + c.c : 0;
-  $("barsBox").hidden = !(total >= 5);
+  if (total < 5) { $("barsHead").textContent = "What players picked"; Object.keys(rows).forEach((k) => { rows[k].pct.textContent = ""; }); }
   if (total >= 5) {
     $("barsHead").textContent = "What " + total.toLocaleString() + " players picked";
     Object.keys(rows).forEach((k, n) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); setTimeout(() => Sound.blip(), 120 + n * 110); });
