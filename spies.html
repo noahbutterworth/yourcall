@@ -1076,14 +1076,12 @@
       <p>Guess what the real spies did. That's the game.</p>
       <div class="tally">
         <div><span>Each call you match</span><b>100</b></div>
-        <div><span>Answering quickly</span><b>up to 20</b></div>
-        <div><span>Keeping as much as the spies did</span><b>up to 100</b></div>
-        <div><span>Naming the operation</span><b>up to 100</b></div>
-        <div><span>Cracking the crossed line</span><b>up to 200</b></div>
+        <div><span>Answering quickly</span><b>up to 40 a call</b></div>
+        <div><span>Naming the operation</span><b>100</b></div>
+        <div><span>Cracking the crossed line</span><b>200, 150 or 100</b></div>
         <div><span>A perfect day</span><b>1,000</b></div>
-        <div><span>Bonus for doing better than the spies did</span><b>50</b></div>
       </div>
-      <p>Some spies slipped up. Spot where and you'll beat them.</p>
+      <p>The real spies slipped up on a few calls. Pick the option that would really have gone better and you beat them on that call: 50 points.</p>
       <p>Let a call ring out and I'll pick for you. You won't like what I pick.</p>
       <p class="sig">B.</p>
     </div>
@@ -1147,7 +1145,7 @@
       <span class="tab">Final question</span>
       <div class="tag">Operation classified</div>
       <h1 style="margin-bottom:6px">Which operation was this?</h1>
-      <p class="story">Name it for up to 100 points. Each clue you open costs 25.</p>
+      <p class="story">Name it for 100 points.</p>
     </div>
     <div class="say"><div class="sbell" data-bell="smug" id="idBell"></div><div class="bubble" id="idSay">Right then. Who do you reckon it was?</div></div>
     <div class="clues" id="clues"></div>
@@ -1922,7 +1920,7 @@ async function showAfter(i, fresh) {
     if (hit || beatH) setTimeout(() => { const r = stamp.getBoundingClientRect(); Burst(r.left + 30, r.top + r.height / 2, hit ? 26 : 34, 2.6); }, 120); else shake(froze ? 9 : 6, froze ? 420 : 300);
     const cw = $("truth").closest(".clipwrap"); if (cw) { cw.classList.remove("in"); void cw.offsetWidth; cw.classList.add("in"); setTimeout(() => Sound.paper(), 380); if (document.body.classList.contains("has-true")) setTimeout(() => Sound.stamp(), 600); } }
   const plus = $("plus"); plus.className = "plus"; void plus.offsetWidth;
-  plus.textContent = hit ? "+100" : ""; if (hit) plus.className = "plus on";
+  plus.textContent = hit ? "+100" : beatH ? "+50" : ""; if (hit || beatH) plus.className = "plus on";
   const kind = hit ? (realCost ? "hitBad" : "hit") : froze ? "froze" : cost < realCost ? "beat" : "miss";
   const sayText = line(LINES[kind], C.id + i + id), sayMood = { hit: "happy", hitBad: "smug", froze: "sad", beat: "happy" }[kind] || (hash(C.id + i) % 2 ? "shocked" : "smug");
   if (fresh) { setTimeout(() => { if (!$("after").hidden) { say("afterBell", "afterSay", sayText, sayMood); hop("afterBell"); } }, 450); $("afterSay").textContent = ""; setMood("afterBell", sayMood); }
@@ -2055,6 +2053,7 @@ function showIdentify() {
   for (let k = 0; k < P.clues; k++) clues.appendChild(el("div", "clue", "Clue " + (k + 1) + ": " + C.identify.clues[k]));
   setMood("idBell", P.clues ? "happy" : "smug");
   const cb = $("clueBtn");
+  cb.hidden = true; // naming is multiple choice: no clues
   cb.disabled = P.clues >= C.identify.clues.length;
   cb.textContent = cb.disabled ? "No more clues" : "Open a clue (−" + CLUE_COST + " pts)";
   const box = $("idChoices"); box.textContent = "";
@@ -2075,7 +2074,7 @@ function showIdentify() {
 
 // After the event guess: show clearly whether it was right, then wait for the player before the crossed line.
 function revealGuess(fresh) {
-  const right = C.identify.options[0], ok = P.guess === right, pts = ok ? Math.max(0, 100 - CLUE_COST * P.clues) : 0;
+  const right = C.identify.options[0], ok = P.guess === right, pts = ok ? 100 : 0;
   document.querySelectorAll("#idChoices .choice").forEach((b) => {
     b.disabled = true;
     const o = b.dataset.opt;
@@ -2146,14 +2145,14 @@ function drawSlots(state) {
 }
 function bonusPoints() {
   const b = P.bonus; if (!b) return 0;
-  if (b.solved) return [200, 135, 70][b.tries - 1] || 70;
-  return (b.found ? b.found.length : 0) * PART_PTS;
+  if (b.solved) return [200, 150, 100][b.tries - 1] || 100;
+  return 0;
 }
 function bonusNoteText() {
   const b = P.bonus;
   if (b.solved) return "Cracked on try " + b.tries + ": +" + bonusPoints() + " pts";
-  if (b.done) return "Line's dead. It was " + C.bonus.answer + "." + (b.found.length ? " You still got +" + bonusPoints() + " pts for part of it." : "");
-  return (3 - b.tries) + (3 - b.tries === 1 ? " try left." : " tries left.") + (b.found.length ? " +" + bonusPoints() + " pts banked so far." : "");
+  if (b.done) return "Line's dead. It was " + C.bonus.answer + "." + "";
+  return (3 - b.tries) + (3 - b.tries === 1 ? " try left." : " tries left.") + "";
 }
 function showBonus() {
   if (!P.bonus) { P.bonus = { tries: 0, solved: false, done: false, found: [], guesses: [] }; save(); }
@@ -2186,7 +2185,7 @@ function submitBonus(e) {
   if (b.solved || b.tries >= 3) b.done = true;
   save();
   if (result === "right") { Sound.hit(); buzz(40); say("bonusBell", "bonusSay", b.tries === 1 ? "First time? Get out. That's brilliant." : "There it is. Crystal clear.", "happy"); hop("bonusBell"); }
-  else if (result === "part") { Sound.clue(); buzz(40); say("bonusBell", "bonusSay", b.done ? "Half of it. I'll give you something for that." : "Ooh, part of it's right. Keep going.", "happy"); hop("bonusBell"); }
+  else if (result === "part") { Sound.clue(); buzz(40); say("bonusBell", "bonusSay", b.done ? "Half of it. So close." : "Ooh, part of it's right. Keep going.", "happy"); hop("bonusBell"); }
   else {
     Sound.miss(); buzz(90);
     $("bonusForm").classList.remove("shake"); void $("bonusForm").offsetWidth; $("bonusForm").classList.add("shake");
@@ -2203,21 +2202,22 @@ function submitBonus(e) {
 function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
 
 // The most a single case can score before the streak multiplier: 5 matches, full speed, everything kept, beat history, named with no clues, crossed line first try.
-const MAX_BASE = 1000; // 500 matches + 100 speed + 100 kept + 100 named + 200 crossed line
+const MAX_BASE = 1000; // 500 matches + 200 speed + 100 named + 200 crossed line
 const GRADES = [[0.85, "Legendary call"], [0.65, "Sharp call"], [0.45, "Solid call"], [0.25, "Shaky call"], [0, "Rough day"]];
+function beatOn(i) { const st = C.steps[i], p = P.picks[i]; return p && p !== "a" && p !== "t" && optById(st, p).cost < optById(st, "a").cost; }
 function scoreBreakdown(prevStreak) {
   const matched = P.picks.filter((x) => x === "a").length;
-  // Every day is out of 1,000. A perfect match run (all five matched, instant answers, named with no clues, line cracked first try) is exactly 1,000.
-  // Beating history is a small bonus, worth less than one matched call, so matching history is always the best path.
-  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(20 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
-  const survive = HIST_STAKE > 0 ? Math.round(100 * Math.min(1, P.stake / HIST_STAKE)) : 100;
-  const beat = P.stake > HIST_STAKE ? 50 : 0;
+  // Every day is out of 1,000: 5 matches (500) + speed (up to 40 a matched call, 200) + named (100) + crossed line (200).
+  // Beating history on a call (picking the option that would really have gone better) is 50, less than a match, so matching stays the top score.
+  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(40 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
+  const beats = P.picks.reduce((n, x, i) => n + (beatOn(i) ? 1 : 0), 0);
+  const beat = beats * 50;
   const idOK = P.guess === C.identify.options[0];
-  const idPts = idOK ? Math.max(0, 100 - CLUE_COST * P.clues) : 0;
+  const idPts = idOK ? 100 : 0;
   const mult = Math.round((1 + Math.min(prevStreak, 10) * 0.1) * 10) / 10;
   const bonus = bonusPoints();
-  const base = Math.min(MAX_BASE, matched * 100 + speed + survive + beat + idPts + bonus);
-  return { matched, speed, survive, beat, idOK, idPts, bonus, mult, base, total: base, rank: Math.round(base * mult) };
+  const base = Math.min(MAX_BASE, matched * 100 + speed + beat + idPts + bonus);
+  return { matched, speed, beats, survive: 0, beat, idOK, idPts, bonus, mult, base, total: base, rank: Math.round(base * mult) };
 }
 
 function pathString() { return P.picks.join(""); }
@@ -2253,12 +2253,10 @@ async function showFinal(fresh) {
   const stats = $("stats"); stats.textContent = "";
   const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
   row(W.matchedRow + S.matched + "/5", "+" + S.matched * 100);
-  row("Speed bonus", "+" + S.speed);
-  const WHO = HEIST ? "the crew" : SPY ? "the spies" : "history";
-  row(P.stake >= HIST_STAKE ? "Kept as much as " + WHO + ": " + fmtStake(P.stake) : C.stake.label + ": " + fmtStake(P.stake) + " (" + WHO + " kept " + fmtStake(HIST_STAKE) + ")", "+" + S.survive);
-  if (S.beat) row(W.shareBeat + " bonus", "+" + S.beat);
-  row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
-  row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : P.bonus && P.bonus.found && P.bonus.found.length ? "Crossed line: part right" : "Crossed line: not cracked", "+" + S.bonus);
+  row("Speed (up to 40 a matched call)", "+" + S.speed);
+  if (S.beats) row(W.shareBeat + " on " + S.beats + (S.beats === 1 ? " call" : " calls"), "+" + S.beat);
+  row(S.idOK ? "Named the event" : "Didn't name the event", "+" + S.idPts);
+  row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : "Crossed line: not cracked", "+" + S.bonus);
   row("Today's total", String(S.total), "total");
   if (S.mult > 1) row("Rank points with your " + (prev + 1) + "-day streak (×" + S.mult + ")", "+" + S.rank.toLocaleString());
   const pct = Math.min(1, S.base / MAX_BASE);
