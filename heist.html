@@ -847,6 +847,21 @@
   body.hasseal.heist .wax { filter:hue-rotate(-28deg) saturate(1.1) drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(255,79,160,.4)); }
   body.hasseal.spies .wax { filter:hue-rotate(205deg) saturate(.8) brightness(.95) drop-shadow(0 8px 10px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(92,170,255,.4)); }
   body.hasseal .wax::before, body.hasseal .wax::after { display:none !important; }
+
+  /* painted art set (made to match the wax seal), each switched on once its file loads */
+  .truestamp { display:none; }
+  body.has-true .truestamp { display:block; position:absolute; right:10px; top:34px; width:132px; height:62px; background:url(true-story.webp) center/contain no-repeat; mix-blend-mode:multiply; opacity:.92; transform:rotate(-7deg); pointer-events:none; }
+  body.has-true .clipwrap.big .truestamp { top:auto; bottom:14px; right:12px; width:150px; height:70px; transform:rotate(5deg); }
+  body.has-true .clipwrap.in .truestamp { animation:stampin .32s cubic-bezier(.2,1.8,.4,1) .55s both; }
+  @keyframes stampin { from { opacity:0; transform:scale(1.8) rotate(-12deg); } to { opacity:.92; transform:rotate(-7deg); } }
+  body.has-verdicts .stamp::before { -webkit-mask:none !important; mask:none !important; background:var(--vimg) center/contain no-repeat !important; width:44px !important; height:44px !important; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)) drop-shadow(0 0 10px currentColor) !important; }
+  body.has-verdicts .stamp.hit { --vimg:url(verdict-hit.webp); } body.has-verdicts .stamp.beat { --vimg:url(verdict-beat.webp); } body.has-verdicts .stamp.miss { --vimg:url(verdict-miss.webp); }
+  body.has-medals .medal { background:var(--mimg) center/contain no-repeat !important; border:0 !important; box-shadow:none !important; width:36px; height:36px; }
+  body.has-medals .medal svg { display:none; }
+  body.has-medals .medal.big { width:84px; height:84px; }
+  body.has-medals #rank .medal { width:30px; height:30px; }
+  body.has-medals .rung.locked .medal { opacity:.35; filter:grayscale(.5) brightness(.8); }
+  body.hasseal .sealcard::before { content:""; flex:none; width:46px; height:46px; background:url(seal.webp) center/contain no-repeat; filter:sepia(1) saturate(2.2) hue-rotate(5deg) brightness(1.15) drop-shadow(0 0 8px rgba(240,181,75,.5)); }
 </style>
 </head>
 <body class="heist">
@@ -1000,7 +1015,7 @@
     <div class="loss" id="loss"></div>
     <div class="say" hidden><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
     <div class="bars" id="barsBox" hidden><div class="label" id="barsHead" style="margin-bottom:10px">What players picked</div><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
-    <div class="clipwrap"><div class="truth">
+    <div class="clipwrap"><div class="truth"><span class="truestamp" aria-hidden="true"></span>
       <div class="cliphead"><span class="clippaper">The Evening Wire</span><span id="truthWhen"></span></div>
       <h3 class="cliphl">What the real crew did</h3>
       <p id="truth"></p>
@@ -1132,7 +1147,7 @@
       <div class="n" id="rareN"></div>
       <div class="muted" id="rareSub"></div>
     </div>
-    <div class="clipwrap big"><div class="truth">
+    <div class="clipwrap big"><div class="truth"><span class="truestamp" aria-hidden="true"></span>
       <div class="cliphead"><span class="clippaper">The Daily Call</span><span>Case closed</span></div>
       <div class="clipkick">It was</div>
       <h2 id="reveal"></h2>
@@ -1228,7 +1243,8 @@ const GI = {"trowel": "<path fill=\"currentColor\" d=\"M468.72 21.45c-4.12-.06-8
 function gi(n, cls) { return '<svg viewBox="0 0 512 512" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + (GI[n] || '') + '</svg>'; }
 const RANK_ICONS = SPY ? ["chess-pawn", "envelope", "spyglass", "fedora", "radar-dish", "chess-queen", "eagle-emblem", "ghost", "puppet", "hidden"] : HEIST ? ["binoculars", "steering-wheel", "briefcase", "lock-picking", "crowbar", "chess-king", "gold-bar", "crown", "hooded-figure", "diamond-hard"] : ["trowel", "bookshelf", "magnifying-glass", "amphora", "greek-temple", "open-book", "key", "owl", "laurel-crown", "sun"];
 const TIERS = ["Bronze", "Bronze", "Silver", "Silver", "Gold", "Gold", "Platinum", "Platinum", "Obsidian", "Crimson"];
-function medal(k, big) { const s = document.createElement("span"); s.className = "ricon medal t" + k + (big ? " big" : ""); s.innerHTML = gi(RANK_ICONS[k]); s.title = TIERS[k] + " tier"; return s; }
+const MODEKEY = SPY ? "spies" : HEIST ? "heist" : "history";
+function medal(k, big) { const s = document.createElement("span"); s.className = "ricon medal t" + k + (big ? " big" : ""); s.style.setProperty("--mimg", "url(medal-" + MODEKEY + "-" + k + ".webp)"); s.innerHTML = gi(RANK_ICONS[k]); s.title = TIERS[k] + " tier"; return s; }
 const CASES = window.YC_CASES || [];
 var setupJob = null; // set while a decision is typing out
 
@@ -1779,7 +1795,7 @@ async function showAfter(i, fresh) {
   else { loss.appendChild(el("b", cost ? null : "ok", cost ? fmtLoss(cost) + ". " : "No losses. ")); loss.appendChild(document.createTextNode("Under your call, " + lc(optById(st, id).r))); }
   if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); flash(hit ? "match" : beatH ? "beat" : "miss");
     if (hit || beatH) setTimeout(() => { const r = stamp.getBoundingClientRect(); Burst(r.left + 30, r.top + r.height / 2, hit ? 26 : 34, 2.6); }, 120); else shake(froze ? 9 : 6, froze ? 420 : 300);
-    const cw = $("truth").closest(".clipwrap"); if (cw) { cw.classList.remove("in"); void cw.offsetWidth; cw.classList.add("in"); setTimeout(() => Sound.paper(), 380); } }
+    const cw = $("truth").closest(".clipwrap"); if (cw) { cw.classList.remove("in"); void cw.offsetWidth; cw.classList.add("in"); setTimeout(() => Sound.paper(), 380); if (document.body.classList.contains("has-true")) setTimeout(() => Sound.stamp(), 600); } }
   const plus = $("plus"); plus.className = "plus"; void plus.offsetWidth;
   plus.textContent = hit ? "+100" : ""; if (hit) plus.className = "plus on";
   const kind = hit ? (realCost ? "hitBad" : "hit") : froze ? "froze" : cost < realCost ? "beat" : "miss";
@@ -2323,7 +2339,7 @@ function showStats() {
   const cur = streakBefore(hist) + (hist[today] ? 1 : 0);
   // Rank hero
   const ri = rankFor(career.points), nx = RANKS[ri + 1];
-  { const si = $("statIcon"); const m = medal(ri, true); si.className = m.className; si.innerHTML = m.innerHTML; si.title = m.title; }
+  { const si = $("statIcon"); const m = medal(ri, true); si.className = m.className; si.innerHTML = m.innerHTML; si.title = m.title; si.style.setProperty("--mimg", m.style.getPropertyValue("--mimg")); }
   $("statRank").textContent = RANKS[ri][1];
   $("statRankNo").textContent = TIERS[ri] + " tier. Rank " + (ri + 1) + " of " + RANKS.length;
   const lo = RANKS[ri][0], p = nx ? (career.points - lo) / (nx[0] - lo) : 1;
@@ -2490,7 +2506,7 @@ if (hasPass()) document.querySelectorAll(".modejump .lk").forEach((e) => e.remov
 document.addEventListener("pointerdown", (e) => { const b = e.target.closest(".btn, .pill, .arow, .howtox, summary"); if (b && !b.dataset.quiet) Sound.key(); }, true);
 
 // Use the painted wax seal if it is there.
-{ const im = new Image(); im.onload = () => document.body.classList.add("hasseal"); im.src = "seal.webp"; }
+[["seal.webp", "hasseal"], ["true-story.webp", "has-true"], ["verdict-hit.webp", "has-verdicts"], ["medal-" + MODEKEY + "-0.webp", "has-medals"]].forEach(([f, c]) => { const im = new Image(); im.onload = () => document.body.classList.add(c); im.src = f; });
 
 };
 </script>
