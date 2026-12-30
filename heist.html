@@ -762,6 +762,41 @@
   #rank { display:inline-flex; align-items:center; gap:8px; }
   #rank .medal { width:26px; height:26px; }
   .rung.here, .rung.cur, .rung.now { box-shadow:none !important; }
+
+  /* 30 Dec: atmosphere pass. Lamp-lit room, dust in the light, newspaper clippings, juice */
+  #atmo { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  #burst { position:fixed; inset:0; z-index:150; pointer-events:none; }
+  main.wrap { position:relative; z-index:1; }
+  .clipwrap { filter:drop-shadow(0 14px 18px rgba(0,0,0,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.3)); margin:6px 2px; }
+  .clipwrap .truth { clip-path:polygon(0.0% 0.52%,2.5% 0.24%,5.0% 1.04%,7.5% 0.12%,10.0% 0.86%,12.5% 0.59%,15.0% 0.09%,17.5% 0.81%,20.0% 0.06%,22.5% 0.69%,25.0% 0.11%,27.5% 0.15%,30.0% 0.68%,32.5% 1.32%,35.0% 0.2%,37.5% 0.36%,40.0% 1.0%,42.5% 1.52%,45.0% 0.92%,47.5% 0.63%,50.0% 1.56%,52.5% 0.07%,55.0% 1.37%,57.5% 0.46%,60.0% 0.23%,62.5% 0.19%,65.0% 0.49%,67.5% 1.31%,70.0% 0.29%,72.5% 0.93%,75.0% 1.02%,77.5% 0.6%,80.0% 0.88%,82.5% 0.1%,85.0% 0.1%,87.5% 0.33%,90.0% 1.09%,92.5% 0.68%,95.0% 0.5%,97.5% 0.94%,100.0% 0.73%,100.0% 99.52%,97.5% 98.73%,95.0% 98.88%,92.5% 99.61%,90.0% 99.08%,87.5% 99.16%,85.0% 98.6%,82.5% 98.83%,80.0% 99.54%,77.5% 98.43%,75.0% 99.81%,72.5% 99.33%,70.0% 98.79%,67.5% 99.76%,65.0% 99.22%,62.5% 99.94%,60.0% 98.93%,57.5% 98.78%,55.0% 99.08%,52.5% 98.6%,50.0% 99.5%,47.5% 98.89%,45.0% 99.05%,42.5% 99.07%,40.0% 99.27%,37.5% 98.66%,35.0% 98.49%,32.5% 99.24%,30.0% 98.94%,27.5% 99.9%,25.0% 98.88%,22.5% 98.96%,20.0% 98.41%,17.5% 98.68%,15.0% 99.54%,12.5% 99.38%,10.0% 98.93%,7.5% 99.96%,5.0% 99.26%,2.5% 99.73%,0.0% 99.81%); border-radius:0 !important; box-shadow:none !important; transform:rotate(-1.1deg) !important; padding:20px 20px 22px !important; color:#1C1912 !important;
+    background-color:#E8DFC6 !important;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"), radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(140,100,40,.22)) !important; }
+  .clipwrap.big .truth { transform:rotate(.8deg) !important; }
+  .cliphead { display:flex; justify-content:space-between; align-items:baseline; border-bottom:3px double #1C1912; padding-bottom:4px; margin-bottom:10px; font-family:var(--ui); font-size:11.5px; font-weight:600; color:#4A4130; }
+  .clippaper { font-family:'UnifrakturMaguntia', var(--sf); font-size:20px; font-weight:400; color:#1C1912; }
+  .cliphl { margin:0 0 6px; font-family:var(--hd); font-weight:400; font-size:34px; line-height:1; color:#1C1912; letter-spacing:.3px; }
+  .clipkick { font-family:var(--sf); font-style:italic; font-size:15px; color:#5A4E38; }
+  .clipwrap #reveal { font-size:46px !important; line-height:.98 !important; margin:2px 0 10px !important; color:#1C1912 !important; }
+  .clipwrap .truth p { color:#221E16 !important; text-align:justify; hyphens:auto; }
+  .clipwrap .truth p::first-letter { font-family:var(--hd); float:left; font-size:3.1em; line-height:.82; padding:4px 6px 0 0; color:#1C1912; }
+  .clipwrap.in { animation:clipin .55s cubic-bezier(.2,1.2,.35,1) both; }
+  @keyframes clipin { from { opacity:0; transform:translateY(40px) rotate(4deg); } to { opacity:1; transform:none; } }
+  /* pressing a choice feels like a key going down */
+  .choice { transition:transform .06s ease, filter .06s ease; }
+  .choice:active { transform:translateY(3px) scale(.99); filter:brightness(1.12); }
+  .btn { transition:transform .06s ease; } .btn:active { transform:translateY(2px) !important; }
+  /* the verdict lands with a punch */
+  .stamp { animation:verdict2 .5s cubic-bezier(.2,1.6,.4,1) both !important; transform-origin:left center; }
+  @keyframes verdict2 { 0% { opacity:0; transform:scale(1.6); filter:blur(2px); } 55% { opacity:1; transform:scale(.96); filter:none; } 100% { transform:none; } }
+  #final .sq.drop { animation:sqdrop .38s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes sqdrop { from { opacity:0; transform:translateY(-26px) rotate(-6deg); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { #atmo, #burst { display:none; } .clipwrap.in, .stamp, #final .sq.drop { animation:none !important; } }
+
+  .clipwrap .truth p { text-align:left; hyphens:manual; }
+  /* the call sheet and Bellamy's notes are paper too, not flat cream boxes */
+  #decide .file, .memo { background-color:#ECE4CE !important; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"), radial-gradient(130% 100% at 50% 30%, transparent 62%, rgba(140,100,40,.2)) !important; border-radius:2px !important; box-shadow:0 12px 22px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.4) inset !important; }
+  #decide .file { transform:rotate(-.5deg) !important; }
+  #decide .file .tag, .linewhen { font-family:var(--sf) !important; font-style:italic; font-weight:400 !important; color:#7A2E1E !important; font-size:15px !important; }
 </style>
 </head>
 <body class="heist">
@@ -787,6 +822,7 @@
   setTimeout(go, 2300);
 })();
 </script>
+<canvas id="atmo" aria-hidden="true"></canvas><canvas id="burst" aria-hidden="true"></canvas>
 <main class="wrap">
   <div class="top">
     <div class="brand"><span class="mini" data-bell="neutral"></span><span>Your Call<span class="heisttag">HEISTS</span><span class="pill daypill" id="streak">Day 1</span></span></div>
@@ -914,10 +950,11 @@
     <div class="loss" id="loss"></div>
     <div class="say" hidden><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
     <div class="bars" id="barsBox" hidden><div class="label" id="barsHead" style="margin-bottom:10px">What players picked</div><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
-    <div class="truth">
-      <div class="tag">What the real crew did</div>
+    <div class="clipwrap"><div class="truth">
+      <div class="cliphead"><span class="clippaper">The Evening Wire</span><span id="truthWhen"></span></div>
+      <h3 class="cliphl">What the real crew did</h3>
       <p id="truth"></p>
-    </div>
+    </div></div>
     <div class="foot"><button type="button" class="btn" id="next">Next decision</button></div>
   </section>
 
@@ -1045,11 +1082,12 @@
       <div class="n" id="rareN"></div>
       <div class="muted" id="rareSub"></div>
     </div>
-    <div class="truth">
-      <div class="tag">Case closed: this was</div>
+    <div class="clipwrap big"><div class="truth">
+      <div class="cliphead"><span class="clippaper">The Daily Call</span><span>Case closed</span></div>
+      <div class="clipkick">It was</div>
       <h2 id="reveal"></h2>
       <p id="ending"></p>
-    </div>
+    </div></div>
     <button type="button" class="btn ghost" id="reviewBtn">Review your answers</button>
     </div>
     <div class="fcol fcolL2">
@@ -1162,7 +1200,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 
 // ===== SOUND (synthesised in the browser: no files to host) =====
 const Sound = (() => {
-  let ctx = null, master = null, verb = null, nbuf = null, ringTimer = null, on = store.get("yc-sound", true);
+  let ctx = null, master = null, verb = null, nbuf = null, ringTimer = null, roomNodes = null, on = store.get("yc-sound", true);
   function init() {
     if (ctx) return ctx;
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
@@ -1208,7 +1246,7 @@ const Sound = (() => {
   }
   const S = {
     isOn: () => on,
-    toggle() { on = !on; store.set("yc-sound", on); if (!on) S.ringStop(); else S.click(); return on; },
+    toggle() { on = !on; store.set("yc-sound", on); if (!on) { S.ringStop(); S.room(false); } else S.click(); return on; },
     unlock() { ac(); },
     click() { const t = now(); if (t == null) return; osc("sine", 1050, t, 0.001, 0.1, 0.05, 0, 620); noise(t, 0.012, 0.06, "highpass", 3500); },
     key() { const t = now(); if (t == null) return; noise(t, 0.016, 0.09 + Math.random() * 0.05, "bandpass", 1800 + Math.random() * 1600, 1.4); osc("sine", 150, t, 0.001, 0.035, 0.035); },
@@ -1228,6 +1266,17 @@ const Sound = (() => {
     ringOnce() { if (!ac() || ctx.state !== "running") return; const t = ctx.currentTime + 0.02; ringBurst(t); ringBurst(t + 0.6); },
     ringStop() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } },
     pickup() { const t = now(); if (t == null) return; noise(t, 0.05, 0.3, "lowpass", 1600); osc("sine", 190, t, 0.002, 0.28, 0.11, 0, 70); noise(t + 0.1, 0.03, 0.14, "bandpass", 900, 2); osc("sine", 120, t + 0.1, 0.002, 0.12, 0.07); noise(t + 0.18, 0.5, 0.012, "bandpass", 1400, 0.5, 0, 0.1); },
+    room(go) {
+      if (!go || !on) { if (roomNodes) { const c = ctx, nodes = roomNodes; roomNodes = null; try { nodes[2].gain.setTargetAtTime(0.0001, c.currentTime, 0.4); setTimeout(() => { try { nodes[0].stop(); nodes[1].stop(); } catch (e) {} }, 1500); } catch (e) {} } return; }
+      const c = ac(); if (!c || roomNodes || c.state !== "running") return;
+      const s = c.createBufferSource(); s.buffer = nbuf; s.loop = true;
+      const fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 260;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.linearRampToValueAtTime(0.05, c.currentTime + 2.5);
+      const h = c.createOscillator(); h.frequency.value = 50; const hg = c.createGain(); hg.gain.value = 0.05;
+      s.connect(fl); fl.connect(g); h.connect(hg); hg.connect(g); g.connect(master); s.start(); h.start(); roomNodes = [s, h, g];
+    },
+    paper() { const t = now(); if (t == null) return; noise(t, 0.22, 0.16, "bandpass", 2400, 0.8, 0.1, 0.02, 900); noise(t + 0.18, 0.1, 0.1, "highpass", 3000); },
+    thud(v) { const t = now(); if (t == null) return; osc("sine", 140, t, 0.002, v || 0.12, 0.18, 0.05, 60); noise(t, 0.05, (v || 0.12) * 1.2, "lowpass", 900); },
     rustle() { const t = now(); if (t == null) return; noise(t, 0.45, 0.2, "bandpass", 700, 0.9, 0.12, 0.05, 3400); noise(t + 0.12, 0.32, 0.1, "highpass", 2600, 0.7, 0, 0.04); },
     seal() { const t = now(); if (t == null) return; noise(t, 0.05, 0.5, "highpass", 1400); noise(t + 0.03, 0.04, 0.35, "highpass", 2200); osc("sine", 95, t, 0.002, 0.45, 0.22, 0.12, 40); },
     stamp(t) { if (t == null) t = now(); if (t == null) return; osc("sine", 120, t, 0.002, 0.5, 0.17, 0.08, 45); noise(t, 0.08, 0.38, "lowpass", 1300); },
@@ -1366,7 +1415,7 @@ let P = store.get(SAVE_KEY, null);
 if (!P || P.case !== C.id) P = { case: C.id, picks: [], times: [], started: [], stake: C.stake.start, clues: 0, guess: null, sent: false };
 function save() { store.set(SAVE_KEY, P); }
 
-function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "decide" && setupJob) setupJob(true); document.body.classList.toggle("playing", ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus"].indexOf(id) >= 0); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function show(id) { if (id !== "ring") Sound.ringStop(); if (id !== "decide" && setupJob) setupJob(true); document.body.classList.toggle("playing", ["ring", "brief", "intro", "line", "decide", "after", "identify", "bonus"].indexOf(id) >= 0); Sound.room(["brief", "intro", "line", "decide", "after", "identify", "bonus"].indexOf(id) >= 0); if (id !== "brief") stopCall(); if (talkJob && id !== "brief") talkJob.finish(true); ["connect", "ring", "brief", "intro", "line", "decide", "after", "identify", "bonus", "final", "archive", "unlock", "statsPanel"].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
 function money(v) { const a = Math.abs(v), c = C.stake.cur || "£"; if (a >= 1e6) { const d = a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2; return c + String(+(a / 1e6).toFixed(d)) + "m"; } if (a >= 1e3) return c + Math.round(a / 1e3) + "k"; return c + a; }
 function fmtAmt(v) { return C.stake.unit === "%" ? v + "%" : C.stake.unit === "money" ? money(v) : v.toLocaleString() + " " + C.stake.unit; }
 function fmtStake(v) { return C.stake.unit === "%" ? v + "%" : C.stake.unit === "money" ? money(v) + " / " + money(C.stake.start) : v.toLocaleString() + " / " + C.stake.start.toLocaleString(); }
@@ -1678,7 +1727,9 @@ async function showAfter(i, fresh) {
   else if (hit) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode(W.sameAs + lc(optById(st, "a").r))); }
   else if (froze) { loss.appendChild(el("b", null, fmtLoss(cost) + ". ")); loss.appendChild(document.createTextNode("You let it ring out, and events made the choice for you.")); }
   else { loss.appendChild(el("b", cost ? null : "ok", cost ? fmtLoss(cost) + ". " : "No losses. ")); loss.appendChild(document.createTextNode("Under your call, " + lc(optById(st, id).r))); }
-  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); flash(hit ? "match" : beatH ? "beat" : "miss"); }
+  if (fresh) { hit ? Sound.hit() : froze ? Sound.froze() : Sound.miss(); flash(hit ? "match" : beatH ? "beat" : "miss");
+    if (hit || beatH) setTimeout(() => { const r = stamp.getBoundingClientRect(); Burst(r.left + 30, r.top + r.height / 2, hit ? 26 : 34, 2.6); }, 120); else shake(froze ? 9 : 6, froze ? 420 : 300);
+    const cw = $("truth").closest(".clipwrap"); if (cw) { cw.classList.remove("in"); void cw.offsetWidth; cw.classList.add("in"); setTimeout(() => Sound.paper(), 380); } }
   const plus = $("plus"); plus.className = "plus"; void plus.offsetWidth;
   plus.textContent = hit ? "+100" : ""; if (hit) plus.className = "plus on";
   const kind = hit ? (realCost ? "hitBad" : "hit") : froze ? "froze" : cost < realCost ? "beat" : "miss";
@@ -1697,7 +1748,7 @@ async function showAfter(i, fresh) {
     const tr = el("div", "track"), fill = el("div", "fill"); tr.appendChild(fill); row.appendChild(tr);
     list.appendChild(row); rows[o.id] = { pct, fill };
   });
-  $("truth").textContent = st.truth;
+  $("truth").textContent = st.truth; $("truthWhen").textContent = "Call " + (i + 1) + " of 5";
   $("next").textContent = i < 4 ? "Next decision" : "Final question: name the event";
   show("after");
   const c = await voteCounts(i);
@@ -1733,6 +1784,79 @@ function hideReview() { $("review").hidden = true; }
 function flash(kind) {
   const f = $("flash"); f.className = ""; void f.offsetWidth; f.className = kind + " go";
 }
+
+
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function shake(px, ms) {
+  if (REDUCED) return; const w = document.querySelector("main.wrap"); if (!w || !w.animate) return;
+  const k = []; for (let i = 0; i < 7; i++) { const f = 1 - i / 7; k.push({ transform: "translate(" + ((Math.random() * 2 - 1) * px * f).toFixed(1) + "px," + ((Math.random() * 2 - 1) * px * f * 0.6).toFixed(1) + "px)" }); }
+  k.push({ transform: "none" }); w.animate(k, { duration: ms, easing: "ease-out" });
+}
+// paper scraps: cut-up newsprint that flutters down
+const Burst = (() => {
+  let cv, x, parts = [], running = false;
+  const cols = HEIST ? ["#F2D7A0", "#E8DFC6", "#FF8CC3", "#1C1912"] : SPY ? ["#E8DFC6", "#9ADCFF", "#F2D7A0", "#1C1912"] : ["#E8DFC6", "#F0B54B", "#F2D7A0", "#1C1912"];
+  function size() { const d = Math.min(2, window.devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  function step() {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter((p) => p.life > 0);
+    for (const p of parts) {
+      p.vy += 0.16; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx + Math.sin(p.life / 9 + p.s) * 0.6; p.y += p.vy; p.a += p.va; p.life--;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.scale(1, Math.cos(p.life / 6 + p.s));
+      x.globalAlpha = Math.min(1, p.life / 25); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      if (p.lines) { x.fillStyle = "rgba(28,25,18,.45)"; for (let k = -p.h / 2 + 2; k < p.h / 2 - 1; k += 2.5) x.fillRect(-p.w / 2 + 1.5, k, p.w - 3, 0.8); }
+      x.restore();
+    }
+    if (parts.length) requestAnimationFrame(step); else { running = false; x.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  return function (ox, oy, n, spread) {
+    if (REDUCED) return; if (!cv) { cv = $("burst"); if (!cv) return; x = cv.getContext("2d"); size(); addEventListener("resize", size); }
+    for (let i = 0; i < n; i++) {
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * (spread || 2.2), sp = 4 + Math.random() * 7;
+      parts.push({ x: ox, y: oy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.3, w: 7 + Math.random() * 9, h: 9 + Math.random() * 10, c: cols[i % cols.length], lines: Math.random() < 0.5, life: 70 + Math.random() * 50, s: Math.random() * 6 });
+    }
+    if (!running) { running = true; requestAnimationFrame(step); }
+  };
+})();
+
+// The room: a desk lamp overhead, dust drifting through its light, a little haze, and a lamp that now and then flickers.
+(function atmosphere() {
+  const cv = $("atmo"); if (!cv || REDUCED) return; const x = cv.getContext("2d"); if (!x) return;
+  const tint = SPY ? "150,205,245" : HEIST ? "255,160,200" : "255,205,140";
+  let W = 0, H = 0;
+  function size() { const d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  size(); addEventListener("resize", size);
+  const motes = []; for (let i = 0; i < 55; i++) motes.push({ x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.5, vx: (Math.random() - 0.5) * 0.00005, vy: -(0.00002 + Math.random() * 0.00007), p: Math.random() * 6.3, tw: 0.5 + Math.random() });
+  const haze = [0, 1, 2].map((i) => ({ x: 0.3 + i * 0.2, y: 0.15 + i * 0.12, r: 0.35 + i * 0.08, v: 0.00002 + i * 0.00001, p: i * 2 }));
+  let flick = 1, nextF = performance.now() + 12000 + Math.random() * 15000, fStart = -1e9, last = performance.now();
+  function frame(t) {
+    const dt = Math.min(50, t - last); last = t;
+    if (t > nextF) { fStart = t; nextF = t + 20000 + Math.random() * 35000; }
+    const ft = t - fStart, target = ft < 600 ? ([1, 0.35, 0.9, 0.5, 1, 0.7, 1][Math.floor(ft / 85)] || 1) : 1 - 0.04 * Math.sin(t / 700) * Math.sin(t / 1730);
+    flick += (target - flick) * 0.5;
+    x.clearRect(0, 0, W, H);
+    const cx = W / 2, R = Math.max(W, H) * 0.95;
+    const g = x.createRadialGradient(cx, -H * 0.08, 0, cx, -H * 0.08, R);
+    g.addColorStop(0, "rgba(" + tint + "," + (0.2 * flick).toFixed(3) + ")"); g.addColorStop(0.35, "rgba(" + tint + "," + (0.07 * flick).toFixed(3) + ")"); g.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (const h of haze) {
+      h.p += h.v * dt; const hx = (h.x + Math.sin(h.p) * 0.12) * W, hy = (h.y + Math.cos(h.p * 0.7) * 0.05) * H, hr = h.r * Math.max(W, H);
+      const hg = x.createRadialGradient(hx, hy, 0, hx, hy, hr); hg.addColorStop(0, "rgba(" + tint + "," + (0.045 * flick).toFixed(3) + ")"); hg.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = hg; x.fillRect(hx - hr, hy - hr, hr * 2, hr * 2);
+    }
+    for (const m of motes) {
+      m.x += m.vx * dt; m.y += m.vy * dt; m.p += 0.0012 * dt;
+      if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); } if (m.x < -0.02) m.x = 1.02; if (m.x > 1.02) m.x = -0.02;
+      const px = (m.x + Math.sin(m.p) * 0.012) * W, py = m.y * H;
+      const lit = Math.max(0, 1 - Math.hypot((px - cx) / (W * 0.7), (py + H * 0.08) / (H * 0.95))); if (lit <= 0.02) continue;
+      x.globalAlpha = Math.min(1, (0.2 + 0.8 * lit) * flick * (0.6 + 0.4 * Math.sin(m.p * m.tw * 3)));
+      x.fillStyle = "rgba(" + tint + ",.85)"; x.beginPath(); x.arc(px, py, m.r, 0, 6.283); x.fill();
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 
 function showIdentify() {
   drawDots("dots3", -1);
@@ -1930,7 +2054,8 @@ async function showFinal(fresh) {
   $("subline").textContent = "";
 
   const g = $("grid5"); g.textContent = "";
-  P.picks.forEach((p, i) => { const s = el("div", "sq " + (p === "a" ? "hit" : p === "t" ? "miss out" : "miss"), String(i + 1)); if (p === "t") { const st = el("span", "sqstamp"); st.innerHTML = WATCH; s.appendChild(st); } s.title = p === "a" ? "Matched" : p === "t" ? "Ran out of time" : "Missed"; g.appendChild(s); });
+  P.picks.forEach((p, i) => { const s = el("div", "sq " + (p === "a" ? "hit" : p === "t" ? "miss out" : "miss"), String(i + 1)); if (p === "t") { const st = el("span", "sqstamp"); st.innerHTML = WATCH; s.appendChild(st); } s.title = p === "a" ? "Matched" : p === "t" ? "Ran out of time" : "Missed"; if (fresh && !REDUCED) { s.classList.add("drop"); s.style.animationDelay = (0.25 + i * 0.14) + "s"; setTimeout(() => Sound.thud(p === "a" ? 0.1 : 0.14), 250 + i * 140); } g.appendChild(s); });
+  if (fresh) { setTimeout(() => { const sq = document.querySelector("#final .sq:last-child"); if (!sq) return; const r = sq.parentElement.getBoundingClientRect(); if (S.matched === 5) Burst(r.left + r.width / 2, r.top, 120, 3.2); else if (S.matched >= 3) Burst(r.left + r.width / 2, r.top, 40, 2.4); }, 1050); const cw = document.querySelector("#final .clipwrap"); if (cw && window.IntersectionObserver && !REDUCED) { cw.classList.remove("in"); cw.style.opacity = "0"; const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); cw.style.opacity = ""; cw.classList.add("in"); Sound.paper(); } }, { threshold: 0.35 }); io.observe(cw); } }
 
   const stats = $("stats"); stats.textContent = "";
   const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
