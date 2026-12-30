@@ -970,6 +970,11 @@
   #iris { position:fixed; z-index:150; width:0; height:0; left:50%; top:50%; pointer-events:none; display:none; }
   #iris.on { display:block; }
   #iris i { position:absolute; left:0; top:0; width:170vmax; height:170vmax; transform:translate(-50%,-50%); border-radius:50%; box-shadow:0 0 0 300vmax #0C0806, inset 0 0 30px 22px #0C0806; }
+
+  /* Heists: a touch darker */
+  body.heist { background-color:#09070B !important; background-image: radial-gradient(90% 55% at 50% -8%, rgba(255,120,170,.08), transparent 70%), radial-gradient(150% 110% at 50% 45%, transparent 50%, rgba(0,0,0,.68) 100%) !important; }
+  body.heist #map { opacity:.09; }
+  body.heist #atmo { opacity:.72; }
 </style>
 </head>
 <body class="spies">
