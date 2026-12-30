@@ -928,6 +928,21 @@
   .heisttag, .spytag { font-size:9px !important; letter-spacing:2px !important; margin-left:5px !important; }
   .stamp { font-size:clamp(22px, 7.2vw, 32px) !important; }
   .stamprow { flex-wrap:wrap; row-gap:2px; }
+
+  /* painted switchboard */
+  .board { position:relative; width:100%; max-width:350px; aspect-ratio:3/2; margin:0 auto; background:url(switchboard.webp) center/contain no-repeat; filter:drop-shadow(0 16px 18px rgba(0,0,0,.55)); transform-origin:50% 0; animation:boardjig 1.6s ease-in-out infinite; }
+  @keyframes boardjig { 0%,58%,100% { transform:rotate(0); } 62% { transform:rotate(-.6deg); } 66% { transform:rotate(.6deg); } 70% { transform:rotate(-.4deg); } 74% { transform:rotate(.3deg); } 78% { transform:rotate(0); } }
+  .blamp { position:absolute; left:18%; width:7.4%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; }
+  .blamp.on { background:radial-gradient(circle at 42% 38%, #FFF3D0 0%, #FF9A3C 22%, #E8321E 55%, rgba(200,30,10,0) 72%); box-shadow:0 0 18px 6px rgba(255,90,40,.55), 0 0 42px 12px rgba(255,70,30,.28); animation:lampflick 1.6s steps(1) infinite; }
+  @keyframes lampflick { 0%,55% { opacity:1; } 56%,60% { opacity:.25; } 61%,66% { opacity:1; } 67%,70% { opacity:.3; } 71%,100% { opacity:1; } }
+  .bstrip { position:absolute; left:30.5%; right:31%; height:9%; transform:translateY(-50%); display:flex; align-items:center; justify-content:space-between; gap:6px; pointer-events:none; }
+  .bstrip b { font-family:'Libre Franklin'; font-weight:700; font-size:clamp(12px, 3.9vw, 16px); letter-spacing:2px; text-transform:uppercase; color:#2A1A10; }
+  .bstrip i { font-family:'Libre Franklin'; font-style:italic; font-size:clamp(11px, 3.5vw, 14px); color:#B3261A; }
+  .bstrip.idle b { color:rgba(42,26,16,.55); } .bstrip.idle i { color:rgba(42,26,16,.4); }
+  @media (prefers-reduced-motion:reduce) { .board, .blamp.on { animation:none; } }
+
+  .blamp.on { box-shadow:0 0 14px 6px rgba(255,80,40,.75), 0 0 46px 18px rgba(255,60,30,.38), 0 0 90px 30px rgba(255,60,30,.16) !important; animation:lampflick2 1.6s ease-in-out infinite !important; }
+  @keyframes lampflick2 { 0%,52%,100% { opacity:1; } 56% { opacity:.6; } 60% { opacity:1; } 66% { opacity:.65; } 70% { opacity:1; } }
 </style>
 </head>
 <body class="heist">
@@ -967,10 +982,11 @@
 
   <!-- Tap to connect: browsers only allow sound after a tap, so this gets the ring heard -->
   <section id="connect" class="sec ringsec" hidden>
-    <div class="switchboard">
-      <div class="sbrow"><span class="lamp on"></span><span>Line 1</span><span class="sbstat">Ringing</span></div>
-      <div class="sbrow"><span class="lamp"></span><span>Line 2</span><span class="sbstat">—</span></div>
-      <div class="sbrow"><span class="lamp"></span><span>Line 3</span><span class="sbstat">—</span></div>
+    <div class="board" aria-label="Line 1 ringing">
+      <span class="blamp on" style="top:23.1%"></span><span class="blamp" style="top:41.5%"></span><span class="blamp" style="top:59.8%"></span>
+      <span class="bstrip" style="top:23.1%"><b>Line 1</b><i>Ringing</i></span>
+      <span class="bstrip idle" style="top:41.5%"><b>Line 2</b><i>Clear</i></span>
+      <span class="bstrip idle" style="top:59.8%"><b>Line 3</b><i>Clear</i></span>
     </div>
     <div class="caller" style="margin-top:18px">You've got a call.</div>
     <div class="muted" id="connectSub">Case file No. 001</div>
