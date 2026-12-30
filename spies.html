@@ -738,7 +738,7 @@
     </div>
     <div class="loss" id="loss"></div>
     <div class="say"><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
-    <div class="bars" id="barsBox" hidden><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
+    <div class="bars" id="barsBox" hidden><div class="label" style="margin-bottom:10px">What other players picked</div><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
     <div class="truth">
       <div class="tag">Declassified: what the real spies did</div>
       <p id="truth"></p>
@@ -1503,8 +1503,8 @@ async function showAfter(i, fresh) {
   const total = c ? c.a + c.b + c.c : 0;
   $("barsBox").hidden = !(total > 0);
   if (total > 0) {
-    Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
-    $("voteNote").textContent = total.toLocaleString() + (total === 1 ? " player so far" : " players so far");
+    Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "% of players"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
+    $("voteNote").textContent = "Out of " + total.toLocaleString() + (total === 1 ? " player" : " players") + " who've answered this call today.";
   } else {
     $("voteNote").textContent = sb ? "You're one of the first to play today." : "Live percentages are coming soon.";
   }
@@ -1784,7 +1784,9 @@ async function rarity() {
     if (total < 1 || same < 1) return;
     window.__rare = total / same;
     $("rareN").textContent = same === total ? "You're one of the first " + total : "1 in " + Math.round(total / same).toLocaleString();
-    $("rareSub").textContent = (same === total ? "Everyone so far made the same calls as you. " : "players made exactly your calls. ") + "Only " + (Math.round(perfect / total * 1000) / 10) + "% matched history perfectly.";
+    const who = total === 1 ? "1 player" : total.toLocaleString() + " players";
+    $("rareSub").textContent = (same === total ? "Everyone who's played this case so far (" + who + ") made exactly the same five calls as you. " : "Of the " + who + " who've played this case, that's how many made exactly the same five calls as you. ") +
+      (perfect === 0 ? "Nobody has matched all five yet." : perfect === 1 ? "1 player has matched all five." : perfect.toLocaleString() + " players have matched all five.");
     $("rare").hidden = false;
   } catch (e) {}
 }
