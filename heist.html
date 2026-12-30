@@ -587,6 +587,14 @@
   body.heist #splash { background:radial-gradient(ellipse at 50% 42%, #2A1020 0%, #12070E 60%, #070306 100%); }
   body.spies #splash { background:radial-gradient(ellipse at 50% 42%, #0F2233 0%, #07111B 60%, #03070B 100%); }
   @media (min-width:900px) { .sp-bell { width:140px; height:140px; } .sp-title { font-size:60px; } }
+
+  /* name-the-event result */
+  #idChoices .choice.isright { border-color:#4FC97A; box-shadow:0 0 0 1px #4FC97A, 0 0 18px rgba(79,201,122,.35); opacity:1; }
+  #idChoices .choice.iswrong { border-color:#D2493B; box-shadow:0 0 0 1px #D2493B, 0 0 18px rgba(210,73,59,.3); opacity:1; }
+  #idChoices .choice.dim { opacity:.4; }
+  #idChoices .choice:disabled { cursor:default; }
+  #identify .stamp.hit { color:#5FD38A !important; }
+  #idAnswer { font-size:17px; color:var(--text); }
 </style>
 </head>
 <body class="heist">
@@ -759,6 +767,11 @@
     <div class="clues" id="clues"></div>
     <button type="button" class="btn2" id="clueBtn">Open a clue (−40 pts)</button>
     <div class="choices" id="idChoices"></div>
+    <div id="idResult" hidden>
+      <div class="stamprow"><div class="stamp" id="idStamp"></div><span class="plus" id="idPlus"></span></div>
+      <div class="loss" id="idAnswer" style="margin-top:8px"></div>
+    </div>
+    <div class="foot"><button type="button" class="btn" id="idNext" hidden>Next: the crossed line</button></div>
   </section>
 
   <!-- Crossed Line bonus -->
@@ -846,7 +859,7 @@
     </div>
     <div class="fcol fcolR">
     <div class="rare" id="rare" hidden>
-      <div class="label">How rare was your path?</div>
+      <div class="label">Players who made your exact calls</div>
       <div class="n" id="rareN"></div>
       <div class="muted" id="rareSub"></div>
     </div>
@@ -1544,15 +1557,40 @@ function showIdentify() {
   shuffled(C.id + "-identify", C.identify.options).forEach((o, k) => {
     const b = el("button", "choice slim"); b.type = "button";
     b.appendChild(el("span", "letter", "ABCD"[k])); b.appendChild(el("span", "ctitle", o));
+    b.dataset.opt = o;
     b.addEventListener("click", () => {
       if (P.guess) return;
       P.guess = o; save();
-      o === C.identify.options[0] ? Sound.hit() : Sound.miss();
-      setTimeout(showBonus, 350);
+      revealGuess(true);
     });
     box.appendChild(b);
   });
+  $("idResult").hidden = true; $("idNext").hidden = true; cb.hidden = false;
   show("identify");
+}
+
+// After the event guess: show clearly whether it was right, then wait for the player before the crossed line.
+function revealGuess(fresh) {
+  const right = C.identify.options[0], ok = P.guess === right, pts = ok ? Math.max(0, 150 - CLUE_COST * P.clues) : 0;
+  document.querySelectorAll("#idChoices .choice").forEach((b) => {
+    b.disabled = true;
+    const o = b.dataset.opt;
+    if (o === right) b.classList.add("isright");
+    else if (o === P.guess) b.classList.add("iswrong");
+    else b.classList.add("dim");
+  });
+  $("clueBtn").hidden = true;
+  const st = $("idStamp"); st.className = ""; void st.offsetWidth;
+  st.className = "stamp " + (ok ? "hit" : "miss"); st.textContent = ok ? "NAMED IT" : "NOT QUITE";
+  const plus = $("idPlus"); plus.className = "plus"; void plus.offsetWidth; plus.textContent = ok && pts ? "+" + pts : "";
+  if (ok && pts) plus.className = "plus on";
+  $("idAnswer").textContent = ok ? (P.clues ? "Right, with " + P.clues + (P.clues === 1 ? " clue." : " clues.") : "Right, with no clues.") : "It was " + right + ".";
+  $("idResult").hidden = false; $("idNext").hidden = false;
+  const sayLine = ok ? line(LINES.idRight, C.id) : line(LINES.idWrong, C.id);
+  setMood("idBell", ok ? "happy" : "shocked");
+  if (fresh) { ok ? Sound.hit() : Sound.miss(); flash(ok ? "match" : "miss"); buzz(ok ? 40 : 90); $("idSay").textContent = ""; setTimeout(() => { say("idBell", "idSay", sayLine, ok ? "happy" : "shocked"); hop("idBell"); }, 450); }
+  else $("idSay").textContent = sayLine;
+  setTimeout(() => $("idNext").scrollIntoView({ behavior: "smooth", block: "nearest" }), 600);
 }
 
 // ===== CROSSED LINE: typed bonus =====
@@ -1783,10 +1821,10 @@ async function rarity() {
     const total = Number(data[0].total) || 0, same = Number(data[0].same) || 0, perfect = Number(data[0].perfect) || 0;
     if (total < 1 || same < 1) return;
     window.__rare = total / same;
-    $("rareN").textContent = same === total ? "You're one of the first " + total : "1 in " + Math.round(total / same).toLocaleString();
-    const who = total === 1 ? "1 player" : total.toLocaleString() + " players";
-    $("rareSub").textContent = (same === total ? "Everyone who's played this case so far (" + who + ") made exactly the same five calls as you. " : "Of the " + who + " who've played this case, that's how many made exactly the same five calls as you. ") +
-      (perfect === 0 ? "Nobody has matched all five yet." : perfect === 1 ? "1 player has matched all five." : perfect.toLocaleString() + " players have matched all five.");
+    const pct = Math.round(same / total * 100), pPerfect = Math.round(perfect / total * 100);
+    $("rareN").textContent = pct + "%";
+    $("rareSub").textContent = (total === 1 ? "You're the first to play this case, so for now that's everyone. " : "of the " + total.toLocaleString() + " players so far made exactly the same five calls as you. ") +
+      (perfect === 0 ? "Nobody has matched all five yet." : pPerfect + "% matched all five.");
     $("rare").hidden = false;
   } catch (e) {}
 }
@@ -1939,6 +1977,7 @@ $("bonusSkip").addEventListener("click", () => { Sound.click(); P.bonus = P.bonu
 $("bonusDone").addEventListener("click", () => { Sound.click(); showFinal(true); });
 document.addEventListener("pointerdown", () => { Sound.unlock(); if (!$("ring").hidden) { Sound.ringStop(); Sound.ringStart(ringBeat); } }, { once: true });
 $("next").addEventListener("click", () => { Sound.click(); const i = P.picks.length; if (i >= 5) showIdentify(); else incoming(i, () => showDecision(i)); });
+$("idNext").addEventListener("click", () => { Sound.click(); showBonus(); });
 $("clueBtn").addEventListener("click", () => { if (P.clues < C.identify.clues.length && !P.guess) { P.clues++; save(); Sound.clue(); showIdentify(); } });
 function showShareBox(full) {
   let box = $("shareBox");
