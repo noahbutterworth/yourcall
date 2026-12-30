@@ -29,6 +29,28 @@
   @font-face { font-family:'Courier Prime'; font-weight:700; font-display:swap; src:url(fonts/courier-prime-latin-700-normal.woff2) format('woff2'); }
   @font-face { font-family:'Share Tech Mono'; font-weight:400; font-display:swap; src:url(fonts/share-tech-mono-latin-400-normal.woff2) format('woff2'); }
   @font-face { font-family:'Special Elite'; font-weight:400; font-display:swap; src:url(fonts/special-elite-latin-400-normal.woff2) format('woff2'); }
+
+  /* Stats page */
+  .rankhero { text-align:center; padding:18px 16px 16px; }
+  .rankhero .ricon { font-size:56px; line-height:1; margin-bottom:6px; filter:drop-shadow(0 0 14px rgba(255,186,70,.35)); }
+  .rankhero h1 { margin:2px 0 2px; color:var(--amber); text-shadow:0 0 18px rgba(255,186,70,.35); }
+  .rankhero .rtrack { margin:12px auto 8px; max-width:320px; height:10px; background:rgba(0,0,0,.35); border-radius:6px; overflow:hidden; }
+  .rankhero .rtrack .mfill { height:10px; background:var(--amber) !important; box-shadow:0 0 10px rgba(255,186,70,.5); }
+  #statPts { font-size:14px; }
+  .statgrid small { display:block; font-size:11px; color:var(--muted); opacity:.8; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .statgrid span { display:block; }
+  .spread { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+  .srow { display:grid; grid-template-columns:110px 1fr 26px; align-items:center; gap:8px; font-size:13px; padding:2px 4px; border-radius:4px; }
+  .srow .sname { color:var(--muted); } .srow .scount { font-family:'Share Tech Mono', monospace; font-weight:400; text-align:right; }
+  .srow .strack { height:12px; background:rgba(0,0,0,.3); border-radius:3px; overflow:hidden; }
+  .srow .sfill { height:100%; border-radius:3px; }
+  .srow.now { background:rgba(255,255,255,.05); } .srow.now .sname { color:var(--amber); font-weight:700; } .srow.now .sname::after { content:" · latest"; font-weight:400; font-size:11px; color:var(--muted); }
+  .recent { display:flex; align-items:flex-end; gap:6px; height:90px; margin-top:12px; }
+  .rbar { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px; }
+  .rbar i { width:100%; max-width:26px; border-radius:3px 3px 0 0; display:block; }
+  .rbar span { font-family:'Share Tech Mono', monospace; font-size:10px; color:var(--muted); }
+  .sealcard { display:flex; align-items:center; gap:12px; }
+  .sealcard b { font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); white-space:nowrap; }
 </style>
 <style>
   :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
@@ -853,9 +875,18 @@
 
   <!-- Stats -->
   <section id="statsPanel" class="sec" hidden>
-    <div><div class="label">Your record</div><h1 class="big" id="statRank"></h1><div class="muted" id="statPts" style="margin-top:6px;font-size:15px"></div></div>
+    <div class="card rankhero">
+      <div class="ricon" id="statIcon"></div>
+      <div class="label">Your rank</div>
+      <h1 class="big" id="statRank"></h1>
+      <div class="muted" id="statRankNo"></div>
+      <div class="mtrack rtrack"><div class="mfill" id="statRankFill"></div></div>
+      <div class="muted" id="statPts"></div>
+    </div>
     <div class="statgrid" id="statGrid"></div>
-    <div class="card"><div class="label">Gold seals</div><div class="muted" id="statSeals" style="margin-top:6px;font-size:15px"></div></div>
+    <div class="card" id="statSpreadBox"><div class="label">How your days went</div><div id="statSpread" class="spread"></div></div>
+    <div class="card" id="statRecentBox"><div class="label">Last 10 scores</div><div id="statRecent" class="recent"></div></div>
+    <div class="card sealcard"><b id="statSealN"></b><span class="muted" id="statSeals"></span></div>
     <div class="foot"><button type="button" class="btn2" id="statsBack">Back</button></div>
   </section>
 
@@ -1744,7 +1775,7 @@ async function showFinal(fresh) {
   const before = career.points;
   if (ARCH) { const a = store.get("yc-arch", {}); if (!a[ARCH] || a[ARCH].pts < S.total) { a[ARCH] = { pts: S.total, matched: S.matched }; store.set("yc-arch", a); } }
   else if (!hist[today]) {
-    hist[today] = { case: C.id, matched: S.matched, beat: P.stake > HIST_STAKE, pts: S.total, prev: prev };
+    hist[today] = { case: C.id, matched: S.matched, beat: P.stake > HIST_STAKE, pts: S.total, base: S.base, prev: prev };
     store.set("yc-history", hist);
     career.points += S.total;
     if (S.matched === 5) career.seals[C.id] = true;
@@ -1922,20 +1953,56 @@ async function restoreKey(e) {
 }
 
 // ===== STATS =====
+function baseOf(h) { return h.base != null ? h.base : Math.round((h.pts || 0) / (1 + Math.min(h.prev || 0, 10) * 0.1)); }
 function showStats() {
   const hist = savedHistory(), days = Object.keys(hist).sort(), career = store.get("yc-career", { points: 0, seals: {} });
-  const pts = days.map((k) => hist[k].pts || 0), perfect = days.filter((k) => hist[k].matched === 5).length;
+  const n = days.length, bases = days.map((k) => baseOf(hist[k]));
   let best = 0, run = 0, prevDate = null;
-  days.forEach((k) => { const d = new Date(k + "T00:00:00"); run = prevDate && (d - prevDate) / 86400000 === 1 ? run + 1 : 1; best = Math.max(best, run); prevDate = d; });
+  days.forEach((k) => { const d = new Date(k + "T00:00:00"); run = prevDate && Math.round((d - prevDate) / 86400000) === 1 ? run + 1 : 1; best = Math.max(best, run); prevDate = d; });
   const cur = streakBefore(hist) + (hist[today] ? 1 : 0);
-  const ri = rankFor(career.points);
+  // Rank hero
+  const ri = rankFor(career.points), nx = RANKS[ri + 1];
+  $("statIcon").textContent = RANKS[ri][2] || "";
   $("statRank").textContent = RANKS[ri][1];
-  $("statPts").textContent = career.points.toLocaleString() + " career points" + (RANKS[ri + 1] ? ", " + (RANKS[ri + 1][0] - career.points).toLocaleString() + " to " + RANKS[ri + 1][1] : "");
+  $("statRankNo").textContent = "Rank " + (ri + 1) + " of " + RANKS.length;
+  const lo = RANKS[ri][0], p = nx ? (career.points - lo) / (nx[0] - lo) : 1;
+  $("statRankFill").style.width = Math.max(2, Math.round(p * 100)) + "%";
+  $("statPts").textContent = career.points.toLocaleString() + " career points" + (nx ? " · " + (nx[0] - career.points).toLocaleString() + " to " + nx[1] + " " + (nx[2] || "") : " · " + W.top);
+  // Number grid
+  const avg = n ? Math.round(bases.reduce((a, b) => a + b, 0) / n) : 0;
+  const bi = n ? bases.indexOf(Math.max.apply(null, bases)) : -1;
+  const bestCase = bi >= 0 ? (CASES.find((cs) => cs.id === hist[days[bi]].case) || {}).codename : "";
+  const calls = days.reduce((s, k) => s + (hist[k].matched || 0), 0);
+  const beat = days.filter((k) => hist[k].beat).length;
   const g = $("statGrid"); g.textContent = "";
-  [["Played", days.length], ["Streak", cur], ["Best streak", best], ["Best score", pts.length ? Math.max.apply(null, pts) : 0], ["Average", pts.length ? Math.round(pts.reduce((a, b) => a + b, 0) / pts.length) : 0], ["Perfect 5/5", perfect]]
-    .forEach(([l, v]) => { const c = el("div"); c.appendChild(el("b", null, String(v))); c.appendChild(el("span", null, l)); g.appendChild(c); });
+  const cell = (label, val, sub, colour) => { const c = el("div"); const b = el("b", null, String(val)); if (colour) b.style.color = colour; c.appendChild(b); c.appendChild(el("span", null, label)); if (sub) c.appendChild(el("small", null, sub)); g.appendChild(c); };
+  cell("Average score", n ? avg.toLocaleString() : "–", n ? "out of " + MAX_BASE.toLocaleString() : "", n ? scoreColour(avg / MAX_BASE) : "");
+  cell("Top score", n ? bases[bi].toLocaleString() : "–", bestCase || "", n ? scoreColour(bases[bi] / MAX_BASE) : "");
+  cell("Played", n);
+  cell("Calls matched", n ? Math.round(100 * calls / (n * 5)) + "%" : "–", n ? calls + " of " + n * 5 : "");
+  cell("Streak", cur, "best " + best);
+  cell(W.shareBeat.replace("the real ", "the "), beat);
+  // Grade spread, latest game highlighted
+  const sp = $("statSpread"); sp.textContent = "";
+  const last = n ? GRADES.find((x) => Math.min(1, bases[n - 1] / MAX_BASE) >= x[0]) : null;
+  const counts = GRADES.map((gr, i) => bases.filter((b) => { const q = Math.min(1, b / MAX_BASE); return q >= gr[0] && (i === 0 || q < GRADES[i - 1][0]); }).length);
+  const mx = Math.max(1, Math.max.apply(null, counts));
+  GRADES.forEach((gr, i) => {
+    const mid = i === 0 ? 0.92 : (gr[0] + GRADES[i - 1][0]) / 2;
+    const row = el("div", "srow" + (gr === last ? " now" : ""));
+    row.appendChild(el("span", "sname", gr[1]));
+    const tr = el("div", "strack"), f = el("div", "sfill"); f.style.width = (counts[i] ? Math.max(8, 100 * counts[i] / mx) : 0) + "%"; f.style.background = scoreColour(mid); tr.appendChild(f); row.appendChild(tr);
+    row.appendChild(el("b", "scount", String(counts[i])));
+    sp.appendChild(row);
+  });
+  $("statSpreadBox").hidden = !n;
+  // Last 10 games
+  const rc = $("statRecent"); rc.textContent = "";
+  days.slice(-10).forEach((k) => { const b = baseOf(hist[k]), q = Math.min(1, b / MAX_BASE); const col = el("div", "rbar"); const f = el("i"); f.style.height = Math.max(6, Math.round(q * 100)) + "%"; f.style.background = scoreColour(q); col.title = k + ": " + b; col.appendChild(f); col.appendChild(el("span", null, k.slice(8))); rc.appendChild(col); });
+  $("statRecentBox").hidden = n < 2;
   const gold = CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).filter((cs) => career.seals[cs.id]).length;
-  $("statSeals").textContent = "★ " + gold + (gold === 1 ? " gold seal. " : " gold seals. ") + W.sealHow;
+  $("statSealN").textContent = "★ " + gold;
+  $("statSeals").textContent = (gold === 1 ? "gold seal. " : "gold seals. ") + W.sealHow;
   show("statsPanel");
 }
 let backTo = null;
