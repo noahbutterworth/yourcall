@@ -953,6 +953,16 @@
   .board.connected .bstrip:first-of-type i { color:#2E7A3E; }
 
   .bstrip b, .bstrip i { white-space:nowrap; }
+
+  /* round, smooth console button */
+  .ctlbtn { position:relative; border-radius:50% !important; outline:none !important; box-shadow:none !important; background:none !important; -webkit-tap-highlight-color:rgba(0,0,0,0) !important; -webkit-user-select:none; user-select:none; }
+  .ctlbtn:focus, .ctlbtn:focus-visible, .ctlbtn:active { outline:none !important; box-shadow:none !important; background:none !important; transform:none !important; }
+  .ctlbtn::before { content:""; position:absolute; left:50%; top:50%; width:150%; height:150%; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle, rgba(255,190,90,.55) 0%, rgba(255,150,60,.22) 38%, rgba(255,150,60,0) 68%); animation:ctlhalo 1.6s ease-in-out infinite; pointer-events:none; z-index:0; }
+  .ctlbtn .ctlimg { position:relative; z-index:1; animation:none !important; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)) !important; transition:transform .12s ease; }
+  .ctlbtn.on::before { animation:none; background:radial-gradient(circle, rgba(110,230,130,.6) 0%, rgba(90,210,110,.22) 40%, rgba(90,210,110,0) 70%); }
+  .ctlbtn.on .ctlimg { filter:drop-shadow(0 4px 6px rgba(0,0,0,.5)) !important; }
+  @keyframes ctlhalo { 0%,100% { opacity:.45; transform:translate(-50%,-50%) scale(.9); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.05); } }
+  .ctlbtn:focus-visible::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid rgba(255,220,150,.8); }
 </style>
 </head>
 <body class="heist">
@@ -2538,7 +2548,7 @@ $("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL && $("conse
 $("keyForm").addEventListener("submit", restoreKey);
 $("toArchive").addEventListener("click", () => { Sound.click(); if (ARCH) location.href = location.pathname; else showArchive(); });
 $("answer").addEventListener("click", answer);
-const MOCK = (new URLSearchParams(location.search).get("mock") || "").toLowerCase();
+const MOCK = (new URLSearchParams(location.search).get("mock") || "button").toLowerCase();
 if (MOCK === "switch" || MOCK === "button") {
   document.body.classList.add("mock-" + MOCK);
   $("connectBtn").hidden = true; $("consoleCtl").hidden = false;
