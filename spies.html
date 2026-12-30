@@ -975,6 +975,17 @@
   body.heist { background-color:#09070B !important; background-image: radial-gradient(90% 55% at 50% -8%, rgba(255,120,170,.08), transparent 70%), radial-gradient(150% 110% at 50% 45%, transparent 50%, rgba(0,0,0,.68) 100%) !important; }
   body.heist #map { opacity:.09; }
   body.heist #atmo { opacity:.72; }
+
+  /* How to play: numbered steps */
+  #howtoFlow { font-family:var(--sf); font-size:18px; line-height:1.4; margin:4px 0 14px; color:#2A1A10; }
+  .htsteps { list-style:none; margin:0 0 14px; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .htsteps li { display:flex; gap:12px; align-items:flex-start; }
+  .htn { flex:0 0 28px; height:28px; border-radius:50%; background:#A8331F; color:#FFF3DC; font-family:var(--hd); font-size:18px; display:flex; align-items:center; justify-content:center; margin-top:1px; box-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .htsteps b { display:block; font-family:var(--ui); font-weight:700; font-size:16px; color:#2A1A10; margin-bottom:2px; }
+  .htsteps li span:not(.htn) { font-family:var(--sf); font-size:15px; line-height:1.4; color:#3A2A1C; }
+  .htsub { font-family:var(--ui); font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:#8E2414; margin:6px 0 2px; }
+  .htnote { font-family:var(--sf); font-size:14px; line-height:1.45; color:#3A2A1C; margin:8px 0 12px; }
+  body.heist .htn { background:#9C2F5A; } body.spies .htn { background:#2E5F86; }
 </style>
 </head>
 <body class="spies">
@@ -1633,6 +1644,7 @@ function updatePill() {
 function showConnect() {
   $("connectSub").textContent = "Case file No. " + String(number).padStart(3, "0");
   show("connect");
+  if (!store.get("yc-howto")) setTimeout(() => { if (!$("connect").hidden && $("howto").hidden) showHowTo(); }, 700);
 }
 function connect() { Sound.unlock(); Sound.click(); showRing(); }
 function ringBeat() {
@@ -2165,7 +2177,7 @@ function showBonus() {
   $("bonusText").textContent = C.bonus.pre + " ▒▒▒▒▒" + C.bonus.post;
   drawSlots(b.done ? (b.solved ? "won" : "lost") : "");
   $("bonusForm").hidden = b.done; $("bonusSkip").hidden = b.done; $("bonusDone").hidden = !b.done;
-  $("bonusNote").textContent = b.tries || b.done ? bonusNoteText() : "Type your best guess. 3 tries, and every miss clears a bit more static. Get part of the name and you still score.";
+  $("bonusNote").textContent = b.tries || b.done ? bonusNoteText() : "Type your best guess. 3 tries, and every miss clears a bit more static.";
   show("bonus");
   if (!b.done) {
     if (!b.tries) { Sound.ringOnce(); buzz([90, 60, 90]); }
@@ -2525,13 +2537,30 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display
 $("snd").classList.toggle("off", !Sound.isOn());
 // How to play: pops up the first time someone opens this game, and any time they press "?"
 function showHowTo() {
-  const memo = document.querySelector("#intro .memo");
-  $("howtoFlow").textContent = HEIST ? "Answer the phone, open the job file, make five calls, then name the job."
-    : SPY ? "Answer the phone, open the file, make five calls, then name the operation."
-    : "Answer the phone, open the case file, make five calls, then name the event.";
+  // A step-by-step guide, written for someone who has never seen the game.
+  const T = HEIST ? { who: "a real heist", them: "the real crew", thing: "job", line: "the crew", hl: "the crew" }
+    : SPY ? { who: "a real spy operation", them: "the real spies", thing: "operation", line: "your handler", hl: "the spies" }
+    : { who: "a real moment from history", them: "the real people", thing: "event", line: "history", hl: "history" };
+  $("howtoFlow").textContent = "Every day, " + T.who + " phones you. Your job: guess what " + T.them + " actually did.";
+  const steps = [
+    ["Answer the call", "Press the red button on the switchboard, then answer the phone."],
+    ["Read the file", "Tap the wax seal. You get the situation, but not who or when."],
+    ["Make five calls", "Each call is a real decision with three options and 20 seconds on the clock. Pick what you think " + T.them + " really did. After each one you'll see what actually happened."],
+    ["Name the " + T.thing, "Now you know the story, pick which real " + T.thing + " it was from four options."],
+    ["Bonus: the crossed line", "Guess the hidden name in an intercepted message. Three tries, and each miss clears a little more static."],
+  ];
   const body = $("howtoBody"); body.textContent = "";
-  if (memo) memo.querySelectorAll(":scope > p:not(.sig), :scope > .tally").forEach((n) => body.appendChild(n.cloneNode(true)));
-  $("howto").hidden = false; $("howtoOk").focus();
+  const ol = document.createElement("ol"); ol.className = "htsteps";
+  steps.forEach(([h, t], i) => { const li = document.createElement("li"); li.innerHTML = '<span class="htn">' + (i + 1) + '</span><div><b></b><span></span></div>'; li.querySelector("b").textContent = h; li.querySelector("div span").textContent = t; ol.appendChild(li); });
+  body.appendChild(ol);
+  const sh = document.createElement("div"); sh.className = "htsub"; sh.textContent = "Scoring"; body.appendChild(sh);
+  const memo = document.querySelector("#intro .memo .tally"); if (memo) body.appendChild(memo.cloneNode(true));
+  const p = document.createElement("p"); p.className = "htnote";
+  p.textContent = "Some calls, " + T.hl + " got it wrong. Spot the better option and you beat " + (HEIST ? "the crew" : SPY ? "the spies" : "history") + " on that call for 50 points. Run out of time and the call picks for you. A new case comes in every day.";
+  body.appendChild(p);
+  $("howtoOk").textContent = "Got it, let's play";
+  $("howto").hidden = false; $("howtoOk").focus({ preventScroll: true });
+  const card = document.querySelector("#howto .howtocard"); if (card) card.scrollTop = 0;
 }
 function hideHowTo() { $("howto").hidden = true; store.set("yc-howto", 1); }
 $("howtoHome").addEventListener("click", (e) => { e.stopPropagation(); Sound.click(); showHowTo(); });
