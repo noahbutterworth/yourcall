@@ -20,15 +20,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  @font-face { font-family:'Alfa Slab One'; font-weight:400; font-display:swap; src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family:'League Gothic'; font-weight:400; font-display:swap; src:url(fonts/league-gothic-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Libre Caslon Text'; font-weight:400; font-display:swap; src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Libre Caslon Text'; font-style:italic; font-weight:400; font-display:swap; src:url(fonts/libre-caslon-text-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family:'Libre Caslon Text'; font-weight:700; font-display:swap; src:url(fonts/libre-caslon-text-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family:'UnifrakturMaguntia'; font-weight:400; font-display:swap; src:url(fonts/unifrakturmaguntia-latin-400-normal.woff2) format('woff2'); }
   @font-face { font-family:'Libre Franklin'; font-weight:400; font-display:swap; src:url(fonts/libre-franklin-latin-400-normal.woff2) format('woff2'); }
   @font-face { font-family:'Libre Franklin'; font-weight:500; font-display:swap; src:url(fonts/libre-franklin-latin-500-normal.woff2) format('woff2'); }
   @font-face { font-family:'Libre Franklin'; font-weight:600; font-display:swap; src:url(fonts/libre-franklin-latin-600-normal.woff2) format('woff2'); }
   @font-face { font-family:'Libre Franklin'; font-weight:700; font-display:swap; src:url(fonts/libre-franklin-latin-700-normal.woff2) format('woff2'); }
-  @font-face { font-family:'Courier Prime'; font-weight:400; font-display:swap; src:url(fonts/courier-prime-latin-400-normal.woff2) format('woff2'); }
-  @font-face { font-family:'Courier Prime'; font-weight:700; font-display:swap; src:url(fonts/courier-prime-latin-700-normal.woff2) format('woff2'); }
-  @font-face { font-family:'Share Tech Mono'; font-weight:400; font-display:swap; src:url(fonts/share-tech-mono-latin-400-normal.woff2) format('woff2'); }
-  @font-face { font-family:'Special Elite'; font-weight:400; font-display:swap; src:url(fonts/special-elite-latin-400-normal.woff2) format('woff2'); }
 
   /* Stats page */
   .rankhero { text-align:center; padding:18px 16px 16px; }
@@ -41,27 +41,27 @@
   .statgrid span { display:block; }
   .spread { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
   .srow { display:grid; grid-template-columns:110px 1fr 26px; align-items:center; gap:8px; font-size:13px; padding:2px 4px; border-radius:4px; }
-  .srow .sname { color:var(--muted); } .srow .scount { font-family:'Share Tech Mono', monospace; font-weight:400; text-align:right; }
+  .srow .sname { color:var(--muted); } .srow .scount { font-family:'League Gothic', sans-serif; font-weight:400; text-align:right; }
   .srow .strack { height:12px; background:rgba(0,0,0,.3); border-radius:3px; overflow:hidden; }
   .srow .sfill { height:100%; border-radius:3px; }
-  .srow.now { background:rgba(255,255,255,.05); } .srow.now .sname { color:var(--amber); font-weight:700; } .srow.now .sname::after { content:" · latest"; font-weight:400; font-size:11px; color:var(--muted); }
+  .srow.now { background:rgba(255,255,255,.05); } .srow.now .sname { color:var(--amber); font-weight:700; } .srow.now .sname::after { content:" (latest)"; font-weight:400; font-size:11px; color:var(--muted); }
   .recent { display:flex; align-items:flex-end; gap:6px; height:90px; margin-top:12px; }
   .rbar { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px; }
   .rbar i { width:100%; max-width:26px; border-radius:3px 3px 0 0; display:block; }
-  .rbar span { font-family:'Share Tech Mono', monospace; font-size:10px; color:var(--muted); }
+  .rbar span { font-family:'League Gothic', sans-serif; font-size:10px; color:var(--muted); }
   .sealcard { display:flex; align-items:center; gap:12px; }
-  .sealcard b { font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); white-space:nowrap; }
+  .sealcard b { font-family:'League Gothic', sans-serif; font-weight:400; font-size:26px; color:var(--amber); white-space:nowrap; }
 
   /* Today's curve on the score card */
   .curvewait { font-size:13px; margin:10px 0 12px; }
   .curve { margin:12px 0 14px; }
   .curvehead { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
-  .curvehead b { font-family:'Alfa Slab One', Georgia, serif; font-weight:400; font-size:26px; line-height:1; }
+  .curvehead b { font-family:'League Gothic', Georgia, serif; font-weight:400; font-size:26px; line-height:1; }
   .curvebox { position:relative; margin-top:16px; }
   .curvebox svg { display:block; width:100%; height:84px; }
-  .youtag { position:absolute; top:-14px; transform:translateX(-50%); font-family:'Courier Prime', monospace; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#F4E3C1; white-space:nowrap; }
+  .youtag { position:absolute; top:-14px; transform:translateX(-50%); font-family:'Libre Franklin', sans-serif; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#F4E3C1; white-space:nowrap; }
   .youdot { position:absolute; width:11px; height:11px; border-radius:50%; background:#F4E3C1; border:2px solid #1a0f0b; transform:translate(-50%,-50%); box-shadow:0 0 8px rgba(244,227,193,.6); }
-  .curveaxis { display:flex; justify-content:space-between; font-family:'Share Tech Mono', monospace; font-size:10px; color:var(--muted); margin-top:3px; }
+  .curveaxis { display:flex; justify-content:space-between; font-family:'League Gothic', sans-serif; font-size:10px; color:var(--muted); margin-top:3px; }
 
 </style>
 <style>
@@ -75,26 +75,26 @@
   .wrap { max-width:430px; margin:0 auto; min-height:100vh; padding:22px 18px 28px; display:flex; flex-direction:column; gap:18px; }
   .sec { display:flex; flex-direction:column; flex:1; gap:16px; }
   .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .brand { display:flex; align-items:center; gap:9px; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:20px; }
+  .brand { display:flex; align-items:center; gap:9px; font-family:'League Gothic', Georgia, serif; font-weight:700; font-size:20px; }
   .q { width:32px; height:32px; border-radius:16px; background:var(--card); color:var(--amber); display:flex; align-items:center; justify-content:center; box-shadow:0 0 18px rgba(255,178,63,.35); font-size:18px; }
   .pills { display:flex; gap:6px; }
-  .pill { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; background:transparent; }
+  .pill { font-family:'Libre Franklin', sans-serif; font-size:12px; font-weight:600; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:5px 10px; letter-spacing:.5px; background:transparent; }
   button.pill { cursor:pointer; color:var(--muted); border-color:var(--line); }
   .muted { color:var(--muted); font-size:13px; }
   .file { position:relative; background:var(--paper); color:var(--ink); border-radius:6px 6px 14px 14px; padding:22px 20px 20px; box-shadow:0 14px 40px rgba(0,0,0,.45); transform:rotate(-.6deg); margin-top:12px; }
   .file::before { content:""; position:absolute; top:-12px; left:22px; width:190px; height:16px; background:var(--paper); border-radius:6px 6px 0 0; }
-  .file .tab { position:absolute; top:-10px; left:30px; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; color:var(--inkSoft); letter-spacing:1px; }
-  .tag { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--stamp); text-transform:uppercase; }
-  .file h1 { margin:6px 0 12px; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
-  .story { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:15px; line-height:1.6; color:var(--ink); }
+  .file .tab { position:absolute; top:-10px; left:30px; font-family:'Libre Franklin', sans-serif; font-size:11px; font-weight:600; color:var(--inkSoft); letter-spacing:1px; }
+  .tag { font-family:'Libre Franklin', sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--stamp); text-transform:uppercase; }
+  .file h1 { margin:6px 0 12px; font-family:'League Gothic', Georgia, serif; font-weight:700; font-size:27px; line-height:1.12; color:var(--ink); }
+  .story { margin:0; font-family:'Libre Caslon Text', sans-serif; font-size:15px; line-height:1.6; color:var(--ink); }
   .redact { background:var(--ink); color:var(--ink); border-radius:2px; padding:0 4px; user-select:none; }
-  .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:58px; height:58px; border-radius:29px; border:2px solid var(--stamp); color:var(--stamp); font-family:'Courier Prime', monospace; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.85; }
-  .ask { margin:2px 0 0; font-family:'Alfa Slab One', Georgia, serif; font-size:20px; font-weight:700; }
+  .seal { position:absolute; right:14px; bottom:-18px; background:var(--paper); width:58px; height:58px; border-radius:29px; border:2px solid var(--stamp); color:var(--stamp); font-family:'Libre Franklin', sans-serif; font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.1; transform:rotate(12deg); opacity:.85; }
+  .ask { margin:2px 0 0; font-family:'League Gothic', Georgia, serif; font-size:20px; font-weight:700; }
   .rules { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .rule { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--soft); }
-  .rule b { display:block; font-family:'Courier Prime', monospace; font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:3px; }
+  .rule b { display:block; font-family:'Libre Franklin', sans-serif; font-size:11px; color:var(--amber); letter-spacing:1px; margin-bottom:3px; }
   .meter { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
-  .meter .row { display:flex; justify-content:space-between; font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+  .meter .row { display:flex; justify-content:space-between; font-family:'Libre Franklin', sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
   .meter .row span:last-child { color:var(--text); }
   .mtrack { height:8px; border-radius:4px; background:var(--chip); overflow:hidden; }
   .mfill { height:8px; background:var(--green); transition:width .7s ease, background .4s; }
@@ -102,59 +102,59 @@
   .timer { display:flex; align-items:center; gap:10px; }
   .ttrack { flex:1; height:6px; border-radius:3px; background:var(--chip); overflow:hidden; }
   .tfill { height:6px; background:var(--amber); width:100%; transition:width .1s linear; }
-  .tnum { font-family:'Courier Prime', monospace; font-weight:600; font-size:14px; width:34px; text-align:right; color:var(--amber); }
+  .tnum { font-family:'Libre Franklin', sans-serif; font-weight:600; font-size:14px; width:34px; text-align:right; color:var(--amber); }
   .timer.low .tfill { background:var(--red); } .timer.low .tnum { color:var(--red); animation:pulse .5s ease infinite alternate; }
   @keyframes pulse { to { opacity:.4; } }
   .choices { display:flex; flex-direction:column; gap:10px; }
   .choice { display:flex; gap:14px; align-items:center; text-align:left; min-height:74px; padding:12px 16px; border-radius:16px; border:2px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; font:inherit; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
   .choice:hover, .choice:focus-visible { border-color:var(--amber); outline:none; transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,178,63,.15); }
   .choice.slim { min-height:56px; }
-  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .letter { flex:none; width:40px; height:40px; border-radius:20px; background:var(--amber); color:var(--bg); font-family:'League Gothic', Georgia, serif; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
   .ctitle { display:block; font-weight:600; font-size:16px; }
   .csub { display:block; font-size:13px; color:var(--muted); margin-top:3px; line-height:1.4; }
-  .label { font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--amber); text-transform:uppercase; }
-  h1.big { margin:6px 0 0; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:28px; line-height:1.12; }
-  .stamp { display:inline-block; margin-top:12px; font-family:'Courier Prime', monospace; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
+  .label { font-family:'Libre Franklin', sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--amber); text-transform:uppercase; }
+  h1.big { margin:6px 0 0; font-family:'League Gothic', Georgia, serif; font-weight:700; font-size:28px; line-height:1.12; }
+  .stamp { display:inline-block; margin-top:12px; font-family:'Libre Franklin', sans-serif; font-weight:600; font-size:18px; letter-spacing:2px; padding:8px 14px; border:3px solid currentColor; border-radius:8px; transform:rotate(-6deg); animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
   .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); }
   @keyframes stamp { from { transform:rotate(-6deg) scale(2.2); opacity:0; } to { transform:rotate(-6deg) scale(1); opacity:1; } }
   .loss { font-size:15px; line-height:1.5; color:var(--soft); }
-  .loss b { color:var(--red); font-family:'Courier Prime', monospace; }
+  .loss b { color:var(--red); font-family:'Libre Franklin', sans-serif; }
   .loss b.ok { color:var(--green); }
   .bars { display:flex; flex-direction:column; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
   .barrow { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; gap:10px; }
-  .barrow span:last-child { font-family:'Courier Prime', monospace; font-weight:600; }
+  .barrow span:last-child { font-family:'Libre Franklin', sans-serif; font-weight:600; }
   .track { height:10px; border-radius:5px; background:var(--chip); overflow:hidden; }
   .fill { height:10px; border-radius:5px; background:var(--bar); width:0; transition:width .8s ease; }
   .mine .barrow { color:var(--amber); font-weight:600; } .mine .fill { background:var(--amber); }
-  .hist { font-family:'Courier Prime', monospace; font-size:10px; letter-spacing:1px; color:var(--green); margin-left:6px; }
+  .hist { font-family:'Libre Franklin', sans-serif; font-size:10px; letter-spacing:1px; color:var(--green); margin-left:6px; }
   .truth { position:relative; background:var(--paper); color:var(--ink); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.35); transform:rotate(.4deg); }
   .truth .tag { margin-bottom:8px; }
-  .truth p { margin:0; font-family:'Special Elite', 'Courier New', monospace; font-size:14.5px; line-height:1.6; color:var(--ink); }
-  .truth h2 { margin:0 0 8px; font-family:'Alfa Slab One', Georgia, serif; font-size:21px; color:var(--ink); }
+  .truth p { margin:0; font-family:'Libre Caslon Text', sans-serif; font-size:14.5px; line-height:1.6; color:var(--ink); }
+  .truth h2 { margin:0 0 8px; font-family:'League Gothic', Georgia, serif; font-size:21px; color:var(--ink); }
   .clues { display:flex; flex-direction:column; gap:8px; }
-  .clue { background:var(--chip); border-left:3px solid var(--amber); border-radius:8px; padding:10px 12px; font-family:'Special Elite', monospace; font-size:14px; color:var(--soft); }
+  .clue { background:var(--chip); border-left:3px solid var(--amber); border-radius:8px; padding:10px 12px; font-family:'Libre Caslon Text', sans-serif; font-size:14px; color:var(--soft); }
   .dots { display:flex; gap:6px; }
   .dot { flex:1; height:6px; border-radius:3px; background:var(--line); }
   .dot.hit { background:var(--amber); } .dot.miss { background:var(--bar); } .dot.now { background:var(--text); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
-  .pts { font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
+  .pts { font-family:'League Gothic', Georgia, serif; font-weight:700; font-size:56px; line-height:1; color:var(--amber); }
   .stats { display:flex; flex-direction:column; gap:9px; }
   .stat { display:flex; justify-content:space-between; font-size:14px; color:var(--soft); gap:10px; }
-  .stat span:last-child { font-family:'Courier Prime', monospace; font-weight:600; color:var(--text); white-space:nowrap; }
+  .stat span:last-child { font-family:'Libre Franklin', sans-serif; font-weight:600; color:var(--text); white-space:nowrap; }
   .stat.total { border-top:1px solid var(--line); padding-top:10px; font-weight:600; color:var(--text); }
   .stat.total span:last-child { color:var(--amber); }
   .rare { text-align:center; padding:18px 16px; border:2px dashed rgba(255,178,63,.45); border-radius:16px; }
-  .rare .n { font-family:'Alfa Slab One', Georgia, serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
+  .rare .n { font-family:'League Gothic', Georgia, serif; font-size:34px; font-weight:700; color:var(--amber); margin:4px 0; }
   .grid5 { display:flex; gap:8px; }
-  .sq { flex:1; height:40px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime', monospace; font-weight:600; color:var(--bg); }
+  .sq { flex:1; height:40px; border-radius:10px; background:var(--bar); display:flex; align-items:center; justify-content:center; font-family:'Libre Franklin', sans-serif; font-weight:600; color:var(--bg); }
   .sq.hit { background:var(--amber); }
   .recap { display:flex; flex-direction:column; gap:9px; }
   .recap div { font-size:14px; line-height:1.45; color:var(--soft); }
   .recap b { color:var(--text); }
   .rankrow { display:flex; justify-content:space-between; align-items:baseline; }
-  .rankname { font-family:'Alfa Slab One', Georgia, serif; font-size:24px; font-weight:700; }
+  .rankname { font-family:'League Gothic', Georgia, serif; font-size:24px; font-weight:700; }
   .seals { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
-  .s2 { width:48px; height:48px; border-radius:24px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-family:'Courier Prime', monospace; font-size:12px; font-weight:600; color:var(--muted); }
+  .s2 { width:48px; height:48px; border-radius:24px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-family:'Libre Franklin', sans-serif; font-size:12px; font-weight:600; color:var(--muted); }
   .s2.played { border-style:solid; border-color:var(--bar); color:var(--soft); }
   .s2.gold { border:2px solid var(--amber); background:radial-gradient(circle, rgba(255,178,63,.35), rgba(255,178,63,.08)); color:var(--amber); font-size:20px; box-shadow:0 0 16px rgba(255,178,63,.3); }
   .week { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; }
@@ -186,16 +186,16 @@
   .bell.hop { animation:hop .5s cubic-bezier(.3,1.6,.5,1); }
   @keyframes hop { 40% { transform:translateY(-10px) rotate(-4deg); } }
   .ringsec { align-items:center; text-align:center; justify-content:center; gap:14px; }
-  .incoming { font-family:'Courier Prime', monospace; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
+  .incoming { font-family:'Libre Franklin', sans-serif; font-weight:600; font-size:13px; letter-spacing:3px; color:var(--amber); animation:pulse .7s ease infinite alternate; }
   .bigbell { width:240px; margin:18px auto 6px; filter:drop-shadow(0 20px 40px rgba(216,52,44,.25)); }
-  .caller { font-family:'Alfa Slab One', Georgia, serif; font-size:26px; font-weight:700; }
-  .tagline { font-family:'Special Elite', monospace; color:var(--soft); font-size:15px; }
+  .caller { font-family:'League Gothic', Georgia, serif; font-size:26px; font-weight:700; }
+  .tagline { font-family:'Libre Caslon Text', sans-serif; color:var(--soft); font-size:15px; }
   .callbtns { display:flex; gap:14px; width:100%; margin-top:18px; }
   .callbtns .btn { flex:2; }
   .decline { flex:1; height:56px; border-radius:14px; border:2px solid var(--line); background:transparent; color:var(--muted); font-weight:600; font-size:15px; cursor:pointer; font-family:inherit; }
   .answer { background:var(--green) !important; box-shadow:0 8px 28px rgba(123,211,137,.3) !important; animation:glow 1.2s ease infinite alternate; }
   @keyframes glow { to { box-shadow:0 8px 40px rgba(123,211,137,.6); } }
-  .bubble { position:relative; background:var(--paper); color:var(--ink); border-radius:16px; padding:14px 16px; font-family:'Special Elite', 'Courier New', monospace; font-size:16px; line-height:1.5; min-height:54px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .bubble { position:relative; background:var(--paper); color:var(--ink); border-radius:16px; padding:14px 16px; font-family:'Libre Caslon Text', sans-serif; font-size:16px; line-height:1.5; min-height:54px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
   .bubble.up::before { content:""; position:absolute; top:-10px; left:50%; margin-left:-10px; border:10px solid transparent; border-top:0; border-bottom-color:var(--paper); }
   .say { display:flex; gap:12px; align-items:center; }
   .say .sbell { width:62px; flex:none; }
@@ -206,7 +206,7 @@
   .wrap { position:relative; }
   #ring .skip, #brief .skip { position:absolute; top:74px; right:18px; font-size:13px; color:var(--amber); border:1px solid rgba(255,178,63,.4); border-radius:999px; padding:7px 12px; }
   #brief .foot { margin-top:18px; }
-  .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'Courier Prime', monospace; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
+  .skip { align-self:flex-end; background:none; border:none; color:var(--muted); font-family:'Libre Franklin', sans-serif; font-size:12px; letter-spacing:1px; cursor:pointer; padding:4px 0; }
   .fwrap { position:relative; perspective:1400px; margin-top:12px; }
   .fwrap .file { margin-top:0; }
   .cover { position:absolute; inset:-2px; z-index:3; border:none; border-radius:6px 6px 14px 14px; cursor:pointer; overflow:hidden;
@@ -214,12 +214,12 @@
            transform:rotate(-.6deg); transform-origin:left center; transition:transform 1s cubic-bezier(.65,0,.35,1), opacity .35s ease .75s;
            display:flex; align-items:center; justify-content:center; font:inherit; }
   .cover.open { transform:rotate(-.6deg) rotateY(-125deg); opacity:0; pointer-events:none; }
-  .ctab { position:absolute; top:12px; left:16px; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; letter-spacing:1px; color:#5A4220; }
-  .tape { position:absolute; left:-15%; right:-15%; top:calc(50% - 15px); background:var(--stamp); color:var(--paper); transform:rotate(-7deg); font-family:'Courier Prime', monospace; font-weight:600; font-size:12px; letter-spacing:4px; padding:8px 0; white-space:nowrap; overflow:hidden; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.25); }
-  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'Alfa Slab One', Georgia, serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
+  .ctab { position:absolute; top:12px; left:16px; font-family:'Libre Franklin', sans-serif; font-size:11px; font-weight:600; letter-spacing:1px; color:#5A4220; }
+  .tape { position:absolute; left:-15%; right:-15%; top:calc(50% - 15px); background:var(--stamp); color:var(--paper); transform:rotate(-7deg); font-family:'Libre Franklin', sans-serif; font-weight:600; font-size:12px; letter-spacing:4px; padding:8px 0; white-space:nowrap; overflow:hidden; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+  .wax { position:relative; z-index:1; width:74px; height:74px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D2453A, #7A1410 70%); color:#F6CDBD; font-family:'League Gothic', Georgia, serif; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.4), inset 0 0 0 6px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.06); }
   .wax.crack { animation:crack .45s forwards; }
   @keyframes crack { 30% { transform:scale(1.18) rotate(-10deg); } 100% { transform:scale(.4) rotate(25deg); opacity:0; } }
-  .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'Courier Prime', monospace; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
+  .hint { position:absolute; bottom:14px; left:0; right:0; font-family:'Libre Franklin', sans-serif; font-size:11px; font-weight:600; letter-spacing:2px; color:#5A4220; animation:pulse .8s ease infinite alternate; }
   .ghost { color:transparent; }
   .pop { animation:pop .22s cubic-bezier(.2,.9,.3,1.2); }
   @keyframes pop { from { opacity:0; transform:translateY(5px) scale(.97); } to { opacity:1; transform:none; } }
@@ -241,8 +241,8 @@
   .csub { font-size:14.5px; color:#C9CFDB; }
   .loss { font-size:16px; }
   .label, .incoming, .tag.glow { text-shadow:0 0 12px rgba(255,178,63,.55); }
-  .digital { font-family:'Share Tech Mono', 'Courier Prime', monospace; letter-spacing:1px; }
-  .meter .row span:last-child { font-family:'Share Tech Mono', monospace; font-size:15px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.6); }
+  .digital { font-family:'League Gothic', 'Libre Franklin', sans-serif; letter-spacing:1px; }
+  .meter .row span:last-child { font-family:'League Gothic', sans-serif; font-size:15px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.6); }
   .pts { text-shadow:0 0 24px rgba(255,178,63,.55); }
   .stamp.hit { text-shadow:0 0 14px rgba(255,178,63,.6); box-shadow:0 0 18px rgba(255,178,63,.25), inset 0 0 12px rgba(255,178,63,.15); }
   .stamp.miss { text-shadow:0 0 14px rgba(255,138,122,.6); box-shadow:0 0 18px rgba(255,138,122,.22), inset 0 0 12px rgba(255,138,122,.12); }
@@ -253,9 +253,9 @@
   .callbar { display:flex; align-items:center; gap:12px; background:linear-gradient(180deg, #121A2B, #0F1524); border:1px solid #2B3550; border-radius:16px; padding:8px 14px 8px 8px; box-shadow:0 0 0 1px rgba(123,211,137,.08), 0 10px 30px rgba(0,0,0,.35); }
   .cb-bell { width:54px; flex:none; }
   .cb-mid { flex:1; display:flex; flex-direction:column; gap:7px; }
-  .cb-line { font-family:'Share Tech Mono', monospace; font-size:14px; color:var(--green); letter-spacing:1.5px; text-shadow:0 0 10px rgba(123,211,137,.6); }
+  .cb-line { font-family:'League Gothic', sans-serif; font-size:14px; color:var(--green); letter-spacing:1.5px; text-shadow:0 0 10px rgba(123,211,137,.6); }
   .live { display:inline-block; animation:pulse .7s ease infinite alternate; }
-  .callbar .tnum { width:auto; min-width:64px; font-family:'Share Tech Mono', monospace; font-size:30px; color:var(--amber); text-shadow:0 0 14px rgba(255,178,63,.7); }
+  .callbar .tnum { width:auto; min-width:64px; font-family:'League Gothic', sans-serif; font-size:30px; color:var(--amber); text-shadow:0 0 14px rgba(255,178,63,.7); }
   .callbar.low { border-color:rgba(255,138,122,.6); box-shadow:0 0 22px rgba(255,138,122,.25); }
   .callbar.low .tnum { color:var(--red); text-shadow:0 0 16px rgba(255,138,122,.8); animation:pulse .5s ease infinite alternate; }
   .callbar.low .cb-line { color:var(--red); text-shadow:0 0 10px rgba(255,138,122,.6); }
@@ -263,8 +263,8 @@
   /* incoming line between decisions */
   #line { align-items:center; justify-content:center; text-align:center; gap:10px; cursor:pointer; }
   .linebell { width:190px; margin:8px auto; filter:drop-shadow(0 18px 40px rgba(216,52,44,.3)); }
-  .lineno { font-family:'Share Tech Mono', monospace; font-size:44px; color:var(--amber); text-shadow:0 0 22px rgba(255,178,63,.7); }
-  .linewhen { font-family:'Alfa Slab One', Georgia, serif; font-size:20px; font-weight:700; }
+  .lineno { font-family:'League Gothic', sans-serif; font-size:44px; color:var(--amber); text-shadow:0 0 22px rgba(255,178,63,.7); }
+  .linewhen { font-family:'League Gothic', Georgia, serif; font-size:20px; font-weight:700; }
   /* Bellamy movement */
   .bell.idle:not(.ringing):not(.talk):not(.hop):not(.pop):not(.panic) { animation:idle 2.8s ease-in-out infinite; }
   @keyframes idle { 0%, 100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-4px) rotate(-1.6deg); } }
@@ -274,9 +274,9 @@
   @keyframes panic { from { transform:rotate(-5deg) translateY(-1px); } to { transform:rotate(5deg) translateY(1px); } }
   /* Crossed Line bonus */
   .radio { background:radial-gradient(ellipse at 50% 0%, rgba(123,211,137,.1), transparent 70%), #0E1422; border:1px solid #2B3550; border-radius:16px; padding:16px; }
-  .intercept { margin:10px 0 14px; font-family:'Share Tech Mono', monospace; font-size:17px; line-height:1.55; color:#CFF5D6; text-shadow:0 0 8px rgba(123,211,137,.45); }
+  .intercept { margin:10px 0 14px; font-family:'League Gothic', sans-serif; font-size:17px; line-height:1.55; color:#CFF5D6; text-shadow:0 0 8px rgba(123,211,137,.45); }
   .slots { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
-  .slot { width:min(27px, 7vw); height:38px; border-radius:7px; border:1.5px solid #34405E; background:#0A0F1A; display:flex; align-items:center; justify-content:center; font-family:'Share Tech Mono', monospace; font-size:20px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.8); }
+  .slot { width:min(27px, 7vw); height:38px; border-radius:7px; border:1.5px solid #34405E; background:#0A0F1A; display:flex; align-items:center; justify-content:center; font-family:'League Gothic', sans-serif; font-size:20px; color:var(--green); text-shadow:0 0 10px rgba(123,211,137,.8); }
   .slot.static { color:transparent; text-shadow:none; background:repeating-linear-gradient(90deg, #1A2236 0 2px, #0A0F1A 2px 4px); animation:fuzz .25s steps(2) infinite; }
   @keyframes fuzz { 50% { background-position:2px 0; opacity:.8; } }
   .slot.gap { border:none; background:none; width:10px; }
@@ -284,7 +284,7 @@
   .slot.lost { color:var(--red); border-color:rgba(255,138,122,.6); text-shadow:0 0 10px rgba(255,138,122,.8); }
   @keyframes flip { from { transform:rotateX(90deg); } to { transform:none; } }
   .bonusform { display:flex; gap:10px; }
-  .bonusform input { flex:1; min-width:0; height:56px; border-radius:14px; border:2px solid #34405E; background:#0A0F1A; color:var(--text); font-family:'Share Tech Mono', monospace; font-size:20px; padding:0 14px; outline:none; letter-spacing:1px; }
+  .bonusform input { flex:1; min-width:0; height:56px; border-radius:14px; border:2px solid #34405E; background:#0A0F1A; color:var(--text); font-family:'League Gothic', sans-serif; font-size:20px; padding:0 14px; outline:none; letter-spacing:1px; }
   .bonusform input:focus { border-color:var(--green); box-shadow:0 0 16px rgba(123,211,137,.3); }
   .bonusform .btn { width:auto; padding:0 20px; }
   .tries { display:flex; gap:6px; justify-content:center; }
@@ -292,7 +292,7 @@
   .try.used { background:var(--line); box-shadow:none; }
   .shake { animation:shakeX .35s ease; }
   .guesses { display:flex; flex-direction:column; gap:6px; }
-  .guess { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; background:#0E1422; border:1px solid #2B3550; font-family:'Share Tech Mono', monospace; font-size:16px; animation:pop .3s ease; }
+  .guess { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; background:#0E1422; border:1px solid #2B3550; font-family:'League Gothic', sans-serif; font-size:16px; animation:pop .3s ease; }
   .guess span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .guess b { font-weight:400; letter-spacing:1px; font-size:14px; }
   .guess.wrong { color:var(--red); border-color:rgba(255,138,122,.45); } .guess.wrong b { text-shadow:0 0 10px rgba(255,138,122,.7); }
@@ -304,36 +304,36 @@
   .pill.icon { display:flex; align-items:center; padding:5px 8px; }
   .pill.icon.off .waves { opacity:.15; }
   .daypill { margin-left:8px; vertical-align:middle; font-size:10px; padding:3px 7px; border:1px solid rgba(255,178,63,.4); }
-  .brand { font-family:'Alfa Slab One', Georgia, serif; font-weight:900; letter-spacing:-.2px; text-transform:uppercase; font-size:17px; white-space:nowrap; }
+  .brand { font-family:'League Gothic', Georgia, serif; font-weight:900; letter-spacing:-.2px; text-transform:uppercase; font-size:17px; white-space:nowrap; }
   .pills { gap:5px; }
   .pills .pill { font-size:11px; padding:5px 8px; }
   .daypill { display:none; }
-  h1.big, .file h1, .caller, .ask { font-family:'Alfa Slab One', Georgia, serif; font-weight:800; letter-spacing:-.3px; }
+  h1.big, .file h1, .caller, .ask { font-family:'League Gothic', Georgia, serif; font-weight:800; letter-spacing:-.3px; }
   .briefing { margin:0; padding:0; list-style:none; counter-reset:b; display:flex; flex-direction:column; border-top:1px solid var(--line); }
   .briefing li { counter-increment:b; display:flex; gap:12px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:15px; color:var(--soft); line-height:1.45; }
-  .briefing li::before { content:"0" counter(b); font-family:'Share Tech Mono', monospace; color:var(--amber); font-size:15px; padding-top:1px; }
+  .briefing li::before { content:"0" counter(b); font-family:'League Gothic', sans-serif; color:var(--amber); font-size:15px; padding-top:1px; }
   .briefing b { color:var(--text); }
-  .nextcall { text-align:center; font-family:'Share Tech Mono', monospace; font-size:15px; color:var(--muted); letter-spacing:1px; }
+  .nextcall { text-align:center; font-family:'League Gothic', sans-serif; font-size:15px; color:var(--muted); letter-spacing:1px; }
   .nextcall b { color:var(--amber); font-weight:400; font-size:18px; }
   .small { font-size:13px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
   .archlist { display:flex; flex-direction:column; border-top:1px solid var(--line); }
   .arow { display:flex; align-items:center; gap:12px; padding:13px 4px; border:none; border-bottom:1px solid var(--line); background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; width:100%; }
   .arow:hover, .arow:focus-visible { background:rgba(255,178,63,.06); outline:none; }
-  .arow .no { font-family:'Share Tech Mono', monospace; color:var(--amber); width:46px; flex:none; }
+  .arow .no { font-family:'League Gothic', sans-serif; color:var(--amber); width:46px; flex:none; }
   .arow .nm { flex:1; font-weight:600; }
-  .arow .rt { font-family:'Share Tech Mono', monospace; font-size:13px; color:var(--muted); }
-  .arow .lock { font-family:'Courier Prime', monospace; font-size:11px; letter-spacing:1px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
+  .arow .rt { font-family:'League Gothic', sans-serif; font-size:13px; color:var(--muted); }
+  .arow .lock { font-family:'Libre Franklin', sans-serif; font-size:11px; letter-spacing:1px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
   .pass { border-color:rgba(255,178,63,.45); background:linear-gradient(180deg, #19202F, #121827); }
   .passprice { display:flex; align-items:baseline; gap:10px; margin:6px 0 10px; }
-  .passprice span:first-child { font-family:'Alfa Slab One', Georgia, serif; font-weight:900; font-size:40px; color:var(--amber); }
+  .passprice span:first-child { font-family:'League Gothic', Georgia, serif; font-weight:900; font-size:40px; color:var(--amber); }
   .perks { margin:0 0 14px; padding-left:18px; color:var(--soft); font-size:15px; line-height:1.6; }
   .statgrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
   .statgrid div { background:var(--card); padding:14px 10px; text-align:center; }
-  .statgrid b { display:block; font-family:'Share Tech Mono', monospace; font-weight:400; font-size:26px; color:var(--amber); }
+  .statgrid b { display:block; font-family:'League Gothic', sans-serif; font-weight:400; font-size:26px; color:var(--amber); }
   .statgrid span { font-size:12px; color:var(--muted); }
-  .archtag { display:inline-block; margin-bottom:6px; font-family:'Courier Prime', monospace; font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--amber); padding:2px 7px; border-radius:3px; }
+  .archtag { display:inline-block; margin-bottom:6px; font-family:'Libre Franklin', sans-serif; font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--amber); padding:2px 7px; border-radius:3px; }
   .switchboard { width:100%; max-width:300px; margin:0 auto; border:1px solid #2B3550; border-radius:14px; background:linear-gradient(180deg, #121A2B, #0D1322); padding:6px 14px; box-shadow:0 14px 40px rgba(0,0,0,.4); }
-  .sbrow { display:flex; align-items:center; gap:12px; padding:11px 0; font-family:'Share Tech Mono', monospace; font-size:15px; letter-spacing:1.5px; color:var(--muted); }
+  .sbrow { display:flex; align-items:center; gap:12px; padding:11px 0; font-family:'League Gothic', sans-serif; font-size:15px; letter-spacing:1.5px; color:var(--muted); }
   .sbrow + .sbrow { border-top:1px solid var(--line); }
   .sbstat { margin-left:auto; }
   .lamp { width:12px; height:12px; border-radius:6px; background:#3A1714; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); }
@@ -353,7 +353,7 @@
            repeating-linear-gradient(90deg, rgba(255,235,210,.018) 0 2px, transparent 2px 9px, rgba(0,0,0,.05) 9px 11px, transparent 11px 23px);
          background-size:auto; }
   body::after { background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-  h1.big, .file h1, .caller, .ask, .brand, .pts, .rankname, .linewhen, .passprice span:first-child, .letter, .rare .n, .truth h2, .wax { font-family:'Alfa Slab One', Georgia, serif; font-weight:400; letter-spacing:0; }
+  h1.big, .file h1, .caller, .ask, .brand, .pts, .rankname, .linewhen, .passprice span:first-child, .letter, .rare .n, .truth h2, .wax { font-family:'League Gothic', Georgia, serif; font-weight:400; letter-spacing:0; }
   .brand { font-size:19px; text-transform:none; letter-spacing:.2px; }
   .file h1 { font-size:29px; }
   /* panels: enamel, not glass */
@@ -363,13 +363,13 @@
   .file { border-radius:3px 3px 3px 3px; }
   .cover { border-radius:3px; }
   /* labels: typed, not glowing */
-  .label, .tag, .incoming, .meter .row, .skip, .hint, .ctab, .file .tab, .archtag, .arow .lock, .hist { font-family:'Courier Prime', 'Courier New', monospace; font-weight:700; }
+  .label, .tag, .incoming, .meter .row, .skip, .hint, .ctab, .file .tab, .archtag, .arow .lock, .hist { font-family:'Libre Franklin', sans-serif; font-weight:700; }
   .label, .incoming, .tag.glow { text-shadow:none; }
   .label { color:var(--brass); letter-spacing:1.5px; }
   /* nav: engraved brass plates */
-  .pill, button.pill { font-family:'Courier Prime', monospace; font-weight:700; border-radius:3px; border:1px solid #6B5026; color:var(--brass); background:linear-gradient(180deg, #2E1D15, #23150F); box-shadow:inset 0 1px 0 rgba(255,220,160,.08); }
+  .pill, button.pill { font-family:'Libre Franklin', sans-serif; font-weight:700; border-radius:3px; border:1px solid #6B5026; color:var(--brass); background:linear-gradient(180deg, #2E1D15, #23150F); box-shadow:inset 0 1px 0 rgba(255,220,160,.08); }
   /* buttons: red bakelite push buttons */
-  .btn { border-radius:8px; background:linear-gradient(180deg, #C2402A, var(--bake)); color:#FBEBD3; font-family:'Alfa Slab One', Georgia, serif; font-weight:400; font-size:17px; letter-spacing:.3px; box-shadow:inset 0 1px 0 rgba(255,210,180,.35), 0 5px 0 #5E160C, 0 12px 22px rgba(0,0,0,.4); transition:transform .08s ease, box-shadow .08s ease; }
+  .btn { border-radius:8px; background:linear-gradient(180deg, #C2402A, var(--bake)); color:#FBEBD3; font-family:'League Gothic', Georgia, serif; font-weight:400; font-size:17px; letter-spacing:.3px; box-shadow:inset 0 1px 0 rgba(255,210,180,.35), 0 5px 0 #5E160C, 0 12px 22px rgba(0,0,0,.4); transition:transform .08s ease, box-shadow .08s ease; }
   .btn:active { transform:translateY(4px); box-shadow:inset 0 1px 0 rgba(255,210,180,.3), 0 1px 0 #5E160C, 0 4px 10px rgba(0,0,0,.4); }
   .btn:disabled { filter:grayscale(.7); opacity:.6; }
   .btn2, .decline { border-radius:8px; border:2px solid #4A3125; }
@@ -382,7 +382,7 @@
   .csub { color:#CDBCA4; }
   .ctitle { font-weight:700; }
   /* stamps */
-  .stamp { font-family:'Courier Prime', monospace; font-weight:700; border-radius:3px; border-width:3px; text-shadow:none !important; box-shadow:none !important; }
+  .stamp { font-family:'Libre Franklin', sans-serif; font-weight:700; border-radius:3px; border-width:3px; text-shadow:none !important; box-shadow:none !important; }
   .stamp.hit { color:var(--amber); } .stamp.miss { color:var(--red); } .stamp.beat { color:var(--green); }
   /* glow only on the instruments */
   .pts { text-shadow:0 0 18px rgba(233,180,76,.35); }
@@ -392,12 +392,12 @@
   .s2 { border-radius:50%; }
   .rare { border-radius:6px; border-color:rgba(201,161,90,.45); }
   .link { border-radius:6px; border:1px solid #4A3125; background:#22140F; }
-  .clue { border-radius:3px; background:#2A1913; border-left-color:var(--brass); font-family:'Special Elite', 'Courier New', monospace; font-size:15px; }
+  .clue { border-radius:3px; background:#2A1913; border-left-color:var(--brass); font-family:'Libre Caslon Text', sans-serif; font-size:15px; }
   /* Bellamy's note */
-  .memo { position:relative; background:var(--paper); color:var(--ink); padding:22px 20px 16px; border-radius:2px; transform:rotate(.8deg); box-shadow:0 12px 28px rgba(0,0,0,.45); font-family:'Special Elite', 'Courier New', monospace; font-size:15.5px; line-height:1.5;
+  .memo { position:relative; background:var(--paper); color:var(--ink); padding:22px 20px 16px; border-radius:2px; transform:rotate(.8deg); box-shadow:0 12px 28px rgba(0,0,0,.45); font-family:'Libre Caslon Text', sans-serif; font-size:15.5px; line-height:1.5;
           background-image:repeating-linear-gradient(transparent 0 25px, rgba(60,90,140,.13) 25px 26px); background-position:0 12px; }
   .memo::before { content:""; position:absolute; top:-9px; left:50%; width:86px; height:22px; margin-left:-43px; background:rgba(233,214,170,.75); transform:rotate(-3deg); box-shadow:0 1px 2px rgba(0,0,0,.2); }
-  .memohead { font-family:'Courier Prime', monospace; font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--stamp); margin-bottom:8px; }
+  .memohead { font-family:'Libre Franklin', sans-serif; font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--stamp); margin-bottom:8px; }
   .memo p { margin:0 0 8px; }
   .memo .tally { margin:6px 0 12px; padding:8px 0; border-top:1px dashed rgba(60,40,20,.35); border-bottom:1px dashed rgba(60,40,20,.35); }
   .memo .tally div { display:flex; justify-content:space-between; gap:12px; font-size:14px; line-height:1.7; }
@@ -412,7 +412,7 @@
   .modejump { position:fixed; right:16px; bottom:16px; z-index:40; display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none; color:#FF4FA0; padding:8px 10px 6px; border-radius:8px; background:rgba(12,8,12,.55); border:1px solid rgba(255,79,160,.25); box-shadow:0 0 18px rgba(255,79,160,.12), inset 0 0 12px rgba(255,79,160,.06); transition:opacity .3s ease, transform .15s ease; }
   .modejump:hover { transform:translateY(-2px); }
   .modejump svg { width:42px; height:26px; overflow:visible; filter:drop-shadow(0 0 2px #FF4FA0) drop-shadow(0 0 8px rgba(255,79,160,.8)); animation:neon 7s infinite; }
-  .modejump span { font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; text-shadow:0 0 6px rgba(255,79,160,.9); }
+  .modejump span { font-family:'Libre Franklin', sans-serif; font-weight:700; font-size:10px; letter-spacing:3px; text-shadow:0 0 6px rgba(255,79,160,.9); }
   .modejump.back { color:#E9B44C; border-color:rgba(233,180,76,.3); box-shadow:0 0 18px rgba(233,180,76,.12); }
   .modejump.back svg { filter:drop-shadow(0 0 2px #E9B44C) drop-shadow(0 0 8px rgba(233,180,76,.7)); }
   .modejump.back span { text-shadow:0 0 6px rgba(233,180,76,.9); }
@@ -428,7 +428,7 @@
   body.heist .pill, body.heist button.pill { color:#FF8CC3; border-color:rgba(255,79,160,.4); }
   body.heist .mfill { background:var(--green); }
   body.heist .meter .row span:last-child { color:var(--green); text-shadow:0 0 10px rgba(91,227,154,.6); }
-  .heisttag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#FF4FA0; text-shadow:0 0 6px rgba(255,79,160,.9), 0 0 14px rgba(255,79,160,.5); }
+  .heisttag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Libre Franklin', sans-serif; font-weight:700; font-size:10px; letter-spacing:3px; color:#FF4FA0; text-shadow:0 0 6px rgba(255,79,160,.9), 0 0 14px rgba(255,79,160,.5); }
   .modes { position:fixed; right:16px; bottom:16px; z-index:40; display:flex; gap:10px; align-items:flex-end; transition:opacity .3s ease; }
   .modes .modejump { position:static; }
   body.playing .modes { opacity:0; pointer-events:none; }
@@ -447,8 +447,8 @@
   body.spies .meter .row span:last-child { color:var(--green); text-shadow:0 0 10px rgba(155,231,196,.6); }
   body.spies .meter, body.spies .card, body.spies .bars, body.spies .callbar, body.spies .radio, body.spies .switchboard, body.spies .statgrid, body.spies .rule, body.spies .toast { border-color:#22384D; background:linear-gradient(180deg, #11202E, #0C1824); box-shadow:inset 0 1px 0 rgba(200,230,255,.05), 0 3px 0 #04080C, 0 10px 24px rgba(0,0,0,.4); }
   body.heist .meter, body.heist .card, body.heist .bars, body.heist .callbar, body.heist .radio, body.heist .switchboard, body.heist .statgrid, body.heist .rule, body.heist .toast { border-color:#3A2333; background:linear-gradient(180deg, #1E1219, #170E14); box-shadow:inset 0 1px 0 rgba(255,200,230,.05), 0 3px 0 #070407, 0 10px 24px rgba(0,0,0,.4); }
-  .spytag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Courier Prime', monospace; font-weight:700; font-size:10px; letter-spacing:3px; color:#5CC8FF; text-shadow:0 0 6px rgba(92,200,255,.9), 0 0 14px rgba(92,200,255,.5); }
-  .sharebox { margin-top:12px; text-align:left; } .sharebox textarea { width:100%; margin:8px 0 6px; padding:10px; font:14px/1.45 'Courier Prime', monospace; color:inherit; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:6px; resize:none; }
+  .spytag { display:inline-block; margin-left:8px; vertical-align:3px; font-family:'Libre Franklin', sans-serif; font-weight:700; font-size:10px; letter-spacing:3px; color:#5CC8FF; text-shadow:0 0 6px rgba(92,200,255,.9), 0 0 14px rgba(92,200,255,.5); }
+  .sharebox { margin-top:12px; text-align:left; } .sharebox textarea { width:100%; margin:8px 0 6px; padding:10px; font:14px/1.45 'Libre Franklin', sans-serif; color:inherit; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:6px; resize:none; }
   .howto { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,3,2,.72); backdrop-filter:blur(2px); animation:fadein .2s ease; }
   .howtocard { width:100%; max-width:420px; max-height:88vh; overflow:auto; transform:rotate(-.6deg); }
   .howtocard .btn { width:100%; margin-top:6px; }
@@ -481,11 +481,11 @@
   @keyframes flashfade { 0% { opacity:0; } 10% { opacity:1; } 100% { opacity:0; } }
   .stamprow { display:flex; align-items:center; gap:14px; }
   #after .stamp { font-size:21px; padding:9px 16px; }
-  .plus { font-family:'Alfa Slab One', Georgia, serif; font-size:30px; color:var(--amber); opacity:0; margin-top:12px; }
+  .plus { font-family:'League Gothic', Georgia, serif; font-size:30px; color:var(--amber); opacity:0; margin-top:12px; }
   .plus.on { animation:plusup .7s cubic-bezier(.2,1.5,.4,1) .3s both; text-shadow:0 0 18px rgba(255,186,70,.6); }
   @keyframes plusup { from { opacity:0; transform:translateY(10px) scale(.5); } to { opacity:1; transform:none; } }
   /* feedback round: score out of a maximum */
-  .grade { margin-top:10px; font-family:'Courier Prime', monospace; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; font-size:13px; color:var(--amber); }
+  .grade { margin-top:10px; font-family:'Libre Franklin', sans-serif; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; font-size:13px; color:var(--amber); }
   .scorebar { position:relative; margin-top:8px; height:10px; }
   .scorebar .mfill { background:var(--amber); transition:width 1s cubic-bezier(.2,.8,.2,1); }
   .scorebar i { position:absolute; top:0; bottom:0; width:2px; background:rgba(0,0,0,.45); }
@@ -505,14 +505,14 @@
   @media (prefers-reduced-motion: reduce) { #flash.go, .plus.on, #intro.sealed .wax { animation:none; } .plus.on { opacity:1; } #flash { display:none; } }
 
   /* feedback round 2: final screen */
-  #final .sq { color:#fff; font-family:'Courier Prime', monospace; font-weight:700; font-size:17px; height:44px; }
+  #final .sq { color:#fff; font-family:'Libre Franklin', sans-serif; font-weight:700; font-size:17px; height:44px; }
   #final .sq.hit { background:linear-gradient(180deg,#3FB566,#2C8F4D); box-shadow:0 0 10px rgba(80,210,120,.35); }
   #final .sq.miss { background:linear-gradient(180deg,#D2493B,#A8342A); box-shadow:0 0 10px rgba(230,80,60,.3); }
   #final .sq.out { font-size:20px; }
   .btn.ghost { background:transparent; border:1px solid var(--line, #4A3125); color:var(--text); box-shadow:none; }
   .rv { padding:12px 0; border-top:1px dashed rgba(60,40,20,.3); }
   .rv:first-child { border-top:0; padding-top:4px; }
-  .rvhead { font-family:'Courier Prime', monospace; font-weight:700; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#8A2A1E; }
+  .rvhead { font-family:'Libre Franklin', sans-serif; font-weight:700; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#8A2A1E; }
   .rv.hit .rvhead { color:#2C7A45; }
   .rvq { margin:6px 0 8px; font-size:15px; line-height:1.45; }
   .rvline { font-size:14px; font-weight:600; margin:2px 0; }
@@ -521,7 +521,7 @@
   .ladder { display:flex; flex-direction:column; gap:4px; margin-top:14px; }
   .rung { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:10px; padding:6px 10px; border-radius:6px; border:1px solid transparent; font-size:14px; }
   .rung .ricon { font-size:18px; text-align:center; }
-  .rung .rpts { font-family:'Courier Prime', monospace; font-size:12px; color:var(--muted); }
+  .rung .rpts { font-family:'Libre Franklin', sans-serif; font-size:12px; color:var(--muted); }
   .rung.locked { opacity:.45; }
   .rung.done .rname { color:var(--muted); } .rung.done .rpts { color:var(--green, #7BD389); }
   .rung.now { border-color:var(--amber); background:rgba(255,186,70,.08); box-shadow:0 0 12px rgba(255,186,70,.18); }
@@ -553,7 +553,7 @@
     #decide .cb-bell { width:58px; }
     .file h1 { font-size:34px; }
     h1.big { font-size:40px; }
-    .kbd { display:block; text-align:center; font-family:'Courier Prime', monospace; font-size:12px; letter-spacing:1px; color:var(--muted); }
+    .kbd { display:block; text-align:center; font-family:'Libre Franklin', sans-serif; font-size:12px; letter-spacing:1px; color:var(--muted); }
     .wrap:has(#final:not([hidden])) { max-width:1000px; }
     /* results: two columns that balance themselves, so neither side is left with a gap */
     #final { display:block; column-count:2; column-gap:24px; }
@@ -585,7 +585,7 @@
   .rules { margin-top:4px; display:block !important; width:100%; }
   .rules > summary { width:100%; box-sizing:border-box; }
   .rules .rtitle { white-space:nowrap; }
-  .rules > summary { list-style:none; display:flex; align-items:center; gap:12px; cursor:pointer; padding:12px 14px; border-radius:6px; border:1px dashed rgba(233,214,170,.35); background:rgba(0,0,0,.22); color:var(--text); font-family:'Courier Prime', monospace; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; font-size:13px; }
+  .rules > summary { list-style:none; display:flex; align-items:center; gap:12px; cursor:pointer; padding:12px 14px; border-radius:6px; border:1px dashed rgba(233,214,170,.35); background:rgba(0,0,0,.22); color:var(--text); font-family:'Libre Franklin', sans-serif; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; font-size:13px; }
   .rules > summary::-webkit-details-marker { display:none; }
   .rules > summary::after { content:"+"; margin-left:auto; font-size:20px; line-height:1; color:var(--muted); }
   .rules[open] > summary::after { content:"−"; }
@@ -620,10 +620,10 @@
   @keyframes splamp { to { background:#F0B54B; box-shadow:0 0 10px 2px rgba(240,181,75,.7); } }
   .sp-bell { width:110px; height:110px; object-fit:contain; opacity:0; animation:spbell .7s cubic-bezier(.2,1.4,.4,1) .55s forwards; filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)); }
   @keyframes spbell { 0% { opacity:0; transform:translateY(14px) scale(.85) rotate(-6deg); } 60% { opacity:1; transform:translateY(0) scale(1.04) rotate(3deg); } 80% { transform:rotate(-2deg); } 100% { opacity:1; transform:none; } }
-  .sp-title { font-family:'Alfa Slab One', Georgia, serif; font-size:44px; color:#F4E3C1; letter-spacing:.5px; opacity:0; animation:sptitle 1s ease .85s forwards; }
+  .sp-title { font-family:'League Gothic', Georgia, serif; font-size:44px; color:#F4E3C1; letter-spacing:.5px; opacity:0; animation:sptitle 1s ease .85s forwards; }
   @keyframes sptitle { 0% { opacity:0; text-shadow:none; } 12% { opacity:.9; } 18% { opacity:.2; } 26% { opacity:1; } 32% { opacity:.5; } 40%, 100% { opacity:1; text-shadow:0 0 18px rgba(240,181,75,.45); } }
-  .sp-mode { font-family:'Courier Prime', monospace; font-weight:700; letter-spacing:5px; font-size:13px; color:var(--amber); opacity:0; animation:spfade .5s ease 1.25s forwards; }
-  .sp-tag { font-family:'Special Elite', 'Courier New', monospace; font-size:15px; color:#BFA98A; opacity:0; animation:spfade .6s ease 1.45s forwards; margin-top:6px; }
+  .sp-mode { font-family:'Libre Franklin', sans-serif; font-weight:700; letter-spacing:5px; font-size:13px; color:var(--amber); opacity:0; animation:spfade .5s ease 1.25s forwards; }
+  .sp-tag { font-family:'Libre Caslon Text', sans-serif; font-size:15px; color:#BFA98A; opacity:0; animation:spfade .6s ease 1.45s forwards; margin-top:6px; }
   @keyframes spfade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
   body.heist .sp-mode { color:#FF6FB5; text-shadow:0 0 10px rgba(255,111,181,.6); }
   body.spies .sp-mode { color:#6FC3FF; text-shadow:0 0 10px rgba(111,195,255,.6); }
@@ -660,6 +660,108 @@
   .rankhero .rtrack .mfill { box-shadow:none !important; }
   .youdot { box-shadow:none !important; }
   #scoreCard .pts { text-shadow:none !important; }
+  #after .say[hidden], #afterLabel[hidden], #voteNote { display:none !important; }
+  #after .meter { display:none !important; }
+  .rbadge { display:inline-flex !important; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; font-family:'League Gothic', Georgia, serif !important; font-size:11px !important; color:#2A1913; background:radial-gradient(circle at 35% 30%, #F1D58A, #C9A15A 55%, #8C6A30); border:1px solid #6E5224; box-shadow:inset 0 1px 0 rgba(255,255,255,.35); filter:none !important; }
+  .rung.locked .rbadge { background:#3A2A20; color:#8A7560; border-color:#4A3125; box-shadow:none; }
+  .rbadge.big { width:64px; height:64px; font-size:24px !important; margin:0 auto 8px; }
+
+  /* ===== 30 Dec: de-AI pass. Newspaper type, no lines, no stamps, no glow ===== */
+  :root { --hd:'League Gothic','Arial Narrow',sans-serif; --sf:'Libre Caslon Text',Georgia,serif; --ui:'Libre Franklin',system-ui,sans-serif; }
+  body, body.heist, body.spies {
+    background-image:
+      radial-gradient(90% 55% at 50% -8%, color-mix(in srgb, var(--amber) 14%, transparent), transparent 70%),
+      radial-gradient(150% 110% at 50% 45%, transparent 55%, rgba(0,0,0,.6) 100%) !important;
+    background-attachment:fixed !important; }
+  body.heist { background-image: radial-gradient(90% 55% at 50% -8%, rgba(255,120,170,.11), transparent 70%), radial-gradient(150% 110% at 50% 45%, transparent 55%, rgba(0,0,0,.6) 100%) !important; }
+  body.spies { background-image: radial-gradient(90% 55% at 50% -8%, rgba(130,190,230,.10), transparent 70%), radial-gradient(150% 110% at 50% 45%, transparent 55%, rgba(0,0,0,.6) 100%) !important; }
+  body::after { background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .8  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") !important; opacity:1; mix-blend-mode:normal; }
+  /* type */
+  h1.big, .file h1, .caller, .ask, .pts, .rankname, .linewhen, .passprice span:first-child, .rare .n, .truth h2, #rank, .rankhero h1, .tnum, .lineno, .callbar .tnum, .plus, #beatPct, .sbstat {
+    font-family:var(--hd) !important; font-weight:400 !important; letter-spacing:.4px !important; text-shadow:none !important; }
+  h1.big { font-size:46px !important; line-height:1 !important; }
+  .file h1, .truth h2 { font-size:34px !important; line-height:1.02 !important; }
+  .caller { font-size:44px !important; }
+  .ask { font-size:30px !important; line-height:1.05 !important; }
+  .pts { font-size:88px !important; line-height:.9 !important; }
+  .callbar .tnum { font-size:38px !important; }
+  .brand { font-family:'UnifrakturMaguntia', var(--sf) !important; font-weight:400 !important; font-size:24px !important; text-transform:none !important; letter-spacing:0 !important; }
+  .brand .daypill { font-family:var(--ui) !important; }
+  .letter { font-family:var(--ui) !important; font-weight:700 !important; }
+  .story, .truth p, .bubble, .memo p, .briefing, #briefText, .loss { font-family:var(--sf) !important; letter-spacing:0 !important; }
+  .story, .truth p { font-size:17px !important; line-height:1.5 !important; }
+  .bubble { font-size:16px !important; line-height:1.4 !important; }
+  .label, .tag, .incoming, .meter .row, .skip, .hint, .ctab, .file .tab, .archtag, .arow .lock, .hist, .youtag, .memohead, .grade, .rvhead, .pill, button.pill, .cb-line, .heisttag, .spytag, .sbrow, .kbd {
+    font-family:var(--ui) !important; text-transform:none !important; letter-spacing:0 !important; text-shadow:none !important; }
+  .label, .tag, .memohead, .rvhead, .file .tab { font-size:13px !important; font-weight:600 !important; }
+  .incoming { font-size:15px !important; font-weight:600 !important; animation:none; opacity:.85; }
+  .meter .row span:last-child, .cb-line, .callbar.low .cb-line, .callbar.low .tnum, .slot.lost, .guess b, .intercept, .lineno, .sbrow .sbstat { text-shadow:none !important; }
+  /* header: plain text links instead of boxed caps */
+  .pill, button.pill { background:none !important; border:none !important; box-shadow:none !important; padding:4px 6px !important; font-size:14px !important; font-weight:500 !important; color:var(--muted) !important; }
+  .pill:hover, button.pill:hover { color:var(--text) !important; text-decoration:underline; text-underline-offset:3px; }
+  .daypill { color:var(--amber) !important; font-size:12px !important; }
+  /* buttons: flat, one colour, no gradient, no chunky press shadow */
+  .btn { background:#A8331F !important; color:#FBEFDF !important; border:1px solid #7E2414 !important; border-radius:4px !important; box-shadow:none !important; font-family:var(--ui) !important; font-weight:700 !important; font-size:17px !important; letter-spacing:0 !important; text-shadow:none !important; height:54px; }
+  .btn:hover { background:#B83A25 !important; }
+  .btn:active { transform:none !important; background:#922B1A !important; box-shadow:none !important; }
+  .btn.ghost, .btn.sec, .callbtns .btn:first-child { background:transparent !important; border:1px solid rgba(240,225,200,.28) !important; color:var(--text) !important; }
+  body.heist .btn:not(.ghost) { background:#9C2F5A !important; border-color:#741F42 !important; }
+  body.spies .btn:not(.ghost) { background:#2E5F86 !important; border-color:#1F4462 !important; }
+  /* share: reads like a receipt line, not a big glossy pill */
+  #share { background:#EFE4CC !important; color:#2A1E14 !important; border:1px solid #CDBB97 !important; display:flex; align-items:center; justify-content:center; gap:10px; }
+  #share::before { content:""; width:18px; height:18px; background:currentColor; -webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='currentColor' d='M384 64a64 64 0 0 0-64 64a64 64 0 0 0 1.1 11.3l-146.3 73.2A64 64 0 0 0 128 192a64 64 0 0 0-64 64a64 64 0 0 0 64 64a64 64 0 0 0 46.8-20.5L321 372.7a64 64 0 0 0-1 11.3a64 64 0 0 0 64 64a64 64 0 0 0 64-64a64 64 0 0 0-64-64a64 64 0 0 0-46.8 20.5L191 267.4a64 64 0 0 0 1-11.4a64 64 0 0 0-1.1-11.4l146.3-73.1A64 64 0 0 0 384 192a64 64 0 0 0 64-64a64 64 0 0 0-64-64'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='currentColor' d='M384 64a64 64 0 0 0-64 64a64 64 0 0 0 1.1 11.3l-146.3 73.2A64 64 0 0 0 128 192a64 64 0 0 0-64 64a64 64 0 0 0 64 64a64 64 0 0 0 46.8-20.5L321 372.7a64 64 0 0 0-1 11.3a64 64 0 0 0 64 64a64 64 0 0 0 64-64a64 64 0 0 0-64-64a64 64 0 0 0-46.8 20.5L191 267.4a64 64 0 0 0 1-11.4a64 64 0 0 0-1.1-11.4l146.3-73.1A64 64 0 0 0 384 192a64 64 0 0 0 64-64a64 64 0 0 0-64-64'/%3E%3C/svg%3E") center/contain no-repeat; }
+  /* verdict after a call: a headline, not a rubber stamp */
+  .stamp, #after .stamp, #identify .stamp { transform:none !important; animation:verdict .35s ease both !important; border:none !important; border-radius:0 !important; padding:0 !important; box-shadow:none !important; text-shadow:none !important;
+    font-family:var(--hd) !important; font-weight:400 !important; font-size:40px !important; letter-spacing:.4px !important; line-height:1 !important; display:inline-flex; align-items:center; gap:10px; }
+  .stamp::before { content:""; width:26px; height:26px; flex:none; background:currentColor; -webkit-mask:var(--vm) center/contain no-repeat; mask:var(--vm) center/contain no-repeat; }
+  .stamp.hit, .stamp.beat { --vm:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='currentColor' d='M17.47 250.9C88.82 328.1 158 397.6 224.5 485.5c72.3-143.8 146.3-288.1 268.4-444.37L460 26.06C356.9 135.4 276.8 238.9 207.2 361.9c-48.4-43.6-126.62-105.3-174.38-137z'/%3E%3C/svg%3E"); }
+  .stamp.miss { --vm:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='currentColor' d='M105.367 18.328c23.14 15.444 46.098 31.27 68.55 47.572c-45.055-20.895-94.51-35.918-149.37-44.246c46.697 26.72 91.596 55.58 135.705 85.524c-37.203-18.033-77.48-32.22-121.602-41.37c58.218 34.322 109.368 72.465 154.71 114.206C136.02 227.227 86.295 284.717 45.79 354.18c27.11-24.29 54.91-47.545 82.868-70.68C81.942 339.36 45.05 405.01 20.2 482.135c20.36-24.62 40.988-48.203 61.905-70.817c44.7-67.485 89.567-147.11 148.856-170.418c-29.61 30.708-63.36 75.164-98.25 118.145c40.99-40.437 83.09-77.46 126.415-111.512c61.598 70.49 110.757 149.38 152.145 235.873c-6.738-44.794-16.796-87.384-30.03-127.666l46.444 65.53s-26.037-72.69-43.66-101.987c40.76 55.91 78.208 114.428 112.328 175.205c-18.674-89.454-50.512-169.772-98.893-238.224a1783 1783 0 0 1 100.93 109.045C465.048 288.827 423.58 221.82 372.214 167c40.224-25.887 81.48-49.73 123.863-71.783a757 757 0 0 0-92.006 21.934c21.836-16.173 44.41-32.124 67.024-47.523c-37.987 11.91-74.633 25.775-109.067 41.433c42.668-27.673 86.32-53.668 131.004-78.602h-.003c-67.47 18.055-130.83 42.19-188.998 73.548c-56.294-41.79-122.01-71.787-198.663-87.68z'/%3E%3C/svg%3E"); }
+  @keyframes verdict { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .plus { font-size:40px !important; }
+  .plus.on { text-shadow:none !important; }
+  /* seal: keep the wax, drop the warning tape */
+  .tape { display:none !important; }
+  .wax { font-family:'UnifrakturMaguntia', var(--sf) !important; font-weight:400 !important; font-size:30px !important; }
+  /* choices: letter + words, no decorative side icons */
+  .cicon { display:none !important; }
+  /* no dashed boxes */
+  .rare { border:none !important; border-top:1px solid rgba(240,225,200,.18) !important; border-bottom:1px solid rgba(240,225,200,.18) !important; border-radius:0 !important; }
+  .rules > summary { border-style:solid !important; border-color:rgba(240,225,200,.18) !important; }
+  .memo .tally, .rv { border-style:solid !important; }
+  .s2 { border-style:solid !important; }
+  /* drop remaining glows (neon mode signs keep theirs: they are signs) */
+  .pts, #scoreCard .pts, #scoreCard .grade, .rankhero h1, .label, .stamp.hit, .stamp.miss, .guess b, .sbrow:first-child .sbstat { text-shadow:none !important; }
+  #scoreCard .scorebar .mfill { box-shadow:none !important; }
+  .sqstamp { transform:none !important; box-shadow:none !important; }
+
+  .sp-title { font-family:'UnifrakturMaguntia', var(--sf) !important; font-size:54px !important; letter-spacing:0 !important; animation:spfade .7s ease .85s forwards !important; text-shadow:none !important; }
+  .sp-mode, body.heist .sp-mode, body.spies .sp-mode { font-family:var(--sf) !important; font-style:italic; font-weight:400 !important; letter-spacing:0 !important; font-size:17px !important; text-shadow:none !important; }
+  .sp-lamps i { animation-name:splamp2 !important; }
+  @keyframes splamp2 { to { background:#F0B54B; box-shadow:0 0 6px rgba(240,181,75,.45); } }
+  #final .sq.hit { background:#2F8A4E !important; box-shadow:none !important; }
+  #final .sq.miss { background:#A8342A !important; box-shadow:none !important; }
+  .rbadge { font-family:var(--sf) !important; font-weight:700 !important; font-size:10px !important; }
+  .choice .letter { box-shadow:none !important; }
+
+  /* 30 Dec: real icon set (game-icons.net) + tiered rank medals */
+  #snd .soff { display:none; } #snd.off .son { display:none; } #snd.off .soff { display:block; }
+  #snd svg path { fill:currentColor; }
+  .sqstamp svg { width:18px; height:18px; } .sqstamp svg path { fill:currentColor; }
+  .arow .lock { display:inline-flex; align-items:center; gap:5px; } .arow .lock svg { width:13px; height:13px; } .arow .lock svg path { fill:currentColor; }
+  .medal { display:inline-flex !important; align-items:center; justify-content:center; flex:none; width:30px; height:30px; border-radius:50%; background:var(--m); border:2px solid var(--r); box-shadow:inset 0 0 0 2px var(--m), inset 0 0 0 3px rgba(0,0,0,.25); color:var(--e); vertical-align:middle; }
+  .medal svg { width:62%; height:62%; } .medal svg path { fill:currentColor; }
+  .medal.big { width:68px; height:68px; border-width:3px; box-shadow:inset 0 0 0 4px var(--m), inset 0 0 0 5px rgba(0,0,0,.25); }
+  .medal.t0, .medal.t1 { --m:#B57A48; --r:#6B3F1F; --e:#3A200E; }
+  .medal.t2, .medal.t3 { --m:#C9CDD1; --r:#6F767C; --e:#2C3236; }
+  .medal.t4, .medal.t5 { --m:#E0B045; --r:#8A6418; --e:#4A3206; }
+  .medal.t6, .medal.t7 { --m:#A9DCD6; --r:#3E7E78; --e:#173A37; }
+  .medal.t8 { --m:#24242B; --r:#C9A04A; --e:#E0B045; }
+  .medal.t9 { --m:#7E1D27; --r:#E0B045; --e:#F3D27A; box-shadow:inset 0 0 0 2px var(--m), inset 0 0 0 4px #E0B045; }
+  .medal.t1::after, .medal.t3::after, .medal.t5::after, .medal.t7::after { content:""; position:absolute; }
+  .rung.locked .medal { opacity:.38; filter:saturate(.6); }
+  #rank { display:inline-flex; align-items:center; gap:8px; }
+  #rank .medal { width:26px; height:26px; }
+  .rung.here, .rung.cur, .rung.now { box-shadow:none !important; }
 </style>
 </head>
 <body class="spies">
@@ -678,7 +780,7 @@
   if (seen || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) { sp.parentNode.removeChild(sp); return; }
   try { sessionStorage.setItem("yc-splash-" + m, "1"); } catch (e) {}
   document.getElementById("spBell").src = (m === "heist" ? "bellamy-heist-" : m === "spies" ? "bellamy-spy-" : "bellamy-") + "ringing.webp";
-  document.getElementById("spMode").textContent = m === "heist" ? "HEISTS" : m === "spies" ? "SPIES" : "HISTORY";
+  document.getElementById("spMode").textContent = m === "heist" ? "The Heists edition" : m === "spies" ? "The Spies edition" : "The History edition";
   sp.hidden = false;
   var gone = false, go = function () { if (gone) return; gone = true; sp.className = "out"; setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 520); };
   sp.addEventListener("click", go);
@@ -687,20 +789,20 @@
 </script>
 <main class="wrap">
   <div class="top">
-    <div class="brand"><span class="mini" data-bell="neutral"></span><span>Your Call<span class="spytag">SPIES</span><span class="pill daypill" id="streak">DAY 1</span></span></div>
+    <div class="brand"><span class="mini" data-bell="neutral"></span><span>Your Call<span class="spytag">SPIES</span><span class="pill daypill" id="streak">Day 1</span></span></div>
     <div class="pills">
-      <button type="button" class="pill" id="archBtn">ARCHIVE</button>
-      <button type="button" class="pill" id="statsBtn">STATS</button>
-      <button type="button" class="pill icon" id="snd" aria-label="Turn sound off"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 7h3l4-3v12l-4-3H3z" fill="currentColor"/><path class="waves" d="M13 7c1.2 1.6 1.2 4.4 0 6M15.5 5c2.4 3 2.4 7 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
+      <button type="button" class="pill" id="archBtn">Archive</button>
+      <button type="button" class="pill" id="statsBtn">Stats</button>
+      <button type="button" class="pill icon" id="snd" aria-label="Turn sound off"><svg class="son" viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m275.5 96l-96 96h-96v128h96l96 96zm51.46 27.668l-4.66 17.387c52.066 13.95 88.2 61.04 88.2 114.945s-36.134 100.994-88.2 114.945l4.66 17.387C386.81 372.295 428.5 317.962 428.5 256c0-61.963-41.69-116.295-101.54-132.332m-12.425 46.365l-4.658 17.387C340.96 195.748 362.5 223.822 362.5 256s-21.54 60.252-52.623 68.58l4.658 17.387C353.402 331.552 380.5 296.237 380.5 256s-27.098-75.552-65.965-85.967m-12.424 46.363l-4.657 17.387C307.55 236.49 314.5 245.547 314.5 256s-6.95 19.51-17.047 22.217l4.658 17.387c17.884-4.792 30.39-21.09 30.39-39.604s-12.506-34.812-30.39-39.604"/></svg><svg class="soff" viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m275.5 96l-96 96h-96v128h96l96 96zm50.863 89.637l-12.726 12.726L371.273 256l-57.636 57.637l12.726 12.726L384 268.727l57.637 57.636l12.726-12.726L396.727 256l57.636-57.637l-12.726-12.726L384 243.273z"/></svg></button>
     </div>
   </div>
 
   <!-- Tap to connect: browsers only allow sound after a tap, so this gets the ring heard -->
   <section id="connect" class="sec ringsec" hidden>
     <div class="switchboard">
-      <div class="sbrow"><span class="lamp on"></span><span>LINE 1</span><span class="sbstat">INCOMING</span></div>
-      <div class="sbrow"><span class="lamp"></span><span>LINE 2</span><span class="sbstat">—</span></div>
-      <div class="sbrow"><span class="lamp"></span><span>LINE 3</span><span class="sbstat">—</span></div>
+      <div class="sbrow"><span class="lamp on"></span><span>Line 1</span><span class="sbstat">Ringing</span></div>
+      <div class="sbrow"><span class="lamp"></span><span>Line 2</span><span class="sbstat">—</span></div>
+      <div class="sbrow"><span class="lamp"></span><span>Line 3</span><span class="sbstat">—</span></div>
     </div>
     <div class="caller" style="margin-top:18px">You've got a call.</div>
     <div class="muted" id="connectSub">Case file No. 001</div>
@@ -712,7 +814,7 @@
   <!-- Incoming call -->
   <section id="ring" class="sec ringsec" hidden>
     <button type="button" class="skip" id="skipRing">Skip intro</button>
-    <div class="incoming">INCOMING CALL</div>
+    <div class="incoming">Incoming call</div>
     <div class="bigbell" data-bell="neutral" id="ringBell"></div>
     <div class="caller">Secure line</div>
     <div class="muted" id="ringSub">File 001. Number withheld.</div>
@@ -727,7 +829,7 @@
   <section id="brief" class="sec" hidden>
     <button type="button" class="skip" id="skipBrief">Skip call</button>
     <div class="briefbell" data-bell="neutral" id="briefBell"></div>
-    <div class="bubble up" id="briefWrap"><div class="tag" id="briefTag" style="margin-bottom:6px">ON THE LINE</div><div id="briefText" role="status" aria-live="polite"></div></div>
+    <div class="bubble up" id="briefWrap"><div class="tag" id="briefTag" style="margin-bottom:6px">On the line</div><div id="briefText" role="status" aria-live="polite"></div></div>
     <div class="foot"><button type="button" class="btn later" id="toFile">Open the file</button></div>
   </section>
 
@@ -735,17 +837,17 @@
   <section id="intro" class="sec" hidden>
     <div class="fwrap">
       <div class="file">
-        <span class="tab">CLASSIFIED</span>
+        <span class="tab">Classified</span>
         <div class="seal" aria-hidden="true">TRUE<br>STORY</div>
         <div class="tag" id="tag"></div>
         <h1 id="title"></h1>
         <p class="story" id="story"><span id="storyTyped"></span><span class="ghost" id="storyGhost"></span></p>
       </div>
       <button type="button" class="cover" id="cover" aria-label="Break the seal and open the file">
-        <span class="ctab" id="coverTab">CASE FILE No. 001</span>
+        <span class="ctab" id="coverTab">Case file No. 001</span>
         <span class="tape" aria-hidden="true">DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN&nbsp;&nbsp;✕&nbsp;&nbsp;DO NOT OPEN</span>
         <span class="wax" id="wax" aria-hidden="true">YC</span>
-        <span class="hint">TAP THE SEAL TO OPEN</span>
+        <span class="hint">Tap the seal to open</span>
       </button>
     </div>
     <div class="meter later" style="margin-top:12px"><div class="row"><span id="m0Label"></span><span id="m0Val"></span></div><div class="mtrack"><div class="mfill" id="m0Fill" style="width:100%"></div></div></div>
@@ -778,12 +880,12 @@
     <div class="dots" id="dots1"></div>
     <div class="callbar" id="timer">
       <div class="cb-bell" data-bell="neutral" id="callBell"></div>
-      <div class="cb-mid"><div class="cb-line"><span class="live">●</span> <span id="lineLabel">LINE 1 LIVE</span></div><div class="ttrack"><div class="tfill" id="tFill"></div></div></div>
+      <div class="cb-mid"><div class="cb-line"><span class="live">●</span> <span id="lineLabel">Line 1 live</span></div><div class="ttrack"><div class="tfill" id="tFill"></div></div></div>
       <div class="tnum" id="tNum">0:20</div>
     </div>
     <div class="meter"><div class="row"><span id="m1Label"></span><span id="m1Val"></span></div><div class="mtrack"><div class="mfill" id="m1Fill"></div></div></div>
     <div class="file">
-      <span class="tab" id="stepTab">DECISION 1 OF 5</span>
+      <span class="tab" id="stepTab">Decision 1 of 5</span>
       <div class="tag" id="stepWhen"></div>
       <p class="story" id="stepSetup" style="margin-top:8px"></p>
     </div>
@@ -793,9 +895,9 @@
 
   <!-- Incoming line before each decision -->
   <section id="line" class="sec" hidden>
-    <div class="incoming">INCOMING CALL</div>
+    <div class="incoming">Incoming call</div>
     <div class="linebell" data-bell="ringing" id="lineBell"></div>
-    <div class="lineno" id="lineNo">LINE 1</div>
+    <div class="lineno" id="lineNo">Line 1</div>
     <div class="linewhen" id="lineWhen"></div>
     <div class="muted">Tap to pick up</div>
   </section>
@@ -806,14 +908,14 @@
     <div class="dots" id="dots2"></div>
     <div class="meter"><div class="row"><span id="m2Label"></span><span id="m2Val"></span></div><div class="mtrack"><div class="mfill" id="m2Fill"></div></div></div>
     <div>
-      <div class="label" id="afterLabel"></div>
+      <div class="label" id="afterLabel" hidden></div>
       <div class="stamprow"><div class="stamp" id="stamp"></div><span class="plus" id="plus"></span></div>
     </div>
     <div class="loss" id="loss"></div>
-    <div class="say"><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
-    <div class="bars" id="barsBox" hidden><div class="label" style="margin-bottom:10px">What other players picked</div><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
+    <div class="say" hidden><div class="sbell" data-bell="neutral" id="afterBell"></div><div class="bubble" id="afterSay"></div></div>
+    <div class="bars" id="barsBox" hidden><div class="label" id="barsHead" style="margin-bottom:10px">What players picked</div><div id="barsList" style="display:flex;flex-direction:column;gap:12px"></div><div class="muted" id="voteNote"></div></div>
     <div class="truth">
-      <div class="tag">Declassified: what the real spies did</div>
+      <div class="tag">What the real spies did</div>
       <p id="truth"></p>
     </div>
     <div class="foot"><button type="button" class="btn" id="next">Next decision</button></div>
@@ -823,7 +925,7 @@
   <section id="identify" class="sec" hidden>
     <div class="dots" id="dots3"></div>
     <div class="file">
-      <span class="tab">FINAL QUESTION</span>
+      <span class="tab">Final question</span>
       <div class="tag">Operation classified</div>
       <h1 style="margin-bottom:6px">Which operation was this?</h1>
       <p class="story">Name it for up to 150 points. Each clue you open costs 40.</p>
@@ -841,7 +943,7 @@
 
   <!-- Crossed Line bonus -->
   <section id="bonus" class="sec" hidden>
-    <div class="incoming">CROSSED LINE: BONUS ROUND</div>
+    <div class="incoming">Crossed line: bonus round</div>
     <div class="say"><div class="sbell" data-bell="shocked" id="bonusBell"></div><div class="bubble" id="bonusSay"></div></div>
     <div class="radio">
       <div class="label">Intercepted transmission</div>
@@ -1013,26 +1115,32 @@ const POLAR_ORG_ID = "215c427a-c221-4668-97e7-bbc95f1f81bb";
 const PASS_PRICE = "£2.99";
 const TIME_LIMIT = 20;            // seconds per decision
 const CLUE_COST = 40;
-const RANKS = SPY ? [[0, "Asset", "📎"], [800, "Courier", "✉️"], [2000, "Field Agent", "🕶️"], [4000, "Case Officer", "🗂️"], [7500, "Station Chief", "📡"], [12000, "Spymaster", "♟️"], [20000, "Legend", "🎩"], [110000, "Ghost", "👻"], [200000, "Puppet Master", "🎭"], [300000, "The Unknown", "🌑"]]
-  : HEIST ? [[0, "Lookout", "🔦"], [800, "Driver", "🚗"], [2000, "Inside Man", "🪪"], [4000, "Safecracker", "🔐"], [7500, "Fixer", "📞"], [12000, "Mastermind", "🧠"], [20000, "Legend", "💎"], [110000, "Kingpin", "🃏"], [200000, "Phantom", "🌫️"], [300000, "The Untouchable", "🏆"]]
-  : [[0, "Dig Volunteer", "⛏️"], [800, "Archivist", "📜"], [2000, "Researcher", "🔍"], [4000, "Archaeologist", "🏺"], [7500, "Curator", "🏛️"], [12000, "Professor", "🎓"], [20000, "Keeper of the Archive", "🗝️"], [110000, "Oracle", "🔮"], [200000, "Immortal", "⏳"], [300000, "God of History", "⚡"]];
+const RANKS = SPY ? [[0, "Asset"], [800, "Courier"], [2000, "Field Agent"], [4000, "Case Officer"], [7500, "Station Chief"], [12000, "Spymaster"], [20000, "Legend"], [110000, "Ghost"], [200000, "Puppet Master"], [300000, "The Unknown"]]
+  : HEIST ? [[0, "Lookout"], [800, "Driver"], [2000, "Inside Man"], [4000, "Safecracker"], [7500, "Fixer"], [12000, "Mastermind"], [20000, "Legend"], [110000, "Kingpin"], [200000, "Phantom"], [300000, "The Untouchable"]]
+  : [[0, "Dig Volunteer"], [800, "Archivist"], [2000, "Researcher"], [4000, "Archaeologist"], [7500, "Curator"], [12000, "Professor"], [20000, "Keeper of the Archive"], [110000, "Oracle"], [200000, "Immortal"], [300000, "God of History"]];
 // Words that change between History and Heists
-const W = SPY ? { real: "the real spies", Real: "The real spies", tag: "REAL SPIES", matched: "MATCHED THE SPIES", beat: "OUTSPIED THEM", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real spies: ",
-    beatBy: "You beat the real spies by ", exact: "Exactly what the real spies managed.", worse: "Worse than the real spies, but not by much.", much: "The real spies did better. Thank God you weren't in the field.", none: "Blown. Every last bit of it.",
+const W = SPY ? { real: "the real spies", Real: "The real spies", tag: "Real spies", matched: "Matched the spies", beat: "Outspied them", disagreed: "Not what they did", sameAs: "Same as the real spies: ",
+    beatBy: "You beat the real spies", exact: "Exactly what the real spies managed.", worse: "Worse than the real spies, but not by much.", much: "The real spies did better. Thank God you weren't in the field.", none: "Blown. Every last bit of it.",
     matchedRow: "Matched the spies: ", recap: "real spies: ", top: "Top rank. Every agency wants you.", shareMatched: "/5 matched the spies", shareBeat: "Beat the real spies", shareEqual: "Matched the real spies", shareWorse: "The real spies did better", sealHow: "Match all 5 calls on a case to seal it.", shareTitle: "Your Call Spies #", shareArch: "Your Call Spies archive #",
     decline: ["This line doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com/spies" }
-  : HEIST ? { real: "the real crew", Real: "The real crew", tag: "REAL CREW", matched: "MATCHED THE CREW", beat: "BEAT THE CREW", disagreed: "NOT WHAT THEY DID", sameAs: "Same as the real crew: ",
-    beatBy: "You beat the real crew by ", exact: "Exactly what the real crew got away with.", worse: "Worse than the real crew, but not by much.", much: "The real crew did better. Thank God you weren't on it.", none: "Not a penny left.",
+  : HEIST ? { real: "the real crew", Real: "The real crew", tag: "Real crew", matched: "Matched the crew", beat: "Beat the crew", disagreed: "Not what they did", sameAs: "Same as the real crew: ",
+    beatBy: "You beat the real crew", exact: "Exactly what the real crew got away with.", worse: "Worse than the real crew, but not by much.", much: "The real crew did better. Thank God you weren't on it.", none: "Not a penny left.",
     matchedRow: "Matched the crew: ", recap: "real crew: ", top: "Top rank. Every crew wants you.", shareMatched: "/5 matched the crew", shareBeat: "Beat the real crew", shareEqual: "Matched the real crew", shareWorse: "The real crew did better", sealHow: "Match all 5 calls on a case to seal it.", shareTitle: "Your Call Heists #", shareArch: "Your Call Heists archive #",
     decline: ["The job's on whether you like it or not.", "Nice try. It's still ringing."], url: "https://playyourcall.com/heist" }
-  : { real: "history", Real: "History", tag: "HISTORY", matched: "MATCHED HISTORY", beat: "BEAT HISTORY", disagreed: "HISTORY DISAGREED", sameAs: "Same as history: ",
-    beatBy: "You beat history by ", exact: "Exactly what history managed.", worse: "Worse than history, but not by much.", much: "History did better. Thank God you weren't there.", none: "Nobody would have made it.",
+  : { real: "history", Real: "History", tag: "History", matched: "Matched history", beat: "Beat history", disagreed: "History disagreed", sameAs: "Same as history: ",
+    beatBy: "You beat history", exact: "Exactly what history managed.", worse: "Worse than history, but not by much.", much: "History did better. Thank God you weren't there.", none: "Nobody would have made it.",
     matchedRow: "Matched history: ", recap: "history: ", top: "Top rank. History bows to you.", shareMatched: "/5 matched history", shareBeat: "Beat history", shareEqual: "Matched history", shareWorse: "History did better", sealHow: "Match all 5 calls on a case to seal it.", shareTitle: "Your Call #", shareArch: "Your Call archive #",
     decline: ["History doesn't take no for an answer.", "Nice try. It's still ringing."], url: "https://playyourcall.com" };
 
 // ===== CASE FILES =====
 // The first option ("a") in each step is what really happened. Display order is shuffled.
 // cost = how much of the stake a wrong call loses. r = what that call leads to.
+// Icons: game-icons.net (Lorc, Delapouite and contributors), CC BY 3.0.
+const GI = {"trowel": "<path fill=\"currentColor\" d=\"M468.72 21.45c-4.12-.06-8.86.69-14.214 2.437c-.886.41-73.34 33.862-146.268 70.326c-36.687 18.343-73.365 37.396-100.642 53.133c-13.64 7.868-24.953 14.94-32.51 20.463c-3.78 2.76-6.626 5.173-8.164 6.77c-.49.51-.496.696-.62.977c.885 18.142 15.927 45.03 31.975 66.427a383 383 0 0 0 12.338 15.56l15.928-15.927l1.084-.607s7.78-4.4 17.12-7.65c4.672-1.626 9.773-3.046 15.142-3.366c5.367-.32 11.818.453 16.74 5.36c4.91 4.9 5.697 11.337 5.39 16.69c-.304 5.355-1.705 10.443-3.313 15.102c-3.216 9.32-7.58 17.083-7.58 17.083l-.61 1.096l-16.06 16.06a385 385 0 0 0 15.56 12.337c21.397 16.048 48.284 31.09 66.426 31.974c.28-.123.467-.128.977-.62c1.597-1.537 4.01-4.384 6.77-8.163c5.524-7.557 12.596-18.87 20.464-32.51c15.737-27.277 34.79-63.955 53.133-100.642c36.464-72.928 69.917-145.382 70.326-146.268c4.725-14.486 2.022-24.414-3.586-30.02c-3.535-3.537-8.783-5.925-15.808-6.025zM261.864 247.935q-.406-.004-.906.025c-2.665.16-6.55 1.097-10.294 2.4c-6.642 2.31-11.982 5.16-13.266 5.855l-37.838 37.838l18.385 18.385l37.953-37.954a93.4 93.4 0 0 0 5.79-13.21c1.29-3.73 2.21-7.605 2.36-10.254c.102-1.782-.132-2.588-.202-2.856c-.223-.06-.787-.223-1.983-.228zm1.983.228c.13.035.177.042.07-.064c-.11-.11-.105-.067-.07.064m-77.012 58.617l-9.9 9.902l18.382 18.382l9.9-9.9l-18.382-18.383zm-35.164 10.093L46.467 412.486l53.047 53.047l95.613-105.205l-43.455-43.455zM33.132 424.607l-9.665 8.782c-1.213 1.223-1.72 2.35-1.865 4.54c-.148 2.21.372 5.432 1.806 9.162c2.87 7.46 9.277 16.667 17.055 24.445s16.985 14.185 24.445 17.055c3.73 1.434 6.95 1.954 9.162 1.806c2.19-.146 3.317-.652 4.54-1.865l8.783-9.664l-54.262-54.263z\"/>", "bookshelf": "<path fill=\"currentColor\" d=\"M169 57v430h78V57zM25 105v190h46V105zm158 23h18v320h-18zm128.725 7.69l-45.276 8.124l61.825 344.497l45.276-8.124zM89 153v270h62V153zm281.502 28.68l-27.594 11.773l5.494 12.877l27.594-11.773zm12.56 29.433l-27.597 11.772l5.494 12.877l27.593-11.772l-5.492-12.877zm12.555 29.434l-27.594 11.77l99.674 233.628l27.594-11.773zM25 313v30h46v-30zm190 7h18v128h-18zM25 361v126h46V361zm64 80v46h62v-46z\"/>", "magnifying-glass": "<path fill=\"currentColor\" d=\"M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656c-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748l13.25 13.25l15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407c60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313c53.745 53.745 53.744 140.6 0 194.343c-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407c-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75m0 18.813c-30.31 0-60.63 11.6-83.81 34.78c-46.362 46.362-46.362 121.234 0 167.594c10.14 10.142 21.632 18.077 33.905 23.782c-24.91-19.087-40.97-49.133-40.97-82.94c0-15.323 3.292-29.888 9.22-43c-4.165 20.485.44 40.88 14.47 54.907c24.583 24.585 68.744 20.318 98.624-9.562s34.146-74.04 9.56-98.625a52.4 52.4 0 0 0-7.655-6.313c45.13 8.648 79.954 46.345 84.25 92.876c4.44-35.07-6.82-71.726-33.813-98.72c-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25zM40 456.813L24 472.78L37.22 486l15.968-16z\"/>", "amphora": "<path fill=\"currentColor\" d=\"M255.406 19.063c-8.072 0-26.468-.038-45 3s-36.397 9.68-43.844 19.406c-3.24 4.23-3.078 16.023.5 21.81c.648 1.048 7.32 5.613 13.875 8.095c6.556 2.482 12.47 3.844 12.47 3.844l7 1.593V84c0 4.93-1.786 8.804-3.188 11.625c-1.404 2.82-2.523 4.888-3.19 7.094c-1.33 4.41-1.94 10.49 5.44 25.25l3.31 6.624l-7.5 6.406c-21.85 22.665-40.35 52.514-51.468 82.156c-11.538 30.768-14.83 61.13-7.875 82c7.336 22.01 22.506 41.24 36.563 59.313c14.057 18.07 27.906 35.032 27.906 55.53c0 11-6.656 18.375-10.656 22.375s-5.344 4.625-5.344 9.625c0 2 5.67 13.724 18.22 22.688c12.548 8.963 30.78 16.312 52.78 16.312s40.2-7.35 52.75-16.313s18.25-20.685 18.25-22.687c0-5-1.375-5.625-5.375-9.625S310.407 431 310.407 420c0-20.5 13.818-37.458 27.875-55.53c14.058-18.074 29.26-37.31 36.595-59.314c6.956-20.87 3.632-51.232-7.906-82c-11.54-30.768-30.998-61.84-53.94-84.78l-4.592-4.595l2.906-5.81c7.463-14.928 6.772-19.403 5.53-23.126c-1.24-3.724-6.468-9.843-6.468-20.844v-7.188l7-1.593s5.913-1.363 12.47-3.845c6.555-2.482 13.23-7.05 13.874-8.094c3.58-5.792 3.74-17.58.5-21.81c-7.448-9.73-25.343-16.37-43.875-19.407c-18.532-3.038-36.9-3-44.97-3zM137.75 79.656c-4.783.01-9.487 1.363-14.063 4.344c-37.933 24.713-10.808 98.99 1.626 137.406a243 243 0 0 1 1.656-4.562c3.7-9.87 8.115-19.706 13.155-29.313c-11.593-28.954-31.216-71.365-6.906-87.53c11.226-7.468 30.314 6.053 43.56 17.75c-1.538-6.72-1.636-12.428-.75-17.188c-13.093-12.165-25.986-20.933-38.28-20.906zm234.156 0c-12.115-.027-24.82 8.484-37.72 20.375c1.29 4.42 1.5 9.824.158 16.407c13.16-11.366 31.278-23.63 42.094-16.437c23.97 15.94 5.205 57.397-6.438 86.313c5.31 9.996 9.953 20.24 13.813 30.53c.364.973.71 1.935 1.062 2.907c12.65-38.855 38.493-111.385 1.094-135.75c-4.576-2.98-9.28-4.333-14.064-4.344z\"/>", "greek-temple": "<path fill=\"currentColor\" d=\"M256 26.2L52 135h408zM73 153v14h366v-14zm16 32v206h30V185zm101.334 0v206h30V185zm101.332 0v206h30V185zM393 185v206h30V185zM73 409v30h366v-30zm-32 48v30h430v-30z\"/>", "open-book": "<path fill=\"currentColor\" d=\"M149.688 85.625c-1.234.005-2.465.033-3.72.063c-33.913.806-75.48 10.704-127.25 33.718V362.78c60.77-28.82 106.718-37.067 144.22-33.092c33.502 3.55 59.685 16.66 83.562 31.187v-242.97c-23.217-17.744-50.195-30.04-85.97-32a185 185 0 0 0-10.843-.28zm211.968 0c-3.7-.016-7.322.088-10.844.28c-35.773 1.96-62.75 14.256-85.968 32v242.97c23.876-14.527 50.06-27.637 83.562-31.188c37.502-3.974 83.45 4.272 144.22 33.094V119.407c-51.77-23.014-93.337-32.912-127.25-33.72c-1.255-.028-2.486-.056-3.72-.06zm5.72 261.78c-1.038-.002-2.074.017-3.095.033c-4.808.075-9.43.37-13.905.843c-33.932 3.597-59.603 17.976-85.53 34.44v.28c-6.554-1.99-13.02-2.37-19.408-.97c-25.566-16.177-51.003-30.202-84.468-33.75c-5.595-.592-11.44-.883-17.564-.842c-32.04.213-71.833 9.778-124.687 35.937v42.53c60.77-28.823 106.714-37.067 144.218-33.092c18.545 1.965 34.837 6.845 49.75 13.28c-4.682 6.064-9.308 13.268-13.875 21.688h117.156c-5.93-8.22-11.798-15.414-17.626-21.56c14.996-6.503 31.39-11.43 50.062-13.408c37.503-3.974 83.448 4.27 144.22 33.094v-42.53c-53.16-26.31-93.115-35.863-125.25-35.97z\"/>", "key": "<path fill=\"currentColor\" d=\"M226.878 16v243.274a120.023 120.023 0 0 0 30 236.71a119.996 119.996 0 0 0 29.998-236.242v-93.747h59.998v-44.998h-59.998v-45h89.997V16zm25.312 299.99a60 60 0 0 1 2.343 0a60 60 0 0 1 2.343 0a59.998 59.998 0 0 1 0 119.996a60.044 60.044 0 0 1-4.688-119.996z\"/>", "owl": "<path fill=\"currentColor\" d=\"m70.574 17.27l-4.87 18.044c24.228 6.543 46.02 15.573 65.478 26.704c-21.276 15.76-35.307 42.705-35.307 73.314c0 13.593 2.77 26.463 7.707 37.955c-21.82 20.365-35.004 49.398-35.004 87.504c0 70.68 42.857 131.724 104.85 161.005l-30.71 70.36h20.376l27.594-63.216c3.01 1.077 6.05 2.09 9.13 3.02c3.56 2.76 7.186 5.25 10.868 7.487l-13.03 52.71h19.28l10.945-44.32c6.856 2.546 13.842 4.224 20.9 5.007v39.312h18.69V452.8c7.872-.906 15.65-2.936 23.255-6.056l11.212 45.412h19.25l-13.44-54.418c3.4-2.222 6.75-4.66 10.036-7.343a193 193 0 0 0 9.537-3.456l28.46 65.216h20.376l-31.8-72.863c59.226-30.165 99.74-89.782 99.74-158.502c0-37.114-12.51-65.62-33.32-85.897c5.383-11.896 8.435-25.327 8.435-39.56c0-30.5-13.928-57.36-35.073-73.144c19.638-11.334 41.452-20.41 65.396-26.876l-4.87-18.043c-26.26 7.092-50.213 17.245-71.75 30c-34.084-18.84-77.19-28.164-120.214-28.114c-40.908.048-81.73 8.575-114.655 25.448c-20.227-11.394-42.7-20.644-67.47-27.333zm182.133 21.4c36.446-.044 72.955 6.705 102.084 20.348c-45.112 31.892-77.918 76.2-97.15 127.79C238.314 134.672 205 88.95 157.073 56.388c27.807-11.744 61.69-17.68 95.635-17.722zm-83.605 68.373c19.4 0 35.33 15.923 35.33 35.32c0 19.4-15.93 35.324-35.33 35.324S133.77 161.76 133.77 142.36c0-19.398 15.932-35.32 35.332-35.32zm179.44 0c19.4 0 35.33 15.923 35.33 35.32c0 19.4-15.93 35.324-35.33 35.324c-19.402 0-35.333-15.923-35.333-35.323c0-19.398 15.93-35.32 35.33-35.32zm-110.378 80.69c4.052 10.347 7.523 21 10.424 31.913l9.03 33.964l9.03-33.964a289 289 0 0 1 10.405-31.72c14.39 21.47 37.346 35.386 63.236 35.386c14.44 0 27.964-4.346 39.608-11.896c-4.003 70.85-18.94 124.726-39.34 161.416c-23.964 43.104-54.35 62.274-83.537 61.836c-29.184-.438-59.806-20.672-83.803-64.074c-20.432-36.954-35.36-90.513-39.354-160.03C145.8 218.65 159.81 223.31 174.8 223.31c25.967 0 48.984-14 63.364-35.58zm-125.266 2.147c.433.61.864 1.22 1.31 1.816c2.165 81.335 18.39 144.056 42.653 187.942a209 209 0 0 0 11.538 18.55c-48.72-28.262-81.132-79.294-81.132-137.394c0-32.026 9.226-54.484 25.632-70.913zm288.282 1.428c15.53 16.296 24.226 38.38 24.226 69.486c0 56.37-30.516 106.083-76.828 134.804a206 206 0 0 0 8.315-13.682c24.163-43.46 40.328-106.15 42.628-188.473c.56-.707 1.122-1.41 1.66-2.135zM163.684 250.36c-3.753 6.263-6.096 14.53-6.096 23.24c0 20.065 12.095 35.915 26.82 35.915c12.53 0 23.354-11.585 26.21-27.465c-4.692 4.098-10.472 6.34-16.456 6.34c-15.98 0-29.423-16.616-30.478-38.03m185.912 2.477c-1.056 21.413-14.496 38.03-30.477 38.03c-5.985 0-11.763-2.242-16.458-6.34c2.858 15.88 13.68 27.466 26.21 27.466c14.726 0 26.21-15.85 26.21-35.916c0-8.71-1.732-16.977-5.484-23.24zm-68.73 28.97c-3.51 13.094-14.307 23.18-24.53 23.18c-9.984 0-20.61-10.057-23.943-22.507c-.813 3.397-1.752 7.03-1.752 10.796c0 19.225 11.59 34.41 25.698 34.41s25.697-15.185 25.697-34.41c0-3.986-.26-7.9-1.168-11.47zm35.04 66.706c-3.435 16.552-14.208 29.013-27.45 29.013c-8.24 0-15.752-4.6-21.024-12.146c.738 18.326 12.065 33.062 25.697 33.062c14.107 0 25.696-15.862 25.696-35.086c0-5.407-1.303-10.277-2.92-14.844zM200.27 349.86c-1.294 4.168-1.752 8.69-1.752 13.497c0 19.224 11.59 35.085 25.697 35.085c13.633 0 24.375-14.737 25.113-33.063c-5.272 7.545-12.784 12.146-21.025 12.146c-12.916 0-24.314-11.735-28.032-27.666z\"/>", "laurel-crown": "<path fill=\"currentColor\" d=\"M134.594 73.375c-17.522 5.65-31.232 11.854-48.125 24.25a221 221 0 0 0-6.44 6.406c.24.566.61 1.265 1.157 2.25c1.016 1.832 2.767 4.023 4.97 6.19a252 252 0 0 0-9.5 16.624c-3.664-3.04-6.952-6.423-9.594-10.22a216.5 216.5 0 0 0-20.438 30.44c.395 1.636 1.557 3.42 3.78 5.81c2.656 2.853 6.805 5.8 11.626 8.314c-2.024 6.117-3.76 12.204-5.186 18.28c-7.44-3.38-14.245-7.768-19.594-13.343a211.6 211.6 0 0 0-13.406 43.656c1.335 2.434 3.714 4.663 7.312 7.032c5.072 3.34 12.36 6.076 20.282 7.657c-.045 6.437.25 12.822.812 19.124c-11.407-1.673-22.405-5.248-31.375-11.156c-.05-.034-.106-.06-.156-.094a214.3 214.3 0 0 0 1.093 45.906c2.31 3.48 6.176 5.957 11.937 7.938c7.406 2.546 17.472 3.344 27.72 2.312c2 6.122 4.275 12.13 6.81 18c-13.97 2.098-28.237 1.622-40.593-2.625c-.337-.116-.665-.252-1-.375a214.7 214.7 0 0 0 16.844 44.406c3.553 2.804 8.35 4.216 14.72 4.656c9.3.644 21.144-1.73 32.438-6.343a231 231 0 0 0 11.75 15.25c-14.57 6.715-30.36 10.675-45.063 9.75a217.3 217.3 0 0 0 34.844 39.75c4.26 1.446 9.3 1.465 15.374.28c9.6-1.873 20.855-7.404 31.03-15c.008.005.026-.005.032 0a230 230 0 0 0 15.906 11.25c-11.976 9.91-25.625 17.696-39.53 21.22a214 214 0 0 0 37.343 20.186c4.937.423 10.29-.96 16.344-3.906c7.672-3.735 15.78-10.252 23.03-18.28c17.036 6.783 34.732 11.22 52.563 12.905l1.78-18.625c-14.268-1.35-28.584-4.77-42.562-9.938c6.883-11.108 11.61-23.173 12.94-33.437c1.178-9.114.083-16.157-3.782-21.438c-8.08-1.58-15.89-3.94-23.375-7c-.172 6.47-1.706 12.987-4.22 19.094c-3.745 9.103-9.52 17.798-16.53 25.72a212 212 0 0 1-15.657-10.625c6.62-7.182 11.923-14.97 14.906-22.22c3.806-9.246 4.173-16.578.625-22.81c-7.748-4.957-15.003-10.737-21.718-17.22c-1.773 4.3-4.187 8.37-7.032 12.094c-5.476 7.165-12.572 13.51-20.563 18.905c-4.12-4.72-8.052-9.603-11.75-14.688c7.152-4.694 13.296-10.1 17.47-15.562c5.038-6.594 7.22-12.41 6.468-18.094a162 162 0 0 1-13.5-21a50 50 0 0 1-7.657 7.283c-6.758 5.175-14.798 9.155-23.406 12.03c-2.595-5.69-4.957-11.498-7-17.437c7.427-2.405 14.13-5.683 19.03-9.437c5.696-4.362 8.802-8.545 9.532-13.25a180 180 0 0 1-7.406-24.908a45 45 0 0 1-5.812 2.813c-7.45 2.947-15.75 4.434-24.28 4.75a177 177 0 0 1-1.033-18.72c6.957-.263 13.464-1.437 18.44-3.405c4.6-1.82 7.595-3.8 9.343-6.25a192 192 0 0 1-.813-29.813c-.65.104-1.29.18-1.938.25c-6.624.725-13.556.15-20.406-1.343c1.37-5.98 3.07-12.01 5.094-18.063c4.87.933 9.538 1.223 13.28.814c2.614-.286 4.532-.756 6-1.406a189 189 0 0 1 5.97-26.032c-4.182-.736-8.284-2.092-12.25-3.875a239 239 0 0 1 9.344-16.405c2.414.963 4.716 1.665 6.687 1.97c1.107.17 2.023.265 2.782.28c1.946-4.64 4.022-9.17 6.282-13.563c5.898-11.802 12.415-24.25 17-37.937zm244.375 0c4.583 13.686 11.1 26.135 17 37.938a191 191 0 0 1 6.31 13.562c.752-.016 1.66-.113 2.75-.28c1.98-.306 4.296-1 6.72-1.97a239 239 0 0 1 9.344 16.406c-3.976 1.786-8.096 3.14-12.28 3.876c2.563 8.39 4.573 17.1 5.967 26.03c1.474.658 3.404 1.12 6.033 1.408c3.742.41 8.41.12 13.28-.813a193 193 0 0 1 5.063 18.095c-6.837 1.487-13.762 2.036-20.375 1.313a41 41 0 0 1-1.967-.25a192 192 0 0 1-.782 29.812c1.75 2.45 4.745 4.43 9.345 6.25c4.967 1.965 11.462 3.14 18.406 3.406a177 177 0 0 1-1.03 18.72c-8.52-.32-16.808-1.808-24.25-4.75a46 46 0 0 1-5.813-2.814a180 180 0 0 1-7.406 24.875c.715 4.72 3.795 8.912 9.5 13.282c4.904 3.753 11.605 7.03 19.033 9.436c-2.044 5.94-4.405 11.747-7 17.438c-8.598-2.875-16.624-6.862-23.375-12.03a50 50 0 0 1-7.688-7.283c-4.01 7.422-8.52 14.444-13.5 21c-.76 5.682 1.43 11.502 6.47 18.095c4.168 5.457 10.313 10.87 17.467 15.563c-3.697 5.085-7.63 9.966-11.75 14.687c-7.99-5.396-15.086-11.74-20.562-18.906c-2.838-3.715-5.234-7.778-7-12.064c-6.71 6.478-13.976 12.236-21.72 17.188c-3.547 6.233-3.18 13.565.626 22.812c2.985 7.25 8.288 15.037 14.908 22.22a212 212 0 0 1-15.688 10.624c-7.003-7.922-12.754-16.617-16.5-25.72c-2.513-6.106-4.047-12.623-4.22-19.092a125.4 125.4 0 0 1-23.405 7c-3.873 5.28-4.96 12.324-3.78 21.437c1.327 10.264 6.08 22.33 12.967 33.438c-13.974 5.168-28.293 8.587-42.562 9.937l1.75 18.625c17.84-1.687 35.546-6.116 52.594-12.906c7.25 8.028 15.358 14.545 23.03 18.28c6.056 2.947 11.408 4.33 16.345 3.906a214 214 0 0 0 37.342-20.187c-13.896-3.52-27.562-11.293-39.53-21.19c5.442-3.504 10.74-7.293 15.906-11.28c10.18 7.604 21.456 13.126 31.062 15c6.056 1.182 11.09 1.185 15.344-.25a217.4 217.4 0 0 0 34.875-39.78c-14.705.925-30.526-3.035-45.095-9.75c4.12-4.913 8.066-9.99 11.78-15.25c11.295 4.61 23.138 6.986 32.44 6.342c6.368-.44 11.166-1.852 14.717-4.656a214.7 214.7 0 0 0 16.844-44.406c-.335.123-.663.26-1 .375c-12.355 4.247-26.623 4.723-40.594 2.625a209 209 0 0 0 6.813-18c10.236 1.027 20.29.23 27.688-2.313c5.765-1.98 9.65-4.455 11.968-7.937a214.4 214.4 0 0 0 1.064-45.906c-.043.028-.082.065-.125.094c-8.97 5.908-19.97 9.483-31.376 11.156c.563-6.302.856-12.687.812-19.125c7.92-1.582 15.21-4.317 20.28-7.657c3.593-2.366 5.946-4.604 7.283-7.032a211.8 211.8 0 0 0-13.408-43.655c-5.347 5.57-12.133 9.96-19.562 13.344a213 213 0 0 0-5.188-18.282c4.805-2.513 8.942-5.464 11.594-8.313c2.212-2.376 3.402-4.15 3.813-5.78a216.5 216.5 0 0 0-20.44-30.47c-2.642 3.796-5.93 7.18-9.592 10.22a253 253 0 0 0-9.5-16.626c2.208-2.166 3.953-4.36 4.968-6.19c.538-.97.92-1.656 1.156-2.218a222 222 0 0 0-6.468-6.437c-16.893-12.396-30.603-18.6-48.125-24.25zM152.81 134.313l24.094 129.718H341l22.906-124.5l-57.937 63.5L261 135.845l-45 67.187l-63.188-68.718zm27.563 148.406l3.563 19.217H334.03l3.533-19.218H180.375z\"/>", "sun": "<path fill=\"currentColor\" d=\"M320.063 19.72c-72.258 14.575-19.248 71.693-74.344 108.81c4.846-.49 9.746-.702 14.655-.624c16.288.26 32.785 3.72 48.594 10.72a126 126 0 0 1 14.25 7.405c12.107-47.476-37.103-96.38-3.158-126.31zM136.75 44.47c-40.76 61.357 36.984 64.33 24.406 129.405c17.407-21.255 41.17-35.9 67.156-42.313c-25.006-42.138-94.4-41.924-91.562-87.093zm297.313 75.405c-32.547.872-45.475 46.314-96.594 36.22c21.35 17.42 36.034 41.25 42.467 67.31c42.306-24.92 42.053-94.466 87.282-91.624c-13.43-8.92-24.06-12.15-33.158-11.905zm-177.97 26.656c-23.656.46-46.53 8.82-64.906 23.626l18.657 36.156L170 193.156a107.6 107.6 0 0 0-9.406 16.938c-8.726 19.708-11.002 40.59-7.78 60.344l44.78 2.125l-34 30.312c10.798 20.622 28.414 37.852 51.406 48.03a108 108 0 0 0 9.313 3.626l24.53-38.25l9.095 43.814c27.3.075 53.737-10.387 73.593-29.188l-19.186-37.125l38.406 12.658a109 109 0 0 0 5.03-9.938c9.746-22.01 11.457-45.498 6.44-67.22l-37.626-1.75l27.687-24.718c-10.83-20.194-28.236-37.07-50.874-47.093a107 107 0 0 0-4.125-1.72l-25.874 40.313l-9.906-47.75c-.5-.016-1-.023-1.5-.032c-1.3-.02-2.61-.024-3.906 0zM133.407 186.5c-41.652.725-82.483 34.847-108.72 5.094c14.573 72.234 71.664 19.3 108.783 74.312c-2.154-20.972.934-42.758 10.06-63.375a126 126 0 0 1 7.345-14.093c-5.822-1.47-11.642-2.038-17.47-1.937zm249.5 53.97a124.65 124.65 0 0 1-10.03 63.624l-.188.375a126 126 0 0 1-7.22 13.78c47.524 12.244 96.507-37.137 126.47-3.156c-14.603-72.388-71.92-19.04-109.032-74.625zM136.53 283.405c-42.123 25.014-41.928 94.37-87.093 91.53c61.422 40.803 64.322-37.123 129.594-24.342c-21.344-17.385-36.03-41.167-42.5-67.188zm219.064 48.906c-17.406 21.46-41.236 36.24-67.344 42.72c24.944 42.263 94.497 42.004 91.656 87.218c40.867-61.52-37.402-64.358-24.312-129.938M193.406 360.72c-12.047 47.456 37.087 96.33 3.156 126.25c72.305-14.587 19.195-71.79 74.47-108.908c-21.04 2.204-42.898-.9-63.594-10.062a126 126 0 0 1-14.032-7.28\"/>", "binoculars": "<path fill=\"currentColor\" d=\"M186.436 86.738c-9.044 0-19.112 5.87-26.735 21.114l-6.807 13.62c2.48-.203 4.968-.31 7.455-.31c18.02 0 36.005 5.363 51.87 15.977v-30.984c-7.5-13.917-17.102-19.418-25.782-19.418zm139.128 0c-8.68 0-18.28 5.5-25.78 19.418v30.994c18.064-12.06 38.895-17.28 59.345-15.638l-6.83-13.66c-7.624-15.245-17.692-21.114-26.736-21.114zm-165.216 51.926c-19.05 0-38.08 7.693-53.74 23l-37.38 65.418c14.492-6.743 30.633-10.518 47.64-10.518c39.96 0 75.16 20.792 95.35 52.124V159.846c-15.293-14.115-33.58-21.182-51.87-21.182m192.433.033c-18.662-.306-37.39 6.74-52.997 21.145v108.845c20.19-31.33 55.39-52.123 95.348-52.123c17.01 0 33.15 3.775 47.643 10.518l-37.38-65.418c-15.35-15.003-33.95-22.66-52.612-22.967zM256 151.957c-5.113 0-11.882 2.775-25.783 9.627v133.014c7.246-5.314 16.164-8.467 25.783-8.467s18.537 3.154 25.783 8.468V161.584c-13.9-6.852-20.67-9.627-25.783-9.627m-139.13 82.607c-52.767 0-95.35 42.582-95.35 95.348s42.583 95.35 95.35 95.35c52.765 0 95.347-42.584 95.347-95.35s-42.582-95.348-95.348-95.348zm278.26 0c-52.765 0-95.347 42.582-95.347 95.348s42.582 95.35 95.348 95.35c52.767 0 95.35-42.584 95.35-95.35s-42.583-95.348-95.35-95.348zm-279.827 19.004a80 80 0 0 1 3.674.03c7.344.225 14.694 1.462 21.77 3.816c36.842 11.343 59.745 51.664 50.622 89.11c-7.652 37.743-45.455 64.51-83.595 59.17c-38.748-3.865-69.376-39.578-67.16-78.483c.167-11.41 3.133-22.336 8.2-32.124A26.09 26.09 0 0 0 73.39 312.52a26.087 26.087 0 0 0 26.09-26.084a26.09 26.09 0 0 0-17.447-24.584c9.058-4.694 19.097-7.594 29.606-8.147a84 84 0 0 1 3.663-.137zm278.26 0a80 80 0 0 1 3.673.03c7.344.225 14.696 1.462 21.774 3.816c36.84 11.343 59.742 51.664 50.62 89.11c-7.652 37.742-45.453 64.51-83.59 59.173c-38.75-3.865-69.38-39.582-67.163-78.488c.167-11.41 3.133-22.334 8.2-32.122a26.09 26.09 0 0 0 24.575 17.433a26.087 26.087 0 0 0 26.086-26.084a26.09 26.09 0 0 0-17.443-24.584c9.057-4.694 19.095-7.594 29.603-8.147q1.829-.108 3.664-.137zM256 304.13c-14.346 0-25.783 11.436-25.783 25.782s11.437 25.783 25.783 25.783s25.783-11.437 25.783-25.783s-11.437-25.78-25.783-25.78z\"/>", "steering-wheel": "<path fill=\"currentColor\" d=\"M256 25C128.3 25 25 128.3 25 256s103.3 231 231 231s231-103.3 231-231S383.7 25 256 25m0 30c110.9 0 201 90.1 201 201s-90.1 201-201 201S55 366.9 55 256S145.1 55 256 55M80.52 203.9c-4.71 19.2-7.52 37-7.52 54c144.7 30.3 121.5 62.4 148 177.8c11.4 2.1 23 3.3 35 3.3s23.6-1.2 35-3.3c26.5-115.4 3.3-147.5 148-177.8c-.6-18.9-3-38.4-7.5-54C346.7 182.7 301.1 172 256 172s-90.7 10.7-175.48 31.9M256 183c40.2 0 73 32.8 73 73s-32.8 73-73 73s-73-32.8-73-73s32.8-73 73-73m0 18c-30.5 0-55 24.5-55 55s24.5 55 55 55s55-24.5 55-55s-24.5-55-55-55\"/>", "briefcase": "<path fill=\"currentColor\" d=\"M224.05 95.703c-7.08-.04-11.694 4.704-14.484 8.793c-2.79 4.09-4.604 8.582-6.086 12.932c-1.16 3.41-2.072 6.75-2.76 9.572h18.63c.357-1.242.74-2.505 1.17-3.77c1.185-3.48 2.706-6.816 3.916-8.59c.498-.73.652-.846.712-.93l61.676.337c.063.084.25.225.764.97c1.208 1.755 2.72 5.04 3.904 8.467c.407 1.18.768 2.356 1.11 3.516h18.656c-.69-2.773-1.597-6.045-2.75-9.387c-1.484-4.3-3.304-8.75-6.096-12.804s-7.357-8.72-14.363-8.757l-64-.35zM96 145c-5 0-11.05 2.777-15.637 7.363S73 163 73 168v21.275L132.816 279h12.758v-16h50v16H311v-16h50v16h18.184L439 189.275V168c0-5-2.777-11.05-7.363-15.637S421 145 416 145zm-23 76.725V376c0 5 2.777 11.05 7.363 15.637S91 399 96 399h320c5 0 11.05-2.777 15.637-7.363S439 381 439 376V221.725L388.816 297H361v41.188h-50V297H195.574v41.188h-50V297h-22.39zM163.574 281v39.188h14V281zM329 281v39.188h14V281z\"/>", "lock-picking": "<path fill=\"currentColor\" d=\"M494 12.973L208.54 169.975L35.65 97.938a121 121 0 0 0-1.716 14.103l174.302 101.68L494 64.212zm-68.223 6.12S346.247 35.15 320 48c-45.024 22.044-98.655 84.697-98.655 84.697C288.43 88.467 344.922 48 425.777 19.092zm-319.953 6.063c-19.304 0-36.98 9.903-50.3 26.918c-6.275 8.02-11.472 17.613-15.233 28.297l137.866 57.444c1.29-35.483-7.338-63.638-20.734-82.76c-13.84-19.758-32.403-29.898-51.598-29.898zm-71.422 108c3.352 30.315 17.906 56.833 38.366 70.74l4.677 3.176L62.23 309.137l99.247 19.83l-17.54-117.656a82 82 0 0 0 10.15-8.34zm300.895 57.03c-50.015 39.164-126.724 78.674-165.047 43.546c11.574 23.1 24.986 42.545 51.31 38.317c37.69-6.055 92.397-52.364 113.737-81.863M59.572 326.962l-2.035 13.65L494 430.653v-16.888zm-4.7 31.513l-2.038 13.687L494 489.967v-17.55zm-4.71 31.605L35.107 491.06H185.64l-10.06-67.49z\"/>", "crowbar": "<path fill=\"currentColor\" d=\"M417.186 30.744c12.997 11.133 42.59 56.346 39.306 97.635c-1.062 43.45-8.042 83.123-20.326 115.91l-53.443 63.673c-11.52 28.003-20.44 60.487-33.024 84.76l-15.93-8.383c13.343-29.754 23.773-60.04 33.152-85.55l53.416-63.644c27.66-74.695 20.835-130.908 2.615-166.083c-46.748-89.71-131.486 12.928-167.7 64.822l-95.968 132.588s9.633 11.59 16.127 19.236c14.846-20.453 67.174-89.815 104.817-133.747c27.56-32.168 71.878-85.727 102.04-69.326c8.757 4.65 9.267 9.775 14.37 27.263c5.104 17.49 4.986 106.234-14.238 145.098l-30.47 38.74l-31.23 97.5l21.19 17.35l19.985-3.47l51.7-71.854l-16.33 59.623l-7.423 27.404l-10.047 4.75l26.957 5.345l5.518-5.537c8.46-13.59 35.28-53.34 44.082-83.32l4.414-82.33c27.852-64.092 49.867-167.234-21.46-219.372c-10.932-6.942-10.954-6.95-22.102-9.082zm-55.82 73.03c-23.088 10.194-39.402 27.09-66.65 58.675c-43.976 50.97 0 0-104.378 133.34c8.856 3.515 21.662 8.974 21.662 8.974c45.562-49.32 113.515-196.82 184.64-194.864c-1.83-3.83-4.207-6.543-6.68-8.35c-9.062-5.913-19.99-2.063-28.593 2.225zm-211.68 174.828L18 460.734V494h57.52l128.47-177.686l-32.297-11.544z\"/>", "chess-king": "<path fill=\"currentColor\" d=\"M405.995 477.15h-300v-60h300zm-10.3-107.13h-279.4a96.9 96.9 0 0 1 6.65 31.12h266.1a96.9 96.9 0 0 1 6.65-31.12m-139.7-241.06a35.76 35.76 0 0 0-35.76 35.76c0 50.16 35.76 99.34 35.76 99.34s35.76-49.18 35.76-99.34a35.76 35.76 0 0 0-35.76-35.76m8-15.38V94.24h18.36v-16h-18.36V54.85h-16v23.39h-18.36v16h18.36v19.38a51.9 51.9 0 0 1 16-.04m81.64 51.36a98.7 98.7 0 0 0-38.13 7.61c-3.23 51.75-37.07 98.85-38.58 100.93l-4.93 6.76V354h140c16.57-26.15 40.78-42.41 40.78-90a99.13 99.13 0 0 0-99.14-99.07zm-141.16 7.61a99.16 99.16 0 0 0-137.25 91.51c0 47.55 24.21 63.82 40.78 90h139.99v-73.82l-4.94-6.79c-1.51-2.05-35.34-49.15-38.58-100.9\"/>", "gold-bar": "<path fill=\"currentColor\" d=\"M341.28 22.78L254 123.75l63.156-33.656l4.438-2.375l4.437 2.405l18.314 9.938l-3.063-77.282zM129.814 46.563l24.375 130.407l88.718-47.282l-113.094-83.125zM321.53 108.97L83.345 235.905L192.156 293.5l237.47-125.75zm42.75 44.686l25.595 13.03l-197.313 103.94l-66.875-35.688l25.344-13.407l41.532 22.19l171.72-90.064zm92.19 18.22l9.092 24.03l26.22-22.656l-35.313-1.375zm-15.783 11.155L199.47 310.78l-5.782 83.376L465.75 249.344zm-334.562 19.564L16.562 226.78l36.876 19.564l6.093-16.28l1.25-3.314l3.126-1.656l42.22-22.5zm-34.438 48.312l-28.812 77l131.844 70.156l6.155-89.375l-109.188-57.78zm335.344 50.875l-174.25 92.75l54.907 103.44L325.5 358.093l142.47 26.625l-60.94-82.94zm-300.717 81.064l-19.438 44.812L144 402.876l-37.688-20.032z\"/>", "crown": "<path fill=\"currentColor\" d=\"m408.256 119.46l-37.7 52.165l19.57 44.426l34.8-37.214l-16.67-59.375zm86.074 12.513L384.44 249.498L334.01 135.02l-75.162 132.947l-86.948-131.78l-33.334 114.122L17.922 132.83l39.3 127.6c1.945-.348 3.94-.54 5.98-.54c18.812 0 34.26 15.452 34.26 34.262c0 13.823-8.346 25.822-20.235 31.22l5.337 17.33c12.425 25.466 71.863 45.152 176.582 47.206c110.805 2.174 178.12-17.54 189.854-47.207h-.002l4.357-20.26c-16.836-2.114-30.02-16.612-30.02-33.986c0-18.81 15.45-34.262 34.263-34.262c3.513 0 6.91.54 10.11 1.54l26.622-123.762zm-391.77 2.04l1.22 56.337l25.56 24.89l9.592-32.842l-36.37-48.386zm150.585 2.91l-24.483 51.36l28.955 43.885l24.922-44.08l-29.395-51.166zm204.453 135.962c-8.712 0-15.575 6.862-15.575 15.572s6.863 15.574 15.575 15.574s15.572-6.863 15.572-15.573s-6.86-15.572-15.572-15.572zM63.2 278.58c-8.71 0-15.573 6.864-15.573 15.574s6.862 15.573 15.574 15.573s15.573-6.862 15.573-15.573s-6.86-15.574-15.572-15.574zm130.33 17.842c18.812 0 34.26 15.45 34.26 34.262c0 18.81-15.448 34.26-34.26 34.26c-18.813 0-34.262-15.45-34.262-34.26s15.45-34.262 34.26-34.262zm131.234 0c18.812 0 34.26 15.45 34.26 34.262c0 18.81-15.448 34.26-34.26 34.26c-18.813 0-34.262-15.45-34.262-34.26s15.45-34.262 34.262-34.262m-131.235 18.69c-8.713 0-15.573 6.86-15.573 15.572c0 8.71 6.86 15.574 15.572 15.574c8.71 0 15.572-6.864 15.572-15.574s-6.86-15.573-15.573-15.573zm131.234 0c-8.712 0-15.573 6.86-15.573 15.572c0 8.71 6.862 15.574 15.574 15.574s15.574-6.864 15.574-15.574s-6.862-15.573-15.574-15.573z\"/>", "hooded-figure": "<path fill=\"currentColor\" d=\"M355.102 21.097c-33.682.164-64.173 18.585-74.615 50.5c21.357-.79 23.203 53.922 23.203 53.922l41.619 6.262c-13.41 12.963-50.025 5.967-50.025 5.967c-17.14 19.182-33.124 40.966-47.758 57.578c-15.952 18.127-35.2 38.103-57.018 60.086c-6.79 6.823 41.594-9.821 34.342-2.604c-24.567 12.751-42.297 16.097-61.764 32.069c-31.312 25.674-62.853 60.71-81.146 79.431c-7.711 7.91-44.362 37.674 20.469 34.74c2.404 7.52-1.621 9.456-7.493 15.293c-4.327 4.303-18.082.283-22.263 2.828c-22.172 35.055-17.246 37.975-27.43 58.047c-4.252 11.635 41.68-14.404 64.305-34.18c13.974-7.58 25.147-21.652 35.002-17.202c43.11 18.984 129.826 35.53 141.328 27.619c18.368-12.646-10.321-46.343 3.832-97.912c23.47 5.817 43.825 13.657 66.767 11.459c-1.581 49.307 3.56 55.306-3.888 104.777l59.129 21.127l1.91-13.809l-33.815-22.478c14.568-50.659 16.809-72.578 15.227-121.719c-.16-5.372-45.168-24.325-74.492-33.133l18.593-30.412c30.393-44.788 124.141-62.055 127.932-88.258c-13.02-19.676 3.022-27.384-25.092-21.912c-6.295 1.318-13.771 24.346-18.023 27.213c-7.843 5.276-40.655 24.477-51.951 18.377c-1.9-1.026 7.246-33.441 6.85-44.78c-.116-3.205-1.19-6.625-2.866-10.001c.185-.64 15.24-52.482 54.809-94.016c-43.978 25.134-65.332 79.925-65.354 79.98c-2.207-2.134-4.476-3.983-6.639-5.423c-1.916-14.7-4.819-73.02 68.598-78.776c-21.427-21.177-47.704-30.78-72.283-30.66\"/>", "diamond-hard": "<path fill=\"currentColor\" d=\"M78.594 20.313c-20.396-.083-40.037 3.83-57.78 12.468C126.016 63.043 213.21 117.8 289.185 187.813c-9.978-45.738-40.414-87.43-79.375-117.78c-11.143 8.35-27.725 8.505-41.156.75c-13.402-7.74-21.53-22.143-19.906-35.938c-23.19-9.237-47.145-14.438-70.156-14.532zm101.625 6.625c-5.215.166-9.516 2.475-11.532 5.968c-3.442 5.962-.55 15.975 9.343 21.688s19.997 3.212 23.44-2.75c3.44-5.962.58-16.006-9.314-21.72c-3.71-2.14-7.465-3.108-10.875-3.186c-.354-.01-.714-.012-1.06 0zm-43.25 73.906L31.75 283.188c5.972 8.454 13.093 14.29 25.125 15.062l105.47-182.78c-8.03-5.31-16.5-10.178-25.376-14.626m194.78 6.25l-17.406 10.78l-10.22 66.657l38.313-59.124l-10.687-18.312zm-140.344 61.72l-21.844 13.467l14.375 17.314l86.157-4.75l-78.688-26.03zm209.75.686l-3.78 1.156l-181.095 55.906l-3.75 1.188l-1.81 3.5l-42.314 82.875l-3.625 7.125l6.47 4.688l216.53 157.25l10.126 7.343l4.156-11.81l88.563-251.44l2.656-7.5l-7-3.81l-81.655-44.564l-3.47-1.906zm-2.03 20.188l63.28 34.562l-65.97 20.344l-33.248-43.813zm-54.97 16.968l33.28 43.813L279 280.843l2.78-54.938zM262.78 231.78L260 286.72l-67.22 20.75l32.782-64.19l37.22-11.5zm202.5 11.126L400 428.312l4.063-166.5l61.218-18.906zm-80.06 24.72l-4.064 166.5l-98.812-134.72l102.875-31.78zm-121.783 37.593L364.75 443.374L201.062 324.5l62.375-19.28z\"/>", "chess-pawn": "<path fill=\"currentColor\" d=\"M312.07 194.46A56.07 56.07 0 1 1 256 138.39a56.07 56.07 0 0 1 56.07 56.07M406 418.01H106v60h300zM282.33 261.52a71.8 71.8 0 0 1-52.15.2c-.73 58.91-62.35 114.06-96.75 140.28H378.9c-34.09-26.33-95.44-81.78-96.57-140.48\"/>", "envelope": "<path fill=\"currentColor\" d=\"M182.78 80.125c3.367 19.498 10.608 52.67 19.126 84.813c8.126 30.663 17.73 60.122 25.063 75.062c57.968-.962 148.212-16.707 252.343-46.344c-91.756-70.023-188.486-99.376-296.532-113.53zM164.657 85c-65.62 51.243-106.43 120.106-138.5 196.25c54.866-38.51 111.644-60.42 169.313-70.906c-3.995-12.636-7.88-26.486-11.626-40.625c-8.425-31.79-15.554-64.12-19.188-84.72zm322.281 125.906c-74.123 21.218-141.43 35.68-196.25 42.813c24.018 51.794 36.448 106.688 43.688 160.936c70.634-58.76 125.36-118.495 152.563-203.75zM201.53 228.28c-56.563 9.917-111.78 30.946-165.56 68.907c89.478 61.396 189.91 97.037 279.874 119.844c-7.362-55.057-20.104-109.997-44.75-161.03c-18.39 1.897-35.134 2.875-49.938 2.875h-5.344l-2.718-4.625c-3.898-6.69-7.77-15.598-11.563-25.97z\"/>", "spyglass": "<path fill=\"currentColor\" d=\"M84.438 20.78c-.414.005-.824.01-1.25.032c-2.273.113-4.742.477-7.376 1.094C65.28 24.373 52.858 31.236 42.094 42C31.33 52.763 24.467 65.186 22 75.72c-2.467 10.532-.738 18.23 3.75 22.718c3.93 3.93 10.33 5.763 18.938 4.5c-1.82-5.496-1.757-11.592-.407-17.282c2.182-9.194 7.5-18.247 15.314-26.062s16.836-13.13 26.03-15.313c2.3-.544 4.695-.876 7.064-.968c3.515-.135 7.022.307 10.312 1.407c1.3-8.664-.52-15.082-4.47-19.032c-3.154-3.156-7.896-4.97-14.093-4.907zm9.937 41.126c-.332-.006-.694.01-1.063.032c-.98.06-2.08.23-3.343.53c-5.057 1.2-11.542 4.728-17.157 10.344c-5.616 5.617-9.145 12.1-10.344 17.157c-1.2 5.054-.25 7.718 1.03 9l.344.343l.312.406l41.344 51.25c4.423-9.226 10.846-18.254 19.03-26.44c8.186-8.183 17.214-14.607 26.44-19.03L99.72 64.156l-.407-.312l-.344-.344c-.84-.84-2.273-1.552-4.595-1.594zm85.22 55.344a31 31 0 0 0-2.376.03c-2.168.115-4.54.465-7.064 1.064c-10.095 2.394-22.042 9.042-32.406 19.406s-17.012 22.31-19.406 32.406s-.727 17.367 3.5 21.594l.344.375l.312.375l3.75 4.625c.046-.207.076-.418.125-.625c3.576-15.268 12.593-30.935 26.125-44.47c13.467-13.468 29.05-22.452 44.25-26.06l-4.25-3.44l-.375-.343l-.375-.343c-2.774-2.775-6.828-4.448-12.156-4.594zm31.186 25.656c-2.895-.01-6.086.374-9.56 1.188c-11.122 2.604-24.185 9.838-35.5 21.156c-11.318 11.318-18.552 24.378-21.157 35.5c-2.117 9.036-1.316 16.178 1.656 21.125l.093.156l48.375 59.94c6.217-18.252 17.894-36.74 34.218-53.064c16.332-16.33 34.835-28.003 53.094-34.22L219.75 144.5c-2.557-1.017-5.562-1.583-8.97-1.594zm99.25 65.344c-.697.007-1.41.027-2.124.063c-3.814.188-7.85.798-12.125 1.812c-17.098 4.056-36.72 15.005-53.686 31.97c-16.965 16.963-27.913 36.586-31.97 53.686c-4.055 17.102-1.384 30.74 6.94 39.064l.342.344l.313.406l.31.406a93 93 0 0 1 1.907-11c5.25-22.406 18.652-45.87 38.907-66.125s43.718-33.658 66.125-38.906c3.702-.87 7.4-1.513 11.06-1.907l-.436-.344l-.406-.314l-.344-.344c-5.853-5.852-14.346-8.918-24.813-8.812zm35.22 27.97c-4.95-.034-10.325.6-16.03 1.936c-18.262 4.278-39.118 15.898-57.158 33.938s-29.66 38.896-33.937 57.156c-3.19 13.618-2.38 25.28 1.97 34.063l55.874 69.28c.46-3.185 1.058-6.378 1.81-9.593c6.32-26.98 22.565-55.408 47.126-79.97c24.56-24.56 52.96-40.773 79.938-47.092c2.055-.482 4.108-.89 6.156-1.25l-67.53-54.5h-.033c-5.132-2.575-11.256-3.924-18.187-3.97zm103.094 75.5c-.947.005-1.907.017-2.875.06c-5.166.236-10.637 1.008-16.345 2.345c-22.832 5.348-48.686 19.78-71.03 42.125c-22.347 22.345-36.778 48.2-42.126 71.03c-5.35 22.833-1.77 41.703 9.905 53.376c7.86 7.862 18.996 12.047 32.406 12.313a47 47 0 0 1-2-1.876c-13.45-13.452-16.224-33.735-11.5-53.906c4.726-20.172 16.757-41.163 34.908-59.313c18.15-18.15 39.172-30.213 59.343-34.938c5.044-1.18 10.086-1.898 15.033-2.093c14.84-.586 28.754 3.505 38.843 13.594a43 43 0 0 1 1.938 2.062c-.245-13.438-4.44-24.595-12.313-32.47c-8.207-8.207-19.98-12.4-34.186-12.31zm8.28 47.717c-.65.005-1.3.032-1.968.063c-3.564.167-7.37.687-11.375 1.625c-16.024 3.754-34.44 14.003-50.374 29.938c-7.822 7.822-14.263 16.238-19.25 24.687a91 91 0 0 1 5.438-5.938c17.012-17.01 38.125-24.96 53.22-21.5c-5.877 2.765-11.803 6.865-17.158 12.22c-16.19 16.19-21.17 37.454-11.125 47.5c7.735 7.733 22.152 6.587 35.75-1.75c-3.07 4.568-6.748 9.03-10.967 13.25c-18.512 18.51-41.876 26.32-57.063 20.343c7.814 6.11 19.617 7.906 34.156 4.5c16.025-3.754 34.44-14.003 50.375-29.938s26.185-34.35 29.94-50.375c3.752-16.024 1.195-28.71-6.5-36.406c-5.413-5.41-13.32-8.293-23.095-8.22z\"/>", "fedora": "<path fill=\"currentColor\" d=\"M239.125 97.438c-8.085.263-14.998 3.486-22.125 9.062c-10.136 7.93-19.822 21.153-28.906 36.47c-12.06 20.333-22.702 43.987-35.188 63.686l1.156.72c-.418.68-.383.62-.25 1.374c.134.754.767 2.354 2.407 4.5c3.277 4.293 10.342 10.21 19.936 16.156c19.188 11.89 48.29 24.49 78.813 34.906c30.52 10.418 62.6 18.744 87.874 22.625c12.637 1.94 23.6 2.753 31.406 2.313c6.83-.385 10.57-2.374 11.094-2.47c2.313-12.74 5.12-26.273 7.437-40.03c5.32-31.57 7.318-63.1-.686-79.188c-7.48-15.038-17.617-20.69-29.03-22.375c-7.012-1.034-14.537-.068-21.627 1.97c8.783 5.46 18.177 9.676 28.594 11.624l-3.436 18.376c-29.7-5.554-51.25-24.54-69.344-42s-33.43-33.012-47.156-36.437c-3.314-.828-6.41-1.236-9.344-1.282a31 31 0 0 0-1.625 0M51.72 172.156c-3.565.077-6.743.487-9.532 1.22c-11.158 2.926-17.707 9.42-21.282 27.343c-5.598 28.066 2.315 52.298 19.938 74.874s45.243 42.83 77.625 59.937c62.247 32.887 141.57 54.053 199.155 63.19l7.594-18.064l4.342-10.28l9.344 6.062l54.25 35.062c32.376 2.315 60.15-1.828 77.78-10.563c9.02-4.468 15.296-9.976 18.94-16.062c3.642-6.086 5.003-12.87 3.437-21.72c-4.446-25.12-12.418-39.6-23.375-49.31c-10.958-9.712-25.828-15.125-45.313-19.22c-6.452-1.356-13.402-2.563-20.75-3.75c-2.82 16.205-4.812 30.047-4.188 38.344c.416 5.53-2.52 11.542-6.625 14.717c-4.104 3.176-8.748 4.535-13.843 5.407c-10.19 1.743-22.893 1.178-37.908-.75c-30.03-3.857-68.82-13.617-106.125-26.375c-37.304-12.76-72.902-28.365-96.687-44.908c-11.892-8.27-21.073-16.588-25.813-26.78c-2.37-5.097-3.465-10.944-2.28-16.688c1.183-5.744 4.534-10.91 9.156-15.094c5.593-5.063 11.163-12.628 16.78-21.625c-15.758-6.912-30.355-12.82-43.468-17.125c-16.417-5.39-30.464-8.075-41.156-7.844zm88.968 51.47c-2.743 3.246-5.603 6.26-8.594 8.968c-2.423 2.193-3.146 3.77-3.406 5.03c-.26 1.262-.158 2.677.937 5.032c2.19 4.71 9.037 11.992 19.563 19.313c21.05 14.64 55.74 30.15 92.03 42.56c36.292 12.413 74.398 21.896 102.47 25.5c14.035 1.804 25.686 2.02 32.375.876c2.73-.467 4.262-1.1 4.968-1.47c-.39-6.627.103-14.072 1.095-22.123c-2.2.287-4.467.46-6.813.593c-9.955.562-21.878-.436-35.312-2.5c-26.868-4.126-59.644-12.682-91.063-23.406c-31.418-10.724-61.326-23.52-82.625-36.72c-10.65-6.598-19.196-13.17-24.937-20.686c-.24-.316-.456-.648-.688-.97z\"/>", "radar-dish": "<path fill=\"currentColor\" d=\"M227.47 31.47c-67.048 70.547-83.972 178.936-32.907 267.467c51.07 88.544 153.333 128.083 247.906 105.22l-215-372.688zm232.81 82.155a31.1 31.1 0 0 0-14.81 4.188c-11.303 6.53-17.02 19.035-15.44 31.218l-96.31 29.25l34.842 60.345L442 169.812c9.755 7.504 23.456 8.826 34.78 2.282c14.992-8.663 20.117-27.822 11.47-42.813c-5.945-10.305-16.856-15.948-27.97-15.655zm-311.874 107.5l-26.656 4.688l10.688 60.53l-42.063 39.376l18.688 32.124l58.656-17.813l3.155 4.158L53.53 493.094h78.345l85.344-21.53l52.686 21.53h50.563l-7.064-45.78l.813-.22l-.97-.625l-4.75-30.72c-6.82-2.366-13.532-5.066-20.125-8.03l3.844 24.967l-51-33.437l18.75-6.594a241 241 0 0 1-19.033-13.125l-19.375 6.814l-39.625-26l5.813-7.375l15.156-9.658a242.3 242.3 0 0 1-24.53-35.03c-16-27.74-25.828-57.3-29.97-87.157zm21.906 153.97l29.094 19.06l-61.062 21.5l31.97-40.56zm48.72 31.967l49.343 32.344l-49.78 12.563l-58.845-24.033l59.28-20.875zm-94.813 26.532l5.718 2.312l58.125 23.75L82.75 486.22l41.47-52.626zm170.968 18.312l5.187 33.438l-52.625-21.47l45.813-11.562z\"/>", "chess-queen": "<path fill=\"currentColor\" d=\"M477.518 181.966a25 25 0 0 1-34.91 23l-62.29 150.26h-248.92l-62.24-150.19a25 25 0 1 1 9.73-7.29l87 71.2l20.92-126.4a25 25 0 1 1 14.7-1.85l54.31 117l54.42-117.3a25 25 0 1 1 14.58 2.08l20.93 126.42l87.26-71.3a25 25 0 1 1 44.51-15.63m-71.66 241.25h-300v60h300zm-27.75-52h-244.22v36h244.22z\"/>", "eagle-emblem": "<path fill=\"currentColor\" d=\"M35.31 22.3C27.498 42.766 22.138 64.643 20 87.378l103.705 27.79l-4.838 18.052l-99.873-26.763c-.012.954-.035 1.905-.035 2.86a245 245 0 0 0 3.48 41.23h94.146v18.687H26.393a241.5 241.5 0 0 0 13.29 38.547l79.184-21.216l4.838 18.05l-75.64 20.27a243 243 0 0 0 20.396 31.636l61.933-35.756l9.343 16.183l-59.22 34.192a243 243 0 0 0 25.132 24.4l44.73-44.726l13.214 13.215l-43.055 43.052a240 240 0 0 0 28.186 17.357l28.734-49.772l16.186 9.346l-27.987 48.472a237.3 237.3 0 0 0 39.156 12.87c.99 3.566 2.08 7.103 3.25 10.593c-12.36 9.993-24.163 20.49-35.12 31.728a33.7 33.7 0 0 0-14.75-3.373c-18.707 0-33.874 15.164-33.874 33.873c0 1.715.13 3.402.377 5.05c2.02-11.514 12.06-20.265 24.153-20.265c3.103 0 6.068.582 8.8 1.633c-10.103 12.102-19.193 25.08-26.906 39.23c13.897-7.544 27.684-15.755 41.15-24.764a24.5 24.5 0 0 1 1.485 8.43c0 12.122-8.796 22.184-20.352 24.168a34 34 0 0 0 5.168.393c18.71 0 33.873-15.168 33.873-33.875c0-4.17-.757-8.16-2.134-11.848c10.033-7.467 19.823-15.43 29.26-23.984c2.978 5.705 6.203 11.034 9.65 15.818l-43.53 87.17c48.267 22.47 115.7 22.76 157.872 0l-42.13-84.36c3.722-4.81 7.21-10.25 10.426-16.14c8.577 7.617 17.428 14.77 26.483 21.508a33.8 33.8 0 0 0-2.13 11.836c0 18.707 15.165 33.873 33.874 33.873c1.758 0 3.486-.132 5.172-.39c-11.56-1.983-20.355-12.045-20.355-24.168c0-2.964.525-5.805 1.49-8.435c13.464 9.006 27.247 17.223 41.143 24.767c-7.71-14.148-16.78-27.136-26.877-39.238a24.5 24.5 0 0 1 8.775-1.623c12.09 0 22.13 8.75 24.15 20.262c.246-1.647.377-3.332.377-5.047c0-18.71-15.166-33.873-33.875-33.873a33.76 33.76 0 0 0-14.72 3.355c-10.007-10.27-20.74-19.908-31.946-29.12a209 209 0 0 0 5.132-16.886a238 238 0 0 0 23.2-8.283l-28.497-49.356l16.186-9.346l29.34 50.816c9.98-5.11 19.555-10.9 28.672-17.308l-44.146-44.147l13.215-13.216l45.926 45.922a243 243 0 0 0 25.666-24.6l-60.95-35.19l9.343-16.182l63.748 36.804a243 243 0 0 0 20.87-32.07l-77.93-20.883l4.837-18.05l81.534 21.847a241.7 241.7 0 0 0 13.584-39.178h-92.836v-18.687h96.777a245.4 245.4 0 0 0 3.48-41.23c0-1.19-.025-2.376-.044-3.563L397.652 133.22l-4.836-18.054L499.09 86.69c-2.18-22.49-7.52-44.13-15.254-64.39h-.004c-26.517 41.51-83.592 73.934-154.764 87.02c12.67 15.603 20.442 35.52 20.442 57.233c0 31.196-15.723 58.718-39.604 75c-21.27-12.407-42.907-28.878-45.52-43.814l17.653-3.81l-2.235-10.352c15.67-11.335 33.936-9.138 53.433-.01l-18.302-40.414l-41.903 9.04l-2.846-13.188V139l-80.87 17.453l20.458 30.266c-8.595 19.678-2.717 41.68 5.45 58.56c-27.204-15.57-45.592-44.998-45.592-78.73c0-21.713 7.772-41.63 20.44-57.232C118.904 96.234 61.83 63.81 35.312 22.3zm216.45 132.567c5.244-.056 9.98 3.573 11.13 8.9c1.312 6.085-2.557 12.084-8.644 13.397s-12.085-2.556-13.398-8.643c-1.314-6.085 2.556-12.086 8.642-13.4c.76-.163 1.52-.245 2.27-.253z\"/>", "ghost": "<path fill=\"currentColor\" d=\"M373.688 22.063c-1.245-.014-2.498 0-3.75.03c-31.364.748-65.528 15.414-96.938 47.313c-88.264 89.642-154.092 171.18-242.938 174.03c23.65 18.21 54.87 31.21 85.25 36.783c-24.375 29.26-50.877 47.65-93.437 64.842c37.915 9.124 74.452 6.5 109.813-2.343c-27.29 34.35-62.118 65.85-107.47 95.78c60.376-.392 136.226-12.138 181.626-47.906c-4.842 30.69-16.186 65.125-43.22 100.47c70.74-18.73 117.115-42.386 146.595-83.533c2.905 27.513-.94 45.098-11.095 80.595c78.006-66.3 150.857-164.775 182.78-270.97C513.44 108.94 452.066 22.89 373.69 22.063zM371.03 96.47c5.76 0 11.1 1.732 15.564 4.686c-7.706.283-13.875 6.6-13.875 14.375c0 7.956 6.45 14.407 14.405 14.407c5.118 0 9.6-2.665 12.156-6.687c.028.503.033 1.022.033 1.53c0 15.633-12.648 28.314-28.282 28.314c-15.632 0-28.31-12.68-28.31-28.313c0-15.63 12.678-28.31 28.31-28.31zm67.376 34.874a28.2 28.2 0 0 1 12.438 2.875c-5.734 1.9-9.875 7.284-9.875 13.655c0 7.955 6.45 14.406 14.405 14.406c4.54 0 8.547-2.093 11.188-5.374c.086.902.156 1.826.156 2.75c0 15.632-12.68 28.313-28.314 28.313c-15.633 0-28.312-12.682-28.312-28.314s12.68-28.312 28.312-28.312zm-111.5 32.47l4.906 45.155l29.782-25.032l4.625 42.53l31.31-26.343l4.314 39.75l30.312-25.47l5.97 55.032l-43.938 36.938l-4.313-39.75l-30.313 25.47l-4.625-42.533l-31.312 26.344l-4.906-45.156l-29.783 25.03l-5.968-55.03l43.936-36.938z\"/>", "puppet": "<path fill=\"currentColor\" d=\"M257.406 17.188c-25.61 0-46.22 20.72-46.22 46.593c0 25.875 20.61 46.595 46.22 46.595s46.25-20.72 46.25-46.594c0-25.872-20.64-46.593-46.25-46.593zm122.78 37.937l-78.31 58.625c2.665 5.776 4.776 12.026 6.25 18.656l69-51.656l3.062-25.625zm-255.342 1.28l8.875 27.407l64.186 39.376c2.513-5.943 5.514-11.462 8.938-16.47zM398.47 59.47l-3.095 26.28l41.438 52.625a45.75 45.75 0 0 1 16.312-9.47zm-291.94 1l-51.718 80c6.345 1.322 12.192 3.976 17.282 7.655l41.844-64.72l-7.407-22.936zm111.94 55.5c-7.12 10.803-12.285 24.91-13.907 40.686c-2 19.438 1.785 37.464 9.062 50.563c7.277 13.098 17.574 20.998 29.28 22.218c11.708 1.22 23.405-4.372 33.19-15.688c9.783-11.316 17.156-28.218 19.155-47.656c1.74-16.923-.89-32.787-6.406-45.25c-9.327 5.225-20.04 8.22-31.438 8.22c-14.59 0-28.083-4.874-38.937-13.095zm248.75 29.374c-14.947 0-26.876 11.93-26.876 26.875s11.93 26.874 26.875 26.874s26.842-11.93 26.842-26.875c0-14.947-11.897-26.876-26.843-26.876zM45.56 158.22c-14.946 0-26.874 11.896-26.874 26.843s11.928 26.875 26.875 26.875s26.843-11.93 26.843-26.875c0-14.947-11.897-26.844-26.844-26.844zm166.94 71.81c-10.02 7.32-16.327 17.48-16.53 27.532c-.185 9.06 3.95 16.745 11.655 22.625s19.014 9.51 32.03 8.75c26.036-1.52 46.228-20.007 46.595-38.125c.148-7.302-2.523-13.71-7.594-19c-10.786 8.85-23.713 13.758-37.28 12.344c-11.08-1.154-20.883-6.343-28.876-14.125zm69.906 62.5c-9.156 6.97-20.466 11.91-32.72 14.033l47.783 81.125l15.874-13.625l-30.938-81.532zm-81.687 5.564l-9.595 91.78l18.53 13.345l24.532-95.5c-12.492-.33-24.01-3.736-33.468-9.626zm125.124 89.844l-15.72 13.5l65.22 51.03c2.495-9.733 8.156-18.518 16.156-24.78zm-142.47 19.375l-55.905 29.75c4.933 6.162 8.355 13.66 9.53 22c.09.648.156 1.29.22 1.937l64.56-40.406l-18.405-13.28zM419.28 436.75a27.2 27.2 0 0 0-7.686 1.188c-14.29 4.384-22.197 19.273-17.813 33.562c4.385 14.29 19.275 22.197 33.564 17.813s22.196-19.274 17.812-33.563c-3.596-11.72-14.268-19.132-25.875-19zm-327 1.78a28 28 0 0 0-4.124.283c-14.8 2.084-24.928 15.543-22.844 30.343c2.085 14.8 15.544 24.928 30.344 22.844s24.928-15.544 22.844-30.344c-1.824-12.95-12.355-22.316-24.875-23.062c-.447-.027-.892-.058-1.344-.063z\"/>", "hidden": "<path fill=\"currentColor\" d=\"M16.375 17.22v94.28l20.47 14.25l6.374-32.063l50.468 33.22L71.844 37.03l29.53 14.032L91.22 17.22H16.374zm119.72 0l19.843 42.03l-42.032 46.72H155l4.656 39.718L180.686 120l10.408 61.938l38.75-56.72l25.22 32.657l24.186-91.156l33.78 21.124l.595-50.78l47.656 24.436l-3.03 67.5l28.438-41.813l12.78 22.126l60.157-64.25l1.188 44.187l33.875-42.625V17.22H136.094zM85.468 186.03c-16.63.038-34.107 1.616-52.345 4.376l-7.906 1.188l-.064 7.97c-.35 40.24 4.84 67.31 16.125 85.936c11.287 18.627 29.17 27.313 48.626 29.938c6.937.935 14.17 1.266 21.656 1.218v-92.47c-18.67 4.285-32.593 20.996-32.593 40.97c0 12.76 5.68 24.195 14.655 31.906a78 78 0 0 1-1.22-.156c-16.03-2.162-26.822-7.34-35.155-21.094c-7.72-12.74-12.852-34.287-13.313-67.968c14.533-1.918 28.44-3.073 41.47-3.094c25.72-.042 48.403 3.894 67.593 12.78c27.768 12.86 49.145 36.087 63.406 75.626c-23.567-1.313-45.838.293-65.906 1.97c7.748-7.628 12.563-18.238 12.563-29.97c0-20.04-14.044-36.785-32.813-41v91.75c29.98-2.004 63.35-7.024 98.438-3.187l13.968 1.53l-4-13.47c-15.143-51.256-42.066-83.663-77.812-100.217c-22.342-10.347-47.66-14.594-75.375-14.532zm347.624 0c-27.716-.06-53.034 4.186-75.375 14.532c-35.748 16.555-62.67 48.962-77.814 100.22l-3.97 13.468l13.94-1.53c35.57-3.89 69.386 1.335 99.687 3.28v-92.125c-19.397 3.735-34.063 20.795-34.063 41.28c0 11.726 4.822 22.344 12.563 29.97c-20.063-1.682-42.327-3.31-65.875-2c14.26-39.522 35.645-62.737 63.406-75.594c19.19-8.886 41.87-12.822 67.594-12.78c13.038.022 26.924 1.173 41.468 3.094c-.46 33.68-5.624 55.228-13.344 67.97c-8.333 13.753-19.093 18.93-35.125 21.092c-.41.056-.832.107-1.25.156c8.984-7.71 14.688-19.137 14.688-31.906c0-19.525-13.332-35.927-31.375-40.656v92.156c7.04.004 13.86-.335 20.406-1.22c19.458-2.623 37.37-11.31 48.656-29.936c11.287-18.627 16.443-45.695 16.094-85.938l-.062-7.968l-7.875-1.188c-18.24-2.76-35.747-4.338-52.376-4.375zm37.937 139.19l-2.717 35.124l-80.407-4.063l78.375 66.25l-39.874 9.44l68.28 27.03l.002-105.406l-23.657-28.375zm-131.124 12.03L274.5 422.53l-12.28-42.06l-29.19 96.936l-50.218-67.72l-14.593 85.845h257.53l-6.406-34.467l-53.156 19.875l-9.344-53.157l-16.938 13.44zm-300.78 15.188l-22.75 19.843v123.25h130.06l-16.186-76.5l-13.875 16.72l-24.688-54.125l-33.28 54.344l-19.282-83.533z\"/>", "speaker": "<path fill=\"currentColor\" d=\"m275.5 96l-96 96h-96v128h96l96 96zm51.46 27.668l-4.66 17.387c52.066 13.95 88.2 61.04 88.2 114.945s-36.134 100.994-88.2 114.945l4.66 17.387C386.81 372.295 428.5 317.962 428.5 256c0-61.963-41.69-116.295-101.54-132.332m-12.425 46.365l-4.658 17.387C340.96 195.748 362.5 223.822 362.5 256s-21.54 60.252-52.623 68.58l4.658 17.387C353.402 331.552 380.5 296.237 380.5 256s-27.098-75.552-65.965-85.967m-12.424 46.363l-4.657 17.387C307.55 236.49 314.5 245.547 314.5 256s-6.95 19.51-17.047 22.217l4.658 17.387c17.884-4.792 30.39-21.09 30.39-39.604s-12.506-34.812-30.39-39.604\"/>", "speaker-off": "<path fill=\"currentColor\" d=\"m275.5 96l-96 96h-96v128h96l96 96zm50.863 89.637l-12.726 12.726L371.273 256l-57.636 57.637l12.726 12.726L384 268.727l57.637 57.636l12.726-12.726L396.727 256l57.636-57.637l-12.726-12.726L384 243.273z\"/>", "stopwatch": "<path fill=\"currentColor\" d=\"M256 91.088c-111.453 0-202.122 88.575-202.122 197.456C53.878 397.426 144.548 486 256 486s202.122-88.574 202.122-197.456S367.452 91.089 256 91.089zm0 375.866c-100.942 0-183.076-80.039-183.076-178.41S155.058 110.134 256 110.134s183.076 80.04 183.076 178.41c0 98.371-82.134 178.41-183.076 178.41m-.571-178.41l128.558 99.55A165.6 165.6 0 0 1 256 447.908c-90.467 0-164.03-71.493-164.03-159.365c0-87.681 73.266-159.055 163.447-159.352v159.352zM256 72.043a224.7 224.7 0 0 0-66.66 10.07V56.354A30.354 30.354 0 0 1 219.694 26h72.695a30.354 30.354 0 0 1 30.27 30.354v25.76A224.7 224.7 0 0 0 256 72.042zm128.939 40.71l20.117-19.748c8.797-8.642 21.272-10.463 27.878-4.083l20.403 19.748c6.594 6.38 4.761 18.558-3.988 27.2l-19.438 19.045a221 221 0 0 0-44.96-42.162zM82.435 154.51l-19.391-19.046c-8.797-8.642-10.713-20.724-4.202-26.985L78.875 89.1c6.476-6.26 18.856-4.344 27.652 4.298l20.046 19.688a221 221 0 0 0-44.138 41.425z\"/>", "padlock": "<path fill=\"currentColor\" d=\"M254.28 17.313c-81.048 0-146.624 65.484-146.624 146.406V236h49.594v-69.094c0-53.658 43.47-97.187 97.03-97.187c53.563 0 97.032 44.744 97.032 97.186V236h49.594v-72.28c0-78.856-65.717-146.407-146.625-146.407zM85.157 254.688c-14.61 22.827-22.844 49.148-22.844 76.78c0 88.358 84.97 161.5 191.97 161.5c106.998 0 191.968-73.142 191.968-161.5c0-27.635-8.26-53.95-22.875-76.78H85.155zM254 278.625c22.34 0 40.875 17.94 40.875 40.28c0 16.756-10.6 31.23-25.125 37.376l32.72 98.126h-96.376l32.125-98.125c-14.526-6.145-24.532-20.62-24.532-37.374c0-22.338 17.972-40.28 40.312-40.28z\"/>", "check-mark": "<path fill=\"currentColor\" d=\"M17.47 250.9C88.82 328.1 158 397.6 224.5 485.5c72.3-143.8 146.3-288.1 268.4-444.37L460 26.06C356.9 135.4 276.8 238.9 207.2 361.9c-48.4-43.6-126.62-105.3-174.38-137z\"/>", "cross-mark": "<path fill=\"currentColor\" d=\"M105.367 18.328c23.14 15.444 46.098 31.27 68.55 47.572c-45.055-20.895-94.51-35.918-149.37-44.246c46.697 26.72 91.596 55.58 135.705 85.524c-37.203-18.033-77.48-32.22-121.602-41.37c58.218 34.322 109.368 72.465 154.71 114.206C136.02 227.227 86.295 284.717 45.79 354.18c27.11-24.29 54.91-47.545 82.868-70.68C81.942 339.36 45.05 405.01 20.2 482.135c20.36-24.62 40.988-48.203 61.905-70.817c44.7-67.485 89.567-147.11 148.856-170.418c-29.61 30.708-63.36 75.164-98.25 118.145c40.99-40.437 83.09-77.46 126.415-111.512c61.598 70.49 110.757 149.38 152.145 235.873c-6.738-44.794-16.796-87.384-30.03-127.666l46.444 65.53s-26.037-72.69-43.66-101.987c40.76 55.91 78.208 114.428 112.328 175.205c-18.674-89.454-50.512-169.772-98.893-238.224a1783 1783 0 0 1 100.93 109.045C465.048 288.827 423.58 221.82 372.214 167c40.224-25.887 81.48-49.73 123.863-71.783a757 757 0 0 0-92.006 21.934c21.836-16.173 44.41-32.124 67.024-47.523c-37.987 11.91-74.633 25.775-109.067 41.433c42.668-27.673 86.32-53.668 131.004-78.602h-.003c-67.47 18.055-130.83 42.19-188.998 73.548c-56.294-41.79-122.01-71.787-198.663-87.68z\"/>", "share": "<path fill=\"currentColor\" d=\"M384 64a64 64 0 0 0-64 64a64 64 0 0 0 1.1 11.3l-146.3 73.2A64 64 0 0 0 128 192a64 64 0 0 0-64 64a64 64 0 0 0 64 64a64 64 0 0 0 46.8-20.5L321 372.7a64 64 0 0 0-1 11.3a64 64 0 0 0 64 64a64 64 0 0 0 64-64a64 64 0 0 0-64-64a64 64 0 0 0-46.8 20.5L191 267.4a64 64 0 0 0 1-11.4a64 64 0 0 0-1.1-11.4l146.3-73.1A64 64 0 0 0 384 192a64 64 0 0 0 64-64a64 64 0 0 0-64-64\"/>", "wax-seal": "<path fill=\"currentColor\" d=\"M283.406 26c-31.262-.124-67.23 14.174-87.406 24.813c-14.187 7.48-63.924 37.248-106.594 45.5c-55.05 10.643-86.878 63.63-54.594 90.156c53.676 44.1 55.533 101.236 15.844 143.186c-43.832 46.33 1.16 113.166 63.844 105.625s89.117.543 121.03 32.44c41.408 41.38 131.457 24.757 153.595-32.595c10.275-26.614 24.304-56.372 58.594-68.563c40.316-14.328 52.335-59.373 26.217-90.625c-19.376-23.183-21.61-47.184 4.875-95.468c21.756-39.664 4.657-83.827-55.937-80.44c-45.002 2.515-64.425-27.456-97.156-59.374C314.866 30.074 299.78 26.066 283.405 26zm-20.312 76.188c87.992 0 159.53 71.508 159.53 159.5c0 87.994-71.538 159.53-159.53 159.53s-159.53-71.536-159.53-159.53c0-87.995 71.538-159.5 159.53-159.5m0 18.687c-77.892 0-140.813 62.918-140.813 140.813s62.922 140.843 140.814 140.843c77.89 0 140.844-62.948 140.844-140.842c0-77.892-62.953-140.813-140.844-140.813zm-9.344 19.188h18.688v12.562l32.218 9.78l-32 9.72h-.78v97.47H253.75V172.53l-33.344-10.124l33.344-10.125zm-51.875 40.343c9.892-.023 20.71 2.28 32.313 7.156v20.594c-14.94-7.682-27.267-9.843-36.657-8.844c-11.21 1.194-18.696 6.513-23.468 14.125c-9.34 14.902-7.106 39.607 13.907 56.157h-25.657c-14.936-20.91-15.937-47.15-4.063-66.094c7.603-12.13 20.8-20.992 37.313-22.75c2.064-.22 4.16-.34 6.312-.344m122.438 0c2.153.005 4.28.124 6.343.344c16.513 1.758 29.71 10.62 37.313 22.75c11.872 18.944 10.872 45.183-4.064 66.094H338.22c21.01-16.55 23.245-41.255 13.905-56.156c-4.77-7.613-12.258-12.932-23.47-14.125c-9.69-1.032-22.498 1.294-38.092 9.593v-20.75c12.145-5.308 23.443-7.774 33.75-7.75m-71.438 16.875q.078.049.156.095l-.155.25v-.344zm-81.563 91h183.563v18.44h-34.28v17.81h34.28v18.69H171.312v-18.69h36.47v-17.81h-36.47zm55.157 18.44v17.81h27.28v-17.81zm45.968 0v17.81h29.468v-17.81h-29.47zm-9.157 50.03c7.64 0 13.845 6.204 13.845 13.844s-6.204 13.844-13.844 13.844s-13.842-6.204-13.842-13.844s6.203-13.844 13.843-13.844zM457 410.5c-7.208.234-14.82 2.62-21.5 7.688c-34.04 25.825-9.88 74.987 31.938 40.437c32.292-26.678 13.11-48.89-10.438-48.125\"/>"};
+function gi(n, cls) { return '<svg viewBox="0 0 512 512" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + (GI[n] || '') + '</svg>'; }
+const RANK_ICONS = SPY ? ["chess-pawn", "envelope", "spyglass", "fedora", "radar-dish", "chess-queen", "eagle-emblem", "ghost", "puppet", "hidden"] : HEIST ? ["binoculars", "steering-wheel", "briefcase", "lock-picking", "crowbar", "chess-king", "gold-bar", "crown", "hooded-figure", "diamond-hard"] : ["trowel", "bookshelf", "magnifying-glass", "amphora", "greek-temple", "open-book", "key", "owl", "laurel-crown", "sun"];
+const TIERS = ["Bronze", "Bronze", "Silver", "Silver", "Gold", "Gold", "Platinum", "Platinum", "Obsidian", "Crimson"];
+function medal(k, big) { const s = document.createElement("span"); s.className = "ricon medal t" + k + (big ? " big" : ""); s.innerHTML = gi(RANK_ICONS[k]); s.title = TIERS[k] + " tier"; return s; }
 const CASES = window.YC_CASES || [];
 var setupJob = null; // set while a decision is typing out
 
@@ -1267,7 +1375,7 @@ function lc(t) { return t && t.length > 1 && t[1] === t[1].toLowerCase() && t[0]
 function fmtLoss(cost) { return C.stake.unit === "%" ? "−" + cost + "% " + C.stake.label.toLowerCase() : C.stake.unit === "money" ? "−" + money(cost) : "−" + cost.toLocaleString() + " " + C.stake.unit; }
 function drawMeter(p) {
   const f = P.stake / C.stake.start;
-  $(p + "Label").textContent = C.stake.label; $(p + "Val").textContent = fmtStake(p === "m0" ? C.stake.start : P.stake);
+  $(p + "Label").textContent = "At stake: " + C.stake.label; $(p + "Val").textContent = fmtStake(p === "m0" ? C.stake.start : P.stake);
   const fill = $(p + "Fill"); fill.style.width = (p === "m0" ? 100 : f * 100) + "%";
   fill.className = "mfill" + (p !== "m0" && f < 0.4 ? " bad" : p !== "m0" && f < 0.8 ? " warn" : "");
 }
@@ -1279,9 +1387,9 @@ function optById(st, id) { return st.opts.find((o) => o.id === id); }
 function savedHistory() { return store.get("yc-history", {}); }
 function streakBefore(hist) { let s = 0; for (let i = 1; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (hist[dayKey(d)]) s++; else break; } return s; }
 function updatePill() {
-  if (ARCH) { $("streak").textContent = "REPLAY"; return; }
+  if (ARCH) { $("streak").textContent = "Replay"; return; }
   const hist = savedHistory(), s = streakBefore(hist) + (hist[today] ? 1 : 0);
-  $("streak").textContent = s > 1 ? s + " IN A ROW" : "DAY " + number;
+  $("streak").textContent = s > 1 ? s + " in a row" : "Day " + number;
 }
 
 // ===== SCREENS =====
@@ -1331,12 +1439,12 @@ let callTick = null;
 function stopCall() { try { CALL.pause(); } catch (e) {} clearInterval(callTick); callTick = null; const im = $("briefBell").querySelector("img"); if (im) im.classList.remove("talk"); }
 function afterCall() {
   stopCall();
-  $("briefTag").textContent = "BELLAMY";
+  $("briefTag").textContent = "Bellamy";
   say("briefBell", "briefText", C.brief, "smug", () => { $("toFile").classList.add("shown"); });
 }
 function playCall() {
   const box = $("briefText"), im = $("briefBell").querySelector("img");
-  $("briefTag").textContent = "ON THE LINE";
+  $("briefTag").textContent = "On the line";
   setMood("briefBell", "neutral"); box.textContent = "…";
   let started = false;
   const p = Sound.isOn() ? CALL.play() : Promise.reject(new Error("muted"));
@@ -1352,7 +1460,7 @@ function playCall() {
 }
 function textBrief() {
   // fallback when audio can't play (muted, blocked or missing): Bellamy reads it out instead
-  $("briefTag").textContent = "ON THE LINE";
+  $("briefTag").textContent = "On the line";
   const lines = SPY ? ["Are you alone? Good. No names on this line.", "We have a situation, and London needs a decision. I'm sending the file through now.", "Twenty seconds a call. It's your call."]
     : HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a go, yeah? It's your call."]
     : ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
@@ -1363,7 +1471,7 @@ function textBrief() {
 
 function showIntro() {
   $("tag").textContent = "File " + String(number).padStart(3, "0") + (HEIST ? ", job unnamed" : SPY ? ", operation classified" : ", identity classified");
-  $("coverTab").textContent = "CASE FILE No. " + String(number).padStart(3, "0");
+  $("coverTab").textContent = "Case file No. " + String(number).padStart(3, "0");
   $("title").textContent = C.codename;
   $("storyTyped").textContent = ""; $("storyGhost").textContent = C.story;
   $("cover").classList.remove("open"); $("wax").classList.remove("crack");
@@ -1412,7 +1520,7 @@ function runTimer(i) {
     $("tFill").style.width = (left / TIME_LIMIT * 100) + "%";
     $("tNum").textContent = "0:" + String(s).padStart(2, "0");
     const low = left <= 5; bar.classList.toggle("low", low);
-    if (low && $("callBell").dataset.mood !== "shocked") { setMood("callBell", "shocked"); setTimeout(() => bimg.classList.add("panic"), 400); $("lineLabel").textContent = "LINE " + (i + 1) + " HURRY!"; }
+    if (low && $("callBell").dataset.mood !== "shocked") { setMood("callBell", "shocked"); setTimeout(() => bimg.classList.add("panic"), 400); $("lineLabel").textContent = "Line " + (i + 1) + ", hurry"; }
     if (s !== lastSec) { if (lastSec !== null && s <= 5 && s > 0) { Sound.tick(s % 2); buzz(25); } lastSec = s; }
     if (left <= 0) { stopTimer(); bimg.classList.remove("panic"); pick("t"); return false; }
     return true;
@@ -1421,7 +1529,7 @@ function runTimer(i) {
 }
 
 function incoming(i, then) {
-  $("lineNo").textContent = "LINE " + (i + 1) + " OF 5";
+  $("lineNo").textContent = "Line " + (i + 1) + " of 5";
   $("lineWhen").textContent = C.steps[i].when;
   const im = $("lineBell").querySelector("img"); setMood("lineBell", "ringing"); im.classList.add("ringing");
   show("line"); Sound.ringOnce(); buzz([180, 90, 180]);
@@ -1496,8 +1604,8 @@ function stepIcons(st) {
 function showDecision(i) {
   const st = C.steps[i];
   drawDots("dots1", i); drawMeter("m1");
-  $("stepTab").textContent = "DECISION " + (i + 1) + " OF 5" + (i ? ", MATCHED " + P.picks.filter((x) => x === "a").length + " OF " + i : "");
-  $("lineLabel").textContent = "LINE " + (i + 1) + " LIVE";
+  $("stepTab").textContent = "Decision " + (i + 1) + " of 5" + (i ? ", matched " + P.picks.filter((x) => x === "a").length + " of " + i : "");
+  $("lineLabel").textContent = "Line " + (i + 1) + " live";
   $("stepWhen").textContent = st.when;
   const box = $("choices");
   // hide the old answers instantly (no fade-out), so the new ones fade in once
@@ -1508,7 +1616,7 @@ function showDecision(i) {
     const b = el("button", "choice"); b.type = "button";
     b.appendChild(el("span", "letter", "ABC"[k]));
     const t = el("span", "ctext"); t.appendChild(el("span", "ctitle", o.t)); t.appendChild(el("span", "csub", o.s)); b.appendChild(t);
-    const ic = ICONS_NOW[o.id]; if (ic) { const s = el("span", "cicon"); s.innerHTML = iconSvg(ic); b.appendChild(s); }
+    
     b.addEventListener("click", () => { Sound.click(); pick(o.id); });
     box.appendChild(b);
   });
@@ -1562,7 +1670,7 @@ async function showAfter(i, fresh) {
   stamp.className = ""; void stamp.offsetWidth;
   const beatH = !hit && !froze && (id === "t" ? 0 : optById(st, id).cost) < optById(st, "a").cost;
   stamp.className = "stamp " + (hit ? "hit" : beatH ? "beat" : "miss");
-  stamp.textContent = hit ? W.matched : froze ? "CALL DROPPED" : beatH ? W.beat : W.disagreed;
+  stamp.textContent = hit ? W.matched : froze ? "Call dropped" : beatH ? W.beat : W.disagreed;
   if (fresh && !hit) buzz(froze ? [120, 80, 120, 80, 120] : 90);
   const loss = $("loss"); loss.textContent = "";
   const realCost = optById(st, "a").cost;
@@ -1594,23 +1702,24 @@ async function showAfter(i, fresh) {
   show("after");
   const c = await voteCounts(i);
   const total = c ? c.a + c.b + c.c : 0;
-  $("barsBox").hidden = !(total > 0);
-  if (total > 0) {
-    Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "% of players"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
+  $("barsBox").hidden = !(total >= 5);
+  if (total >= 5) {
+    $("barsHead").textContent = "What " + total.toLocaleString() + " players picked";
+    Object.keys(rows).forEach((k) => { const p = Math.round(c[k] / total * 100); rows[k].pct.textContent = p + "%"; requestAnimationFrame(() => { rows[k].fill.style.width = p + "%"; }); });
     $("voteNote").textContent = "Out of " + total.toLocaleString() + (total === 1 ? " player" : " players") + " who've answered this call today.";
   } else {
     $("voteNote").textContent = sb ? "You're one of the first to play today." : "Live percentages are coming soon.";
   }
 }
 
-const WATCH = '<svg viewBox="0 0 24 24" width="22" height="22" aria-label="Ran out of time"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V9.5M12 13.5l2.6 1.8M10 3h4M12 3v3M18.2 6.6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const WATCH = gi("stopwatch");
 // Red (0%) through orange and yellow to green (100%) for the final score.
 function scoreColour(p) { const h = Math.round(4 + Math.max(0, Math.min(1, p)) * 126); return "hsl(" + h + ", 72%, " + (52 + Math.round(6 * Math.sin(Math.PI * p))) + "%)"; }
 function buildReview() {
   const box = $("reviewBody"); box.textContent = "";
   C.steps.forEach((st, i) => {
     const p = P.picks[i], hit = p === "a", item = el("div", "rv " + (hit ? "hit" : "miss"));
-    item.appendChild(el("div", "rvhead", "Call " + (i + 1) + (st.when ? " · " + st.when : "") + (hit ? "  ✓ Matched" : p === "t" ? "  ✗ Ran out of time" : "  ✗ Missed")));
+    item.appendChild(el("div", "rvhead", "Call " + (i + 1) + (st.when ? ", " + st.when : "") + (hit ? "  ✓ Matched" : p === "t" ? "  ✗ Ran out of time" : "  ✗ Missed")));
     item.appendChild(el("p", "rvq", st.setup));
     if (!hit) item.appendChild(el("div", "rvline you", "You: " + (p === "t" ? "no answer" : optById(st, p).t)));
     item.appendChild(el("div", "rvline real", W.Real + ": " + optById(st, "a").t));
@@ -1661,7 +1770,7 @@ function revealGuess(fresh) {
   });
   $("clueBtn").hidden = true;
   const st = $("idStamp"); st.className = ""; void st.offsetWidth;
-  st.className = "stamp " + (ok ? "hit" : "miss"); st.textContent = ok ? "NAMED IT" : "NOT QUITE";
+  st.className = "stamp " + (ok ? "hit" : "miss"); st.textContent = ok ? "Named it" : "Not quite";
   const plus = $("idPlus"); plus.className = "plus"; void plus.offsetWidth; plus.textContent = ok && pts ? "+" + pts : "";
   if (ok && pts) plus.className = "plus on";
   $("idAnswer").textContent = ok ? (P.clues ? "Right, with " + P.clues + (P.clues === 1 ? " clue." : " clues.") : "Right, with no clues.") : "It was " + right + ".";
@@ -1716,7 +1825,7 @@ function drawSlots(state) {
   (P.bonus.guesses || []).forEach((x) => {
     const row = el("div", "guess " + x.r);
     row.appendChild(el("span", null, x.t.toUpperCase()));
-    row.appendChild(el("b", null, x.r === "right" ? "CORRECT" : x.r === "part" ? "PART RIGHT" : "WRONG"));
+    row.appendChild(el("b", null, x.r === "right" ? "Correct" : x.r === "part" ? "Part right" : "Wrong"));
     gl.appendChild(row);
   });
 }
@@ -1774,6 +1883,7 @@ function submitBonus(e) {
   if (b.done) { $("bonusForm").hidden = true; $("bonusSkip").hidden = true; $("bonusDone").hidden = false; }
   else { try { $("bonusInput").focus({ preventScroll: true }); } catch (e2) {} }
 }
+
 
 function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
 
@@ -1862,11 +1972,11 @@ async function showFinal(fresh) {
 
   // rank
   const ri = rankFor(career.points), nextR = RANKS[ri + 1];
-  $("rank").textContent = RANKS[ri][2] + " " + RANKS[ri][1];
+  $("rank").textContent = ""; $("rank").appendChild(medal(ri)); $("rank").appendChild(document.createTextNode(RANKS[ri][1]));
   const lad = $("ladder"); lad.textContent = "";
   RANKS.slice().reverse().forEach((r) => {
     const k = RANKS.indexOf(r), row = el("div", "rung" + (k < ri ? " done" : k === ri ? " now" : " locked"));
-    row.appendChild(el("span", "ricon", r[2]));
+    row.appendChild(medal(k));
     row.appendChild(el("span", "rname", r[1]));
     row.appendChild(el("span", "rpts", k === ri ? "You're here" : k < ri ? "✓" : r[0].toLocaleString() + " pts"));
     lad.appendChild(row);
@@ -1882,7 +1992,7 @@ async function showFinal(fresh) {
   // seals
   const playedIds = {}; Object.keys(hist).forEach((k) => { playedIds[hist[k].case] = true; });
   const gold = CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).filter((cs) => career.seals[cs.id]).length;
-  $("sealNote").textContent = "★ Gold seals: " + gold + ". " + W.sealHow;
+  $("sealNote").textContent = "Gold seals: " + gold + ". " + W.sealHow;
 
   renderWeek(hist);
   startCountdown();
@@ -1991,7 +2101,7 @@ function showArchive() {
     const d = new Date(START_DATE + "T00:00:00"); d.setDate(d.getDate() + n - 1);
     const playedDaily = hist[dayKey(d)], a = done[n];
     if (pass || playedDaily || a) row.appendChild(el("span", "rt", a ? a.pts + " pts" : playedDaily ? playedDaily.pts + " pts" : "Not played"));
-    if (!pass) row.appendChild(el("span", "lock", "LOCKED"));
+    if (!pass) { const lk = el("span", "lock"); lk.innerHTML = gi("padlock"); lk.appendChild(document.createTextNode("Locked")); row.appendChild(lk); }
     row.addEventListener("click", () => { Sound.click(); if (hasPass()) location.href = location.pathname + "?play=" + n; else showUnlock(); });
     list.appendChild(row);
   }
@@ -2036,12 +2146,12 @@ function showStats() {
   const cur = streakBefore(hist) + (hist[today] ? 1 : 0);
   // Rank hero
   const ri = rankFor(career.points), nx = RANKS[ri + 1];
-  $("statIcon").textContent = RANKS[ri][2] || "";
+  { const si = $("statIcon"); const m = medal(ri, true); si.className = m.className; si.innerHTML = m.innerHTML; si.title = m.title; }
   $("statRank").textContent = RANKS[ri][1];
-  $("statRankNo").textContent = "Rank " + (ri + 1) + " of " + RANKS.length;
+  $("statRankNo").textContent = TIERS[ri] + " tier. Rank " + (ri + 1) + " of " + RANKS.length;
   const lo = RANKS[ri][0], p = nx ? (career.points - lo) / (nx[0] - lo) : 1;
   $("statRankFill").style.width = Math.max(2, Math.round(p * 100)) + "%";
-  $("statPts").textContent = career.points.toLocaleString() + " career points" + (nx ? " · " + (nx[0] - career.points).toLocaleString() + " to " + nx[1] + " " + (nx[2] || "") : " · " + W.top);
+  $("statPts").textContent = career.points.toLocaleString() + " career points. " + (nx ? (nx[0] - career.points).toLocaleString() + " more to reach " + nx[1] + "." : W.top);
   // Number grid
   const avg = n ? Math.round(bases.reduce((a, b) => a + b, 0) / n) : 0;
   const bi = n ? bases.indexOf(Math.max.apply(null, bases)) : -1;
@@ -2077,7 +2187,7 @@ function showStats() {
   days.slice(-10).forEach((k) => { const b = baseOf(hist[k]), q = Math.min(1, b / MAX_BASE); const col = el("div", "rbar"); const f = el("i"); f.style.height = Math.max(6, Math.round(q * 100)) + "%"; f.style.background = scoreColour(q); col.title = k + ": " + b; col.appendChild(f); col.appendChild(el("span", null, k.slice(8))); rc.appendChild(col); });
   $("statRecentBox").hidden = n < 2;
   const gold = CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).filter((cs) => career.seals[cs.id]).length;
-  $("statSealN").textContent = "★ " + gold;
+  $("statSealN").textContent = String(gold);
   $("statSeals").textContent = (gold === 1 ? "gold seal. " : "gold seals. ") + W.sealHow;
   show("statsPanel");
 }
