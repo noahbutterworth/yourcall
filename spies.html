@@ -19,8 +19,17 @@
 <meta name="twitter:image" content="https://playyourcall.com/og.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'Alfa Slab One'; font-weight:400; font-display:swap; src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Libre Franklin'; font-weight:400; font-display:swap; src:url(fonts/libre-franklin-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Libre Franklin'; font-weight:500; font-display:swap; src:url(fonts/libre-franklin-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Libre Franklin'; font-weight:600; font-display:swap; src:url(fonts/libre-franklin-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Libre Franklin'; font-weight:700; font-display:swap; src:url(fonts/libre-franklin-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Courier Prime'; font-weight:400; font-display:swap; src:url(fonts/courier-prime-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Courier Prime'; font-weight:700; font-display:swap; src:url(fonts/courier-prime-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Share Tech Mono'; font-weight:400; font-display:swap; src:url(fonts/share-tech-mono-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family:'Special Elite'; font-weight:400; font-display:swap; src:url(fonts/special-elite-latin-400-normal.woff2) format('woff2'); }
+</style>
 <style>
   :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
           --paper:#EFE6D2; --ink:#2A2418; --inkSoft:#5A4E3A; --stamp:#B5401F; --green:#7BD389; }
@@ -595,6 +604,16 @@
   #idChoices .choice:disabled { cursor:default; }
   #identify .stamp.hit { color:#5FD38A !important; }
   #idAnswer { font-size:17px; color:var(--text); }
+
+  /* mode signs sit at the bottom of the page instead of floating over content */
+  .modes { position:static !important; justify-content:center; margin:6px auto 0; }
+  body:not(.playing) .wrap { padding-bottom:28px !important; }
+  body.playing .modes { display:none; }
+  #unlock a, .card a { color:var(--amber); }
+  .consent { display:flex; gap:10px; align-items:flex-start; margin:4px 0 12px; font-size:13.5px; line-height:1.45; color:var(--muted); cursor:pointer; }
+  .consent input { margin-top:3px; width:18px; height:18px; flex:none; accent-color:var(--amber); }
+  #buyBtn:disabled { opacity:.5; }
+  .nextcall .newready { display:inline-block; margin-top:4px; }
 </style>
 </head>
 <body class="spies">
@@ -809,15 +828,16 @@
     <div class="say"><div class="sbell" data-bell="smug" id="unlockBell"></div><div class="bubble">Missed a few calls? I kept them all. And there's a private line. For a small fee, obviously.</div></div>
     <div class="card pass">
       <div class="label">Switchboard Pass</div>
-      <div class="passprice"><span id="passPrice">£2.99</span><span class="muted">one-off, yours forever</span></div>
+      <div class="passprice"><span id="passPrice">£2.99</span><span class="muted">one-off payment, no subscription</span></div>
       <ul class="perks">
         <li>Spies: a real spy operation every day, pass holders only</li>
         <li>Every past case file in History, Heists and Spies</li>
         <li>New ones added every single day. Replay the ones you got wrong</li>
         <li>Helps keep the daily game free for everyone</li>
       </ul>
+      <label class="consent"><input type="checkbox" id="consent"> <span>I want the pass to start straight away, and I understand that once it starts I lose my 14-day right to cancel. <a href="terms.html" target="_blank" rel="noopener">Terms of sale</a></span></label>
       <button type="button" class="btn" id="buyBtn">Get the pass</button>
-      <div class="muted center" id="buyNote" style="margin-top:8px">Secure checkout by Polar. You'll get a key by email to use on other devices.</div>
+      <div class="muted center" id="buyNote" style="margin-top:8px">Secure checkout by Polar. Your pass key is on Polar's customer page (link below), so you can use it on other devices.</div>
     </div>
     <div class="card">
       <div class="label" style="margin-bottom:8px">Already got one?</div>
@@ -835,7 +855,7 @@
   <section id="statsPanel" class="sec" hidden>
     <div><div class="label">Your record</div><h1 class="big" id="statRank"></h1><div class="muted" id="statPts" style="margin-top:6px;font-size:15px"></div></div>
     <div class="statgrid" id="statGrid"></div>
-    <div class="card"><div class="label">Gold seals</div><div class="seals" id="statSeals"></div></div>
+    <div class="card"><div class="label">Gold seals</div><div class="muted" id="statSeals" style="margin-top:6px;font-size:15px"></div></div>
     <div class="foot"><button type="button" class="btn2" id="statsBack">Back</button></div>
   </section>
 
@@ -1843,6 +1863,7 @@ let cdTimer = null;
 function startCountdown() {
   clearInterval(cdTimer);
   const tick = () => {
+    if (dayKey() !== today) { clearInterval(cdTimer); const box = $("nextCall"); box.textContent = ""; const bt = el("button", "btn newready", "New call ready. Tap to play"); bt.type = "button"; bt.addEventListener("click", () => location.reload()); box.appendChild(bt); return; }
     const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0);
     let s = Math.max(0, Math.floor((next - now) / 1000));
     const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
@@ -1879,7 +1900,7 @@ function claimNote() {
 }
 function showUnlock() {
   $("passPrice").textContent = PASS_PRICE;
-  $("buyBtn").disabled = !POLAR_CHECKOUT_URL;
+  $("buyBtn").disabled = !POLAR_CHECKOUT_URL || !$("consent").checked;
   $("buyBtn").textContent = POLAR_CHECKOUT_URL ? "Get the pass" : "Coming very soon";
   $("keyNote").textContent = "";
   if (SPY) { const bub = document.querySelector("#unlock .bubble"); if (bub) bub.textContent = hasPass() ? "Missed a few? I kept every file." : "This line's private. Pass holders only, I'm afraid."; $("unlockBack").textContent = hasPass() ? "Not now" : "Back to the free game"; }
@@ -1913,8 +1934,8 @@ function showStats() {
   const g = $("statGrid"); g.textContent = "";
   [["Played", days.length], ["Streak", cur], ["Best streak", best], ["Best score", pts.length ? Math.max.apply(null, pts) : 0], ["Average", pts.length ? Math.round(pts.reduce((a, b) => a + b, 0) / pts.length) : 0], ["Perfect 5/5", perfect]]
     .forEach(([l, v]) => { const c = el("div"); c.appendChild(el("b", null, String(v))); c.appendChild(el("span", null, l)); g.appendChild(c); });
-  const sealBox = $("statSeals"); sealBox.textContent = ""; let gold = 0;
-  CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).forEach((cs, k) => { const has = career.seals[cs.id]; if (has) gold++; const s = el("div", "s2" + (has ? " gold" : ""), has ? "★" : "#" + (k + 1)); s.title = cs.codename; sealBox.appendChild(s); });
+  const gold = CASES.slice(0, Math.min(CASES.length, dayIndex + 1)).filter((cs) => career.seals[cs.id]).length;
+  $("statSeals").textContent = "★ " + gold + (gold === 1 ? " gold seal. " : " gold seals. ") + W.sealHow;
   show("statsPanel");
 }
 let backTo = null;
@@ -1960,7 +1981,8 @@ $("statsBtn").addEventListener("click", () => { Sound.click(); openPanel(showSta
 $("archBack").addEventListener("click", () => { if (ARCH) { location.href = location.pathname; return; } goBack(); });
 $("statsBack").addEventListener("click", goBack);
 $("unlockBack").addEventListener("click", () => { Sound.click(); if (SPY && !hasPass()) location.href = "/"; else showArchive(); });
-$("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL) { Sound.click(); location.href = POLAR_CHECKOUT_URL; } });
+$("consent").addEventListener("change", () => { $("buyBtn").disabled = !POLAR_CHECKOUT_URL || !$("consent").checked; });
+$("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL && $("consent").checked) { Sound.click(); location.href = POLAR_CHECKOUT_URL; } });
 $("keyForm").addEventListener("submit", restoreKey);
 $("toArchive").addEventListener("click", () => { Sound.click(); if (ARCH) location.href = location.pathname; else showArchive(); });
 $("answer").addEventListener("click", answer);
