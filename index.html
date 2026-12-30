@@ -1074,11 +1074,12 @@
       <p>Guess what they really did. That's the game.</p>
       <div class="tally">
         <div><span>Each call you match</span><b>100</b></div>
-        <div><span>Answering quickly</span><b>up to 40</b></div>
-        <div><span>What you keep at the end</span><b>up to 200</b></div>
-        <div><span>Finishing ahead of history</span><b>150</b></div>
-        <div><span>Naming the event</span><b>150</b></div>
-        <div><span>Cracking the crossed line</span><b>up to 300</b></div>
+        <div><span>Answering quickly</span><b>up to 20</b></div>
+        <div><span>Keeping as much as history did</span><b>up to 100</b></div>
+        <div><span>Naming the event</span><b>up to 100</b></div>
+        <div><span>Cracking the crossed line</span><b>up to 200</b></div>
+        <div><span>A perfect day</span><b>1,000</b></div>
+        <div><span>Bonus for finishing ahead of history</span><b>50</b></div>
       </div>
       <p>History got a few of these wrong. Spot them and you'll beat it.</p>
       <p>Let a call ring out and I'll pick for you. You won't like what I pick.</p>
@@ -1144,11 +1145,11 @@
       <span class="tab">Final question</span>
       <div class="tag">Identity classified</div>
       <h1 style="margin-bottom:6px">Which event was this?</h1>
-      <p class="story">Name it for up to 150 points. Each clue you open costs 40.</p>
+      <p class="story">Name it for up to 100 points. Each clue you open costs 25.</p>
     </div>
     <div class="say"><div class="sbell" data-bell="smug" id="idBell"></div><div class="bubble" id="idSay">Right then. Who do you reckon it was?</div></div>
     <div class="clues" id="clues"></div>
-    <button type="button" class="btn2" id="clueBtn">Open a clue (−40 pts)</button>
+    <button type="button" class="btn2" id="clueBtn">Open a clue (−25 pts)</button>
     <div class="choices" id="idChoices"></div>
     <div id="idResult" hidden>
       <div class="stamprow"><div class="stamp" id="idStamp"></div><span class="plus" id="idPlus"></span></div>
@@ -1249,7 +1250,7 @@
       <div class="curve" id="curve" hidden>
         <div class="curvehead"><b id="beatPct"></b><span id="beatTxt"></span></div>
         <div class="curvebox"><svg id="curveSvg" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"></svg><span class="youtag" id="youTag">You</span><span class="youdot" id="youDot"></span></div>
-        <div class="curveaxis"><span>0</span><span>750</span><span>1,500</span></div>
+        <div class="curveaxis"><span>0</span><span>500</span><span>1,000</span></div>
       </div>
       <div class="muted" id="gradeNote" style="margin:0 0 14px;font-size:13px"></div>
       <div class="stats" id="stats"></div>
@@ -1331,7 +1332,7 @@ const POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_XR2oW70DMRgFcnA4E4BOMJ
 const POLAR_ORG_ID = "215c427a-c221-4668-97e7-bbc95f1f81bb";
 const PASS_PRICE = "£2.99";
 const TIME_LIMIT = 20;            // seconds per decision
-const CLUE_COST = 40;
+const CLUE_COST = 25;
 const RANKS = SPY ? [[0, "Asset"], [800, "Courier"], [2000, "Field Agent"], [4000, "Case Officer"], [7500, "Station Chief"], [12000, "Spymaster"], [20000, "Legend"], [110000, "Ghost"], [200000, "Puppet Master"], [300000, "The Unknown"]]
   : HEIST ? [[0, "Lookout"], [800, "Driver"], [2000, "Inside Man"], [4000, "Safecracker"], [7500, "Fixer"], [12000, "Mastermind"], [20000, "Legend"], [110000, "Kingpin"], [200000, "Phantom"], [300000, "The Untouchable"]]
   : [[0, "Dig Volunteer"], [800, "Archivist"], [2000, "Researcher"], [4000, "Archaeologist"], [7500, "Curator"], [12000, "Professor"], [20000, "Keeper of the Archive"], [110000, "Oracle"], [200000, "Immortal"], [300000, "God of History"]];
@@ -2072,7 +2073,7 @@ function showIdentify() {
 
 // After the event guess: show clearly whether it was right, then wait for the player before the crossed line.
 function revealGuess(fresh) {
-  const right = C.identify.options[0], ok = P.guess === right, pts = ok ? Math.max(0, 150 - CLUE_COST * P.clues) : 0;
+  const right = C.identify.options[0], ok = P.guess === right, pts = ok ? Math.max(0, 100 - CLUE_COST * P.clues) : 0;
   document.querySelectorAll("#idChoices .choice").forEach((b) => {
     b.disabled = true;
     const o = b.dataset.opt;
@@ -2095,7 +2096,7 @@ function revealGuess(fresh) {
 }
 
 // ===== CROSSED LINE: typed bonus =====
-const PART_PTS = 75; // per word of the name found, if the whole name isn't cracked
+const PART_PTS = 50; // per word of the name found, if the whole name isn't cracked
 function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
 function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
@@ -2143,7 +2144,7 @@ function drawSlots(state) {
 }
 function bonusPoints() {
   const b = P.bonus; if (!b) return 0;
-  if (b.solved) return [300, 200, 100][b.tries - 1] || 100;
+  if (b.solved) return [200, 135, 70][b.tries - 1] || 70;
   return (b.found ? b.found.length : 0) * PART_PTS;
 }
 function bonusNoteText() {
@@ -2200,20 +2201,21 @@ function submitBonus(e) {
 function rankFor(pts) { let r = 0; for (let i = 0; i < RANKS.length; i++) if (pts >= RANKS[i][0]) r = i; return r; }
 
 // The most a single case can score before the streak multiplier: 5 matches, full speed, everything kept, beat history, named with no clues, crossed line first try.
-const MAX_BASE = 500 + 200 + 200 + 150 + 150 + 300;
+const MAX_BASE = 1000; // 500 matches + 100 speed + 100 kept + 100 named + 200 crossed line
 const GRADES = [[0.85, "Legendary call"], [0.65, "Sharp call"], [0.45, "Solid call"], [0.25, "Shaky call"], [0, "Rough day"]];
 function scoreBreakdown(prevStreak) {
   const matched = P.picks.filter((x) => x === "a").length;
-  // Matching what really happened is the main score. Beating history is a bonus that only pays when they got it wrong.
-  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(40 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
-  const survive = Math.round(200 * P.stake / C.stake.start);
-  const beat = P.stake > HIST_STAKE ? 150 : 0;
+  // Every day is out of 1,000. A perfect match run (all five matched, instant answers, named with no clues, line cracked first try) is exactly 1,000.
+  // Beating history is a small bonus, worth less than one matched call, so matching history is always the best path.
+  const speed = P.picks.reduce((s, x, i) => s + (x === "a" ? Math.round(20 * Math.max(0, TIME_LIMIT - (P.times[i] || TIME_LIMIT)) / TIME_LIMIT) : 0), 0);
+  const survive = HIST_STAKE > 0 ? Math.round(100 * Math.min(1, P.stake / HIST_STAKE)) : 100;
+  const beat = P.stake > HIST_STAKE ? 50 : 0;
   const idOK = P.guess === C.identify.options[0];
-  const idPts = idOK ? Math.max(0, 150 - CLUE_COST * P.clues) : 0;
+  const idPts = idOK ? Math.max(0, 100 - CLUE_COST * P.clues) : 0;
   const mult = Math.round((1 + Math.min(prevStreak, 10) * 0.1) * 10) / 10;
   const bonus = bonusPoints();
-  const base = matched * 100 + speed + survive + beat + idPts + bonus;
-  return { matched, speed, survive, beat, idOK, idPts, bonus, mult, base, total: Math.round(base * mult) };
+  const base = Math.min(MAX_BASE, matched * 100 + speed + survive + beat + idPts + bonus);
+  return { matched, speed, survive, beat, idOK, idPts, bonus, mult, base, total: base, rank: Math.round(base * mult) };
 }
 
 function pathString() { return P.picks.join(""); }
@@ -2226,9 +2228,9 @@ async function showFinal(fresh) {
   const before = career.points;
   if (ARCH) { const a = store.get("yc-arch", {}); if (!a[ARCH] || a[ARCH].pts < S.total) { a[ARCH] = { pts: S.total, matched: S.matched }; store.set("yc-arch", a); } }
   else if (!hist[today]) {
-    hist[today] = { case: C.id, matched: S.matched, beat: P.stake > HIST_STAKE, pts: S.total, base: S.base, prev: prev };
+    hist[today] = { case: C.id, matched: S.matched, beat: P.stake > HIST_STAKE, pts: S.rank, base: S.base, prev: prev, v: 2 };
     store.set("yc-history", hist);
-    career.points += S.total;
+    career.points += S.rank;
     if (S.matched === 5) career.seals[C.id] = true;
     store.set("yc-career", career);
   }
@@ -2250,14 +2252,15 @@ async function showFinal(fresh) {
   const row = (a, b, cls) => { const r = el("div", "stat" + (cls ? " " + cls : "")); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); stats.appendChild(r); };
   row(W.matchedRow + S.matched + "/5", "+" + S.matched * 100);
   row("Speed bonus", "+" + S.speed);
-  row(C.stake.label + ": " + fmtStake(P.stake), "+" + S.survive);
+  const WHO = HEIST ? "the crew" : SPY ? "the spies" : "history";
+  row(P.stake >= HIST_STAKE ? "Kept as much as " + WHO + ": " + fmtStake(P.stake) : C.stake.label + ": " + fmtStake(P.stake) + " (" + WHO + " kept " + fmtStake(HIST_STAKE) + ")", "+" + S.survive);
   if (S.beat) row(W.shareBeat + " bonus", "+" + S.beat);
   row(S.idOK ? "Named the event" + (P.clues ? " (" + P.clues + (P.clues === 1 ? " clue)" : " clues)") : " (no clues)") : "Didn't name the event", "+" + S.idPts);
   row(P.bonus && P.bonus.solved ? "Crossed line: cracked on try " + P.bonus.tries : P.bonus && P.bonus.found && P.bonus.found.length ? "Crossed line: part right" : "Crossed line: not cracked", "+" + S.bonus);
-  if (S.mult > 1) row("Streak bonus: " + (prev + 1) + " days", "×" + S.mult);
   row("Today's total", String(S.total), "total");
+  if (S.mult > 1) row("Rank points with your " + (prev + 1) + "-day streak (×" + S.mult + ")", "+" + S.rank.toLocaleString());
   const pct = Math.min(1, S.base / MAX_BASE);
-  $("outOf").textContent = "out of " + MAX_BASE.toLocaleString() + (S.mult > 1 ? ", then ×" + S.mult + " for your streak" : "");
+  $("outOf").textContent = "out of " + MAX_BASE.toLocaleString();
   const finalCol = scoreColour(pct);
   $("scoreCard").style.setProperty("--sc", finalCol);
   $("scoreCard").classList.remove("lit");
@@ -2322,7 +2325,7 @@ async function rarity() {
   const base = scoreBreakdown(0).base;
   try {
     if (!P.sent && !ARCH) {
-      let { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString(), score: Math.min(MAX_BASE, base) });
+      let { error } = await sb.from("plays").insert({ case_id: C.id, path: pathString(), score: Math.round(Math.min(MAX_BASE, base) * 1.5) });
       if (error) ({ error } = await sb.from("plays").insert({ case_id: C.id, path: pathString() })); // database not updated yet
       if (!error) { P.sent = true; save(); }
     }
@@ -2346,7 +2349,7 @@ async function rarity() {
 async function curve(base) {
   const wait = $("curveWait");
   try {
-    const { data, error } = await sb.rpc("score_curve", { c: C.id, s: Math.min(MAX_BASE, base) });
+    const { data, error } = await sb.rpc("score_curve", { c: C.id, s: Math.round(Math.min(MAX_BASE, base) * 1.5) });
     if (error || !data || !data[0]) { wait.hidden = true; return; }
     const total = Number(data[0].total) || 0, below = Number(data[0].below) || 0, b = (data[0].buckets || []).map(Number);
     const others = Math.max(0, total - (ARCH ? 0 : 1));
@@ -2453,7 +2456,7 @@ async function restoreKey(e) {
 }
 
 // ===== STATS =====
-function baseOf(h) { return h.base != null ? h.base : Math.round((h.pts || 0) / (1 + Math.min(h.prev || 0, 10) * 0.1)); }
+function baseOf(h) { const b = h.base != null ? h.base : Math.round((h.pts || 0) / (1 + Math.min(h.prev || 0, 10) * 0.1)); return h.v === 2 ? b : Math.round(b * 1000 / 1500); }
 function showStats() {
   const hist = savedHistory(), days = Object.keys(hist).sort(), career = store.get("yc-career", { points: 0, seals: {} });
   const n = days.length, bases = days.map((k) => baseOf(hist[k]));
@@ -2484,7 +2487,7 @@ function showStats() {
   cell(W.shareBeat.replace("the real ", "the "), beat);
   // Grade spread, latest game highlighted
   const sp = $("statSpread"); sp.textContent = "";
-  const BANDS = [[1200, "1,200+"], [900, "900 to 1,199"], [600, "600 to 899"], [300, "300 to 599"], [0, "Under 300"]];
+  const BANDS = [[800, "800+"], [600, "600 to 799"], [400, "400 to 599"], [200, "200 to 399"], [0, "Under 200"]];
   const bandOf = (v) => BANDS.findIndex((x) => v >= x[0]);
   const lastBand = n ? bandOf(bases[n - 1]) : -1;
   const counts = BANDS.map((x, i) => bases.filter((v) => bandOf(v) === i).length);
@@ -2622,7 +2625,7 @@ $("share").addEventListener("click", async () => {
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟩" : "🟥")).join("");
   const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched + (P.stake > HIST_STAKE ? ". " + W.shareBeat + "." : ""),
-    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + (S.mult > 1 ? " (×" + S.mult + " streak = " + S.total.toLocaleString() + ")" : "") + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__beat != null) lines.push("Beat " + window.__beat + "% of " + (ARCH ? "players on the day" : "today's players"));
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = W.url;
