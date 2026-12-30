@@ -986,6 +986,9 @@
   .htsub { font-family:var(--ui); font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:#8E2414; margin:6px 0 2px; }
   .htnote { font-family:var(--sf); font-size:14px; line-height:1.45; color:#3A2A1C; margin:8px 0 12px; }
   body.heist .htn { background:#9C2F5A; } body.spies .htn { background:#2E5F86; }
+
+  /* iPhone draws a hard box when a filter animates on glowing text: keep the score glow steady instead */
+  #scoreCard #total.pts { animation:none !important; filter:none !important; }
 </style>
 </head>
 <body class="spies">
