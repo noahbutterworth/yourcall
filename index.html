@@ -1242,7 +1242,7 @@ const CAPTIONS = SPY ? [[0.4, 1.19, "Are you alone?"], [1.95, 2.23, "Good."], [2
   [6.61, 8.17, "and London needs a decision."], [8.76, 10.23, "I'm sending the file through now."], [10.61, 11.76, "Twenty seconds a call."], [12.55, 13.34, "It's your call."]]
   : HEIST ? [[0.4, 0.89, "Boss."], [1.2, 1.63, "It's me."], [2.19, 3.59, "Don't say nothing, just listen."],
   [4.29, 4.92, "The job's on."], [5.22, 5.6, "Tonight."], [6.06, 7.69, "And the lads need you making the calls."],
-  [8.1, 9.29, "I'm sending the plan through now."], [9.68, 10.95, "Twenty seconds a call, yeah?"], [11.45, 12.01, "It's your call."]]
+  [8.1, 9.29, "I'm sending the plan through now."], [9.68, 10.95, "Twenty seconds a go, yeah?"], [11.45, 12.01, "It's your call."]]
   : [[0.52, 0.95, "Hello?"], [1.38, 2.16, "Yeah, it's me."], [2.8, 5.81, "Listen, something's happened and I need you to decide what we do."],
   [6.36, 7.6, "I'm sending the file over now."], [7.98, 9.69, "You've got twenty seconds each time, alright?"], [10.13, 10.83, "It's your call."]];
 let callTick = null;
@@ -1272,7 +1272,7 @@ function textBrief() {
   // fallback when audio can't play (muted, blocked or missing): Bellamy reads it out instead
   $("briefTag").textContent = "ON THE LINE";
   const lines = SPY ? ["Are you alone? Good. No names on this line.", "We have a situation, and London needs a decision. I'm sending the file through now.", "Twenty seconds a call. It's your call."]
-    : HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a call, yeah? It's your call."]
+    : HEIST ? ["Boss. It's me. Don't say nothing, just listen.", "The job's on. Tonight. And the lads need you making the calls.", "Twenty seconds a go, yeah? It's your call."]
     : ["Hello? Yeah, it's me.", "Listen, something's happened and I need you to decide what we do.", "Twenty seconds each time, alright? It's your call."];
   let k = 0;
   const nextLine = () => { if (k >= lines.length) { afterCall(); return; } const idx = k++; say("briefBell", "briefText", lines[idx], "neutral", () => { briefTimer = setTimeout(nextLine, 700); }, true); };
