@@ -932,6 +932,27 @@
 
   .blamp.on { box-shadow:0 0 14px 6px rgba(255,80,40,.75), 0 0 46px 18px rgba(255,60,30,.38), 0 0 90px 30px rgba(255,60,30,.16) !important; animation:lampflick2 1.6s ease-in-out infinite !important; }
   @keyframes lampflick2 { 0%,52%,100% { opacity:1; } 56% { opacity:.6; } 60% { opacity:1; } 66% { opacity:.65; } 70% { opacity:1; } }
+
+  /* mock: a real control on the console instead of the button */
+  .consolectl { display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:6px; }
+  .consolectl[hidden] { display:none; }
+  .ctlbtn { border:0; background:none; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:none; }
+  .ctlimg { display:block; background:center/contain no-repeat; animation:ctlpulse 1.6s ease-in-out infinite; }
+  .mock-switch .ctlimg { width:86px; height:118px; background-image:url(toggle-up.webp); }
+  .mock-switch .ctlbtn.on .ctlimg { background-image:url(toggle-down.webp); }
+  .mock-button .ctlimg { width:112px; height:112px; background-image:url(button-up.webp); }
+  .mock-button .ctlbtn.on .ctlimg { background-image:url(button-down.webp); transform:scale(.96); }
+  .ctlbtn.on .ctlimg { animation:none; filter:drop-shadow(0 6px 8px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(110,220,120,.55)); }
+  @keyframes ctlpulse { 0%,100% { filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)) drop-shadow(0 0 6px rgba(255,190,90,.25)); } 50% { filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,190,90,.75)); } }
+  .ctlplate { font-family:var(--hd); font-size:20px; letter-spacing:1.5px; text-transform:uppercase; color:#3A2410; padding:3px 16px 2px; border-radius:3px; background:linear-gradient(180deg,#F3D48A,#C9973F 55%,#A9772A); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 3px 6px rgba(0,0,0,.45); text-shadow:0 1px 0 rgba(255,240,200,.5); }
+  .ctlhint { font-size:13px; color:rgba(240,225,200,.7); min-height:1.2em; }
+  .mock-switch .ctlhint::after { content:""; display:inline-block; width:8px; height:8px; margin-left:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); animation:hintdrop 1.2s ease-in-out infinite; }
+  @keyframes hintdrop { 0%,100% { transform:translateY(-3px) rotate(45deg); } 50% { transform:translateY(3px) rotate(45deg); } }
+  .board.connected, .board.connected .blamp.on { animation:none !important; }
+  .board.connected .blamp.on { opacity:1; }
+  .board.connected .bstrip:first-of-type i { color:#2E7A3E; }
+
+  .bstrip b, .bstrip i { white-space:nowrap; }
 </style>
 </head>
 <body class="spies">
@@ -980,6 +1001,11 @@
     <div class="caller" style="margin-top:18px">You've got a call.</div>
     <div class="muted" id="connectSub">Case file No. 001</div>
     <button type="button" class="btn" id="connectBtn" style="margin-top:22px">Put it through</button>
+    <div class="consolectl" id="consoleCtl" hidden>
+      <button type="button" class="ctlbtn" id="ctlBtn" aria-label="Put it through"><span class="ctlimg"></span></button>
+      <div class="ctlplate">Put it through</div>
+      <div class="ctlhint" id="ctlHint"></div>
+    </div>
     <div class="muted" style="margin-top:4px">Sound on. It's a phone call.</div>
     <button type="button" class="btn2 howtobtn" id="howtoHome">How to play</button>
   </section>
@@ -1386,6 +1412,7 @@ const Sound = (() => {
     isOn: () => on,
     toggle() { on = !on; store.set("yc-sound", on); if (!on) { S.ringStop(); S.room(false); } else S.click(); return on; },
     unlock() { ac(); },
+    ready() { const c = ac(); if (!c || c.state === "running") return Promise.resolve(); return Promise.race([c.resume().catch(() => {}), new Promise((r) => setTimeout(r, 600))]); },
     click() { const t = now(); if (t == null) return; osc("sine", 1050, t, 0.001, 0.1, 0.05, 0, 620); noise(t, 0.012, 0.06, "highpass", 3500); },
     key() { const t = now(); if (t == null) return; noise(t, 0.016, 0.09 + Math.random() * 0.05, "bandpass", 1800 + Math.random() * 1600, 1.4); osc("sine", 150, t, 0.001, 0.035, 0.035); },
     blip() { const t = now(); if (t == null) return; osc("triangle", 210 + Math.random() * 110, t, 0.006, 0.045, 0.05); },
@@ -1592,9 +1619,14 @@ function ringBeat() {
 }
 function showRing() {
   $("ringSub").textContent = "File " + String(number).padStart(3, "0") + ". Number withheld.";
-  setMood("ringBell", "ringing");
+  setMood("ringBell", "neutral");
   show("ring");
-  Sound.ringStart(ringBeat);
+  // a short beat of silence, then the first shake and the first ring land together
+  const started = Date.now();
+  Sound.ready().then(() => setTimeout(() => {
+    if ($("ring").hidden) return;
+    setMood("ringBell", "ringing"); Sound.ringStart(ringBeat);
+  }, Math.max(0, 650 - (Date.now() - started))));
 }
 let declines = 0;
 function decline() {
@@ -2506,7 +2538,26 @@ $("buyBtn").addEventListener("click", () => { if (POLAR_CHECKOUT_URL && $("conse
 $("keyForm").addEventListener("submit", restoreKey);
 $("toArchive").addEventListener("click", () => { Sound.click(); if (ARCH) location.href = location.pathname; else showArchive(); });
 $("answer").addEventListener("click", answer);
-$("connect").addEventListener("click", connect);
+const MOCK = (new URLSearchParams(location.search).get("mock") || "").toLowerCase();
+if (MOCK === "switch" || MOCK === "button") {
+  document.body.classList.add("mock-" + MOCK);
+  $("connectBtn").hidden = true; $("consoleCtl").hidden = false;
+  $("ctlHint").textContent = MOCK === "switch" ? "Flick it down" : "Press it";
+  ["toggle-down.webp", "button-down.webp"].forEach((f) => { const i = new Image(); i.src = f; });
+  let done = false, y0 = null;
+  const fire = (e) => {
+    if (e) e.stopPropagation(); if (done) return; done = true;
+    Sound.unlock(); $("ctlBtn").classList.add("on"); Sound.stamp(); buzz(40);
+    const b = document.querySelector("#connect .board"); if (b) b.classList.add("connected");
+    const st = document.querySelector("#connect .bstrip i"); if (st) st.textContent = "Live";
+    setTimeout(() => { connect(); setTimeout(() => { done = false; $("ctlBtn").classList.remove("on"); if (b) b.classList.remove("connected"); if (st) st.textContent = "Ringing"; }, 600); }, 520);
+  };
+  $("ctlBtn").addEventListener("click", fire);
+  $("ctlBtn").addEventListener("pointerdown", (e) => { y0 = e.clientY; });
+  $("ctlBtn").addEventListener("pointermove", (e) => { if (MOCK === "switch" && y0 != null && e.clientY - y0 > 18) { y0 = null; fire(e); } });
+} else {
+  $("connect").addEventListener("click", connect);
+}
 $("skipRing").addEventListener("click", () => { Sound.ringStop(); Sound.click(); showIntro(); });
 $("decline").addEventListener("click", decline);
 $("skipBrief").addEventListener("click", () => { Sound.click(); clearTimeout(briefTimer); if (talkJob) talkJob.finish(true); showIntro(); });
