@@ -2705,6 +2705,81 @@ document.addEventListener("pointerdown", (e) => { const b = e.target.closest(".b
   draw(); addEventListener("resize", draw);
 })();
 
+// Heists and Spies get their own faint background, drawn the same way as History's sea chart.
+(function modeBackdrop() {
+  if (!SPY && !HEIST) return;
+  const cv = document.createElement("canvas"); cv.id = "map"; cv.setAttribute("aria-hidden", "true");
+  document.body.insertBefore(cv, document.body.firstChild);
+  const x = cv.getContext("2d"); if (!x) return;
+  const ink = HEIST ? "rgba(255,200,225,1)" : "rgba(190,225,255,1)";
+  function setup() {
+    const d = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    cv.width = W * d; cv.height = H * d; cv.style.width = W + "px"; cv.style.height = H + "px"; x.setTransform(d, 0, 0, d, 0, 0);
+    x.clearRect(0, 0, W, H); x.strokeStyle = ink; x.fillStyle = ink; x.setLineDash([]); x.globalAlpha = 1;
+    return [W, H];
+  }
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  function blueprint() {
+    // a bank's floor plan: walls, doors, the round vault door, dimension lines, and the crew's route
+    const [W, H] = setup(); seed = 11;
+    x.lineWidth = 0.5; x.globalAlpha = 0.35;
+    for (let gx = 0; gx < W; gx += 24) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); }
+    for (let gy = 0; gy < H; gy += 24) { x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); }
+    x.globalAlpha = 1; x.lineWidth = 2;
+    const L = W * 0.08, T = H * 0.12, R = W * 0.92, B = H * 0.9, mx = W * 0.5, my = H * 0.48;
+    x.strokeRect(L, T, R - L, B - T);
+    x.lineWidth = 1.4;
+    [[L, my, mx - 30, my], [mx + 30, my, R, my], [mx, T, mx, my - 70], [mx, my + 30, mx, B], [L + (mx - L) * 0.5, my, L + (mx - L) * 0.5, B - 60]].forEach(([a, b, c, e]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, e); x.stroke(); });
+    // door swings
+    x.lineWidth = 0.8;
+    [[mx - 30, my, 30, 0, Math.PI / 2], [mx, my - 70, 34, Math.PI / 2, Math.PI], [L + (mx - L) * 0.5, B - 60, 28, -Math.PI / 2, 0]].forEach(([cx, cy, r, a0, a1]) => { x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, r, a0, a1); x.stroke(); });
+    // vault door: rings, bolts and a handle wheel
+    const vx = R - (R - mx) * 0.45, vy = T + (my - T) * 0.5, vr = Math.min(W, H) * 0.12;
+    x.lineWidth = 1.6; x.beginPath(); x.arc(vx, vy, vr, 0, 7); x.stroke();
+    x.lineWidth = 0.8; x.beginPath(); x.arc(vx, vy, vr * 0.82, 0, 7); x.stroke(); x.beginPath(); x.arc(vx, vy, vr * 0.22, 0, 7); x.stroke();
+    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; x.beginPath(); x.arc(vx + Math.cos(a) * vr * 0.91, vy + Math.sin(a) * vr * 0.91, 2.4, 0, 7); x.fill(); }
+    for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; x.beginPath(); x.moveTo(vx + Math.cos(a) * vr * 0.55, vy + Math.sin(a) * vr * 0.55); x.lineTo(vx - Math.cos(a) * vr * 0.55, vy - Math.sin(a) * vr * 0.55); x.stroke(); }
+    // dimension lines with ticks
+    x.lineWidth = 0.6;
+    const dim = (a, b, c, e) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, e); x.stroke(); const nx = e === b ? 0 : 5, ny = e === b ? 5 : 0; [[a, b], [c, e]].forEach(([p, q]) => { x.beginPath(); x.moveTo(p - nx, q - ny); x.lineTo(p + nx, q + ny); x.stroke(); }); };
+    dim(L, T - 18, R, T - 18); dim(L - 16, T, L - 16, B); dim(mx + 30, my + 22, R, my + 22);
+    // the crew's route: dashed path from a side door to the vault, with an X
+    x.setLineDash([6, 6]); x.lineWidth = 1.3; x.beginPath();
+    const p0 = [L, B - 40]; x.moveTo(p0[0], p0[1]); x.lineTo(L + (mx - L) * 0.25, B - 40); x.lineTo(L + (mx - L) * 0.25, my + 50); x.lineTo(mx + 20, my + 50); x.lineTo(mx + 20, vy + vr + 30); x.lineTo(vx, vy + vr + 30); x.lineTo(vx, vy + vr + 6); x.stroke();
+    x.setLineDash([]); x.lineWidth = 2;
+    const xx = L + (mx - L) * 0.62, xy = B - (B - my) * 0.42; x.beginPath(); x.moveTo(xx - 9, xy - 9); x.lineTo(xx + 9, xy + 9); x.moveTo(xx + 9, xy - 9); x.lineTo(xx - 9, xy + 9); x.stroke();
+    x.lineWidth = 0.8; x.beginPath(); x.arc(xx, xy, 16, 0, 7); x.stroke();
+  }
+  function surveillance() {
+    // radar rings and a sweep, cipher groups, and pinned points joined by dotted string
+    const [W, H] = setup(); seed = 23;
+    const cx = W * 0.72, cy = H * 0.3, rr = Math.min(W, H) * 0.32;
+    x.lineWidth = 0.8;
+    for (let k = 1; k <= 4; k++) { x.beginPath(); x.arc(cx, cy, rr * k / 4, 0, 7); x.stroke(); }
+    x.lineWidth = 0.5; x.beginPath(); x.moveTo(cx - rr, cy); x.lineTo(cx + rr, cy); x.moveTo(cx, cy - rr); x.lineTo(cx, cy + rr); x.stroke();
+    for (let k = 0; k < 72; k++) { const a = k * Math.PI / 36, l = k % 6 ? 4 : 9; x.beginPath(); x.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); x.lineTo(cx + Math.cos(a) * (rr - l), cy + Math.sin(a) * (rr - l)); x.stroke(); }
+    const sw = x.createRadialGradient(cx, cy, 0, cx, cy, rr); sw.addColorStop(0, "rgba(190,225,255,.5)"); sw.addColorStop(1, "rgba(190,225,255,0)");
+    x.fillStyle = sw; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, rr, -0.9, -0.35); x.closePath(); x.fill(); x.fillStyle = ink;
+    [[0.3, -0.6], [0.62, 0.4], [0.8, 2.2]].forEach(([f, a]) => { x.beginPath(); x.arc(cx + Math.cos(a) * rr * f, cy + Math.sin(a) * rr * f, 2.6, 0, 7); x.fill(); });
+    // cipher groups, typewriter style
+    x.font = "11px 'Courier New', monospace"; x.globalAlpha = 0.6;
+    const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const g5 = () => { let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(rnd() * 26)]; return s; };
+    for (let row = 0; row < 9; row++) { let line = ""; for (let c = 0; c < 4; c++) line += g5() + "  "; x.fillText(line, W * 0.06, H * 0.58 + row * 16); }
+    x.globalAlpha = 1;
+    // pins joined by dotted string
+    const pins = [[W * 0.12, H * 0.14], [W * 0.38, H * 0.24], [W * 0.2, H * 0.42], [W * 0.88, H * 0.7], [W * 0.62, H * 0.86]];
+    x.setLineDash([2, 4]); x.lineWidth = 0.9;
+    [[0, 1], [1, 2], [0, 2], [1, 3], [3, 4], [2, 4]].forEach(([a, b]) => { x.beginPath(); x.moveTo(pins[a][0], pins[a][1]); x.lineTo(pins[b][0], pins[b][1]); x.stroke(); });
+    x.setLineDash([]);
+    pins.forEach(([px, py]) => { x.beginPath(); x.arc(px, py, 3.2, 0, 7); x.fill(); x.lineWidth = 0.7; x.beginPath(); x.arc(px, py, 8, 0, 7); x.stroke(); });
+    // a crosshair on one pin
+    const [hx, hy] = pins[3]; x.lineWidth = 0.7; x.beginPath(); x.arc(hx, hy, 18, 0, 7); x.moveTo(hx - 26, hy); x.lineTo(hx - 12, hy); x.moveTo(hx + 12, hy); x.lineTo(hx + 26, hy); x.moveTo(hx, hy - 26); x.lineTo(hx, hy - 12); x.moveTo(hx, hy + 12); x.lineTo(hx, hy + 26); x.stroke();
+  }
+  const draw = HEIST ? blueprint : surveillance;
+  draw(); addEventListener("resize", draw);
+})();
+
 };
 </script>
 <script>
