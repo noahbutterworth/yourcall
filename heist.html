@@ -963,6 +963,13 @@
   .ctlbtn.on .ctlimg { filter:drop-shadow(0 4px 6px rgba(0,0,0,.5)) !important; }
   @keyframes ctlhalo { 0%,100% { opacity:.45; transform:translate(-50%,-50%) scale(.9); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.05); } }
   .ctlbtn:focus-visible::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid rgba(255,220,150,.8); }
+
+  /* patch-through transition */
+  #connect.patchout { animation:patchin .85s cubic-bezier(.55,0,.75,.2) forwards; }
+  @keyframes patchin { to { transform:scale(3.2); filter:brightness(1.25) blur(1.5px); } }
+  #iris { position:fixed; z-index:150; width:0; height:0; left:50%; top:50%; pointer-events:none; display:none; }
+  #iris.on { display:block; }
+  #iris i { position:absolute; left:0; top:0; width:170vmax; height:170vmax; transform:translate(-50%,-50%); border-radius:50%; box-shadow:0 0 0 300vmax #0C0806, inset 0 0 30px 22px #0C0806; }
 </style>
 </head>
 <body class="heist">
@@ -990,6 +997,7 @@
 </script>
 <canvas id="atmo" aria-hidden="true"></canvas><canvas id="burst" aria-hidden="true"></canvas>
 <div id="goldseal" aria-hidden="true"><div class="gs-img"></div><div class="gs-txt">Perfect case</div></div>
+<div id="iris" aria-hidden="true"><i></i></div>
 <main class="wrap">
   <div class="top">
     <div class="brand"><span class="mini" data-bell="neutral"></span><span>Your Call<span class="heisttag">HEISTS</span><span class="pill daypill" id="streak">Day 1</span></span></div>
@@ -1422,6 +1430,7 @@ const Sound = (() => {
     isOn: () => on,
     toggle() { on = !on; store.set("yc-sound", on); if (!on) { S.ringStop(); S.room(false); } else S.click(); return on; },
     unlock() { ac(); },
+    patch() { const t = now(); if (t == null) return; for (let i = 0; i < 7; i++) noise(t + i * 0.055 + Math.random() * 0.03, 0.03, 0.05 + Math.random() * 0.06, "bandpass", 1400 + Math.random() * 2200, 2); noise(t, 0.55, 0.035, "lowpass", 700); osc("sine", 420, t + 0.42, 0.002, 0.05, 0.12, 0, 380); },
     ready() { const c = ac(); if (!c || c.state === "running") return Promise.resolve(); return Promise.race([c.resume().catch(() => {}), new Promise((r) => setTimeout(r, 600))]); },
     click() { const t = now(); if (t == null) return; osc("sine", 1050, t, 0.001, 0.1, 0.05, 0, 620); noise(t, 0.012, 0.06, "highpass", 3500); },
     key() { const t = now(); if (t == null) return; noise(t, 0.016, 0.09 + Math.random() * 0.05, "bandpass", 1800 + Math.random() * 1600, 1.4); osc("sine", 150, t, 0.001, 0.035, 0.035); },
@@ -2560,7 +2569,24 @@ if (MOCK === "switch" || MOCK === "button") {
     Sound.unlock(); $("ctlBtn").classList.add("on"); Sound.stamp(); buzz(40);
     const b = document.querySelector("#connect .board"); if (b) b.classList.add("connected");
     const st = document.querySelector("#connect .bstrip i"); if (st) st.textContent = "Live";
-    setTimeout(() => { connect(); setTimeout(() => { done = false; $("ctlBtn").classList.remove("on"); if (b) b.classList.remove("connected"); if (st) st.textContent = "Ringing"; }, 600); }, 520);
+    const reset = () => { done = false; $("ctlBtn").classList.remove("on"); $("connect").classList.remove("patchout"); if (b) b.classList.remove("connected"); if (st) st.textContent = "Ringing"; };
+    if (REDUCED) { setTimeout(() => { connect(); setTimeout(reset, 600); }, 520); return; }
+    // patch the call through: push in on Line 1's lamp, iris closes on it, then opens on the ringing phone
+    const lamp = document.querySelector("#connect .blamp.on"), iris = $("iris");
+    const r = lamp ? lamp.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 3, width: 0, height: 0 };
+    const lx = r.left + r.width / 2, ly = r.top + r.height / 2;
+    setTimeout(() => {
+      Sound.patch();
+      const c = $("connect"), cr = c.getBoundingClientRect(); c.style.transformOrigin = (lx - cr.left) + "px " + (ly - cr.top) + "px"; c.classList.add("patchout");
+      iris.style.left = lx + "px"; iris.style.top = ly + "px"; iris.className = "on";
+      iris.firstChild.animate([{ width: "170vmax", height: "170vmax" }, { width: "0px", height: "0px" }], { duration: 720, easing: "cubic-bezier(.45,0,.7,.6)", fill: "forwards" });
+    }, 420);
+    setTimeout(() => {
+      connect();
+      iris.style.left = "50%"; iris.style.top = "40%";
+      const a = iris.firstChild.animate([{ width: "0px", height: "0px" }, { width: "170vmax", height: "170vmax" }], { duration: 700, easing: "cubic-bezier(.2,.6,.3,1)", fill: "forwards" });
+      a.onfinish = () => { iris.className = ""; a.cancel(); reset(); };
+    }, 1200);
   };
   $("ctlBtn").addEventListener("click", fire);
   $("ctlBtn").addEventListener("pointerdown", (e) => { y0 = e.clientY; });
