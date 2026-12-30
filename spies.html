@@ -62,6 +62,7 @@
   .youtag { position:absolute; top:-14px; transform:translateX(-50%); font-family:'Courier Prime', monospace; font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#F4E3C1; white-space:nowrap; }
   .youdot { position:absolute; width:11px; height:11px; border-radius:50%; background:#F4E3C1; border:2px solid #1a0f0b; transform:translate(-50%,-50%); box-shadow:0 0 8px rgba(244,227,193,.6); }
   .curveaxis { display:flex; justify-content:space-between; font-family:'Share Tech Mono', monospace; font-size:10px; color:var(--muted); margin-top:3px; }
+
 </style>
 <style>
   :root { --bg:#0B0F1A; --card:#141A28; --line:#252C3D; --chip:#1B2232; --text:#F7F4EE; --soft:#E3E7EF; --muted:#BAC1D1; --amber:#FFB23F; --red:#FF8A7A; --bar:#4A5268;
@@ -647,6 +648,18 @@
   .consent input { margin-top:3px; width:18px; height:18px; flex:none; accent-color:var(--amber); }
   #buyBtn:disabled { opacity:.5; }
   .nextcall .newready { display:inline-block; margin-top:4px; }
+  /* Less template chrome: no coloured edge stripes, quieter labels, fewer decorative glows */
+  .choices .choice { border-left-width:1px !important; border-left-color:rgba(255,230,200,.14) !important; }
+  body.spies .choices .choice { border-left-color:rgba(200,230,255,.14) !important; }
+  .clue { border-left:1px dashed rgba(201,161,90,.55) !important; border:1px dashed rgba(201,161,90,.55) !important; }
+  .label { text-transform:none !important; letter-spacing:.2px !important; font-size:13px !important; }
+  .skip { text-transform:none; letter-spacing:.2px !important; }
+  .youtag { letter-spacing:.3px; text-transform:none; font-size:12px !important; }
+  .rankhero .ricon { filter:none !important; }
+  .rankhero h1 { text-shadow:none !important; }
+  .rankhero .rtrack .mfill { box-shadow:none !important; }
+  .youdot { box-shadow:none !important; }
+  #scoreCard .pts { text-shadow:none !important; }
 </style>
 </head>
 <body class="spies">
@@ -698,7 +711,7 @@
 
   <!-- Incoming call -->
   <section id="ring" class="sec ringsec" hidden>
-    <button type="button" class="skip" id="skipRing">SKIP INTRO ›</button>
+    <button type="button" class="skip" id="skipRing">Skip intro</button>
     <div class="incoming">INCOMING CALL</div>
     <div class="bigbell" data-bell="neutral" id="ringBell"></div>
     <div class="caller">Secure line</div>
@@ -712,7 +725,7 @@
 
   <!-- Bellamy's briefing -->
   <section id="brief" class="sec" hidden>
-    <button type="button" class="skip" id="skipBrief">SKIP CALL ›</button>
+    <button type="button" class="skip" id="skipBrief">Skip call</button>
     <div class="briefbell" data-bell="neutral" id="briefBell"></div>
     <div class="bubble up" id="briefWrap"><div class="tag" id="briefTag" style="margin-bottom:6px">ON THE LINE</div><div id="briefText" role="status" aria-live="polite"></div></div>
     <div class="foot"><button type="button" class="btn later" id="toFile">Open the file</button></div>
@@ -2147,7 +2160,7 @@ $("share").addEventListener("click", async () => {
   const S = scoreBreakdown(savedHistory()[today] ? savedHistory()[today].prev : 0);
   const squares = P.picks.map((p) => (p === "a" ? "🟩" : "🟥")).join("");
   const lines = [(ARCH ? W.shareArch : W.shareTitle) + number + ": " + C.codename, squares + " " + S.matched + W.shareMatched + (P.stake > HIST_STAKE ? ". " + W.shareBeat + "." : ""),
-    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded 📞" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + (S.mult > 1 ? " (×" + S.mult + " streak = " + S.total.toLocaleString() + ")" : "") + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
+    C.stake.label + ": " + fmtStake(P.stake) + (S.idOK ? ", event named" : "") + (P.bonus && P.bonus.solved ? ", line decoded" : ""), S.base.toLocaleString() + "/" + MAX_BASE.toLocaleString() + (S.mult > 1 ? " (×" + S.mult + " streak = " + S.total.toLocaleString() + ")" : "") + " pts, " + RANKS[rankFor(store.get("yc-career", { points: 0 }).points)][1]];
   if (window.__beat != null) lines.push("Beat " + window.__beat + "% of " + (ARCH ? "players on the day" : "today's players"));
   if (window.__rare && window.__rare >= 2) lines.push("My path: 1 in " + Math.round(window.__rare).toLocaleString());
   const text = lines.join("\n"), url = W.url;
@@ -2183,7 +2196,7 @@ else if (ARCH) showIntro();
 else showConnect();
 if (QS.has("play") && !ARCH && !LOCKED) { setTimeout(() => (hasPass() ? showArchive() : showUnlock()), 50); }
 if (!LOCKED) claimNote();
-if (!LOCKED && !store.get("yc-howto", 0) && !ARCH && P.picks.length === 0) setTimeout(showHowTo, 350);
+// How to play opens only when asked (no pop-up on first visit)
 if (hasPass()) document.querySelectorAll(".modejump .lk").forEach((e) => e.remove());
 
 };
