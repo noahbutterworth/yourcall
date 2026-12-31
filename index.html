@@ -987,6 +987,10 @@
 
   /* iPhone draws a hard box when a filter animates on glowing text: keep the score glow steady instead */
   #scoreCard #total.pts { animation:none !important; filter:none !important; }
+
+  /* the question under each call's situation */
+  .askq { font-family:var(--ui); font-weight:700; font-size:17px; color:#8E2414; margin:10px 0 0; }
+  .askq::before { content:""; display:inline-block; width:18px; height:2px; background:currentColor; vertical-align:middle; margin-right:8px; opacity:.6; }
 </style>
 </head>
 <body>
@@ -1121,6 +1125,7 @@
       <span class="tab" id="stepTab">Decision 1 of 5</span>
       <div class="tag" id="stepWhen"></div>
       <p class="story" id="stepSetup" style="margin-top:8px"></p>
+      <p class="askq" id="stepAsk"></p>
     </div>
     <div class="choices" id="choices"></div>
     <div class="kbd">Press A, B or C</div>
@@ -1878,6 +1883,11 @@ function showDecision(i) {
   box.classList.remove("locked");
   show("decide");
   const go = () => { box.classList.add("shown"); if (!P.started[i]) { P.started[i] = Date.now(); save(); } runTimer(i); };
+  // turn the situation into a clear question, so players know they're guessing what really happened
+  const ASK = HEIST ? ["So what did the crew do?", "What was the crew's next move?", "So what did they do?", "What did the crew do next?", "So what was their call?"]
+    : SPY ? ["So what did the spies do?", "What was their next move?", "So what did they do?", "What did the spies do next?", "So what was their call?"]
+    : ["So what did they do?", "What was their next move?", "So what did they actually do?", "What did they do next?", "So what was their call?"];
+  $("stepAsk").textContent = ASK[i % ASK.length];
   typeSetup(st.setup, !!P.started[i], go);
 }
 function typeSetup(text, instant, done) {
